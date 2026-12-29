@@ -1,0 +1,84 @@
+# A checker for your team on Kubernetes, with sign-in and history.
+#   kubectl create namespace harmattan
+#   kubectl -n harmattan create secret generic harmattan --from-literal=first-password="$(openssl rand -hex 32)"
+#   kubectl -n harmattan apply -f kubernetes.yml
+#   kubectl -n harmattan port-forward service/harmattan 4880:80
+# Open http://localhost:4880 and sign in as "manager". To let others in, add an Ingress with HTTPS and set
+# HARMATTAN_PAGE_HOST to its name. Use invented patients only.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: harmattan
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harmattan
+  labels: {app.kubernetes.io/name: harmattan}
+spec:
+  replicas: 1 # one copy owns the folder of users and history
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/name: harmattan}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: harmattan}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: harmattan
+          image: ghcr.io/ikechukwuifeanyi/harmattan:1.0.0
+          env:
+            - name: HARMATTAN_FIRST_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: harmattan, key: first-password}
+            - name: HARMATTAN_PAGE_HOST
+              value: ""
+            - name: GOMEMLIMIT # Go tidies up before it reaches the limit below
+              value: 400MiB
+          ports: [{name: http, containerPort: 4880}]
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: harmattan}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: harmattan
+spec:
+  selector: {app.kubernetes.io/name: harmattan}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+# It never needs to call out, so nothing may leave. This works where the cluster's network enforces policies.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: harmattan
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: harmattan}
+  policyTypes: [Egress]
+  egress: []

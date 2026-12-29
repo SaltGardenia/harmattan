@@ -1,0 +1,32 @@
+# A checker for your team on one server, with sign-in and history.
+#   export HARMATTAN_FIRST_PASSWORD="$(openssl rand -hex 32)" && echo "$HARMATTAN_FIRST_PASSWORD"
+#   docker compose -f team.yml up -d --wait
+# Open http://localhost:4880 and sign in as "manager" with that password. To let others in, put your own HTTPS
+# in front and set HARMATTAN_PAGE_HOST to the name people open. Use invented patients only.
+name: harmattan-team
+services:
+  harmattan:
+    image: ${HARMATTAN_IMAGE:-ghcr.io/ikechukwuifeanyi/harmattan:1.0.0}
+    environment:
+      HARMATTAN_FIRST_PASSWORD: ${HARMATTAN_FIRST_PASSWORD:?make one with openssl rand -hex 32}
+      HARMATTAN_PAGE_HOST: ${HARMATTAN_PAGE_HOST:-}
+      GOMEMLIMIT: 400MiB # Go tidies up before it reaches the limit below
+    ports: ["127.0.0.1:${HARMATTAN_PORT:-4880}:4880"]
+    volumes: ["data:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, /harmattan, ping, "http://127.0.0.1:4880/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+volumes:
+  data:

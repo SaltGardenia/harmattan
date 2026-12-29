@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.env
+.env.*
+*.log
+bin/
+/public/
+
+# Local files
+private/
+/dist/
+
+# Records may be real by mistake, so a folder of them is never committed
+/my-records/

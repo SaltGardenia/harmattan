@@ -1,0 +1,42 @@
+# Copy to .github/workflows/harmattan.yml. Marks problems on the lines that caused them.
+# Works on private projects without GitHub's paid Code Security.
+name: Health records
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  HARMATTAN: ghcr.io/ikechukwuifeanyi/harmattan:1.0.0 # works once the first release is out
+jobs:
+  records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check test records
+        run: >
+          docker run --rm --network none --read-only --cap-drop ALL --user "$(id -u)"
+          -v "$PWD:/work:ro" -w /work
+          -v "$GITHUB_STEP_SUMMARY:/summary" -e GITHUB_STEP_SUMMARY=/summary
+          "$HARMATTAN" check test-records --github
+      # Many old problems? Save them once with "harmattan check test-records --json > harmattan-known.json",
+      # then add --known harmattan-known.json above. Only new problems will fail.
+
+  # Remove this job if your software does not answer FHIR requests.
+  system:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start your software
+        run: docker compose up --detach --wait
+      - name: Test it with invented patients
+        run: >
+          docker run --rm --network host --read-only --cap-drop ALL
+          "$HARMATTAN" test http://localhost:8080/fhir --test-system

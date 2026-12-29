@@ -1,0 +1,10 @@
+# Every branch of the national guides that a person has looked at. The weekly check opens an issue for anything else.
+# repository, branch, commit
+digitalhealth-gov-ng/ng-core main e7d684cf8f400dd14d3535148cb278b6e31dffce
+digitalhealth-gov-ng/ng-core published 8a765517d1ec364bd5b9a0c483b57878cb91c0e1
+digitalhealth-gov-ng/Nigeria-Core main 21b0e3204fbe52bcfed08b70bec231b748815c01
+Nigeria-FHIR-Community/NPHCDA-ImmunizationIG main 74a8a0d45747f8e29ceccbcbe89bbd3fc68cced2
+Nigeria-FHIR-Community/NPHCDA-ImmunizationIG gh-pages 9c31f31c0dbdee2c9647f127952fb755db7f04bc
+Nigeria-FHIR-Community/NPHCDA-ImmunizationIG Scope-update 0cec0f2f784c6092c19ea414d275c34bdc28a76a
+Nigeria-FHIR-Community/NPHCDA-ImmunizationIG EmekaC-patch-1-cdc-comments 1c64def4cbe7ef842d514a182830277a99b64ba0
+Nigeria-FHIR-Community/NPHCDA-ImmunizationIG removePatientExtensions 684f0c15b681d5030a7703c59a4a99e8fb9b476b

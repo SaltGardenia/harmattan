@@ -1,0 +1,53 @@
+{
+ "pack": "example-outreach",
+ "version": "1.0.0",
+ "layer": "programme",
+ "needs": {
+  "ng-national": "1.0.0",
+  "ng-immunisation": "1.0.0"
+ },
+ "change": [
+  {
+   "code": "NG-VAX-005",
+   "answer": "reject",
+   "why": "This invented programme gives doses itself, so the lot number is always at hand.",
+   "fix": "Copy the lot number and expiry date from the vial or the clinic's stock book.",
+   "source": "Example only, not a real programme",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  }
+ ],
+ "add": [
+  {
+   "code": "EXA-PHONE-001",
+   "title": "There is no phone number to call",
+   "answer": "flag",
+   "why": "This invented programme phones families when the next dose is due.",
+   "fix": "Ask for a phone number, and carry on if there is none.",
+   "source": "Example only, not a real programme",
+   "review": "not_needed",
+   "kind": "Patient",
+   "part": "telecom",
+   "check": "telecom.where(system = 'phone').exists() or identifier.where(type.coding.where(code = 'MOBILE').exists()).exists()",
+   "good": {
+    "resourceType": "Patient",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "08000000001"
+     }
+    ]
+   },
+   "bad": {
+    "resourceType": "Patient",
+    "telecom": [
+     {
+      "system": "email",
+      "value": "a@example.org"
+     }
+    ]
+   },
+   "date": "2026-12-28"
+  }
+ ]
+}

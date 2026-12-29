@@ -1,0 +1,136 @@
+{
+ "pack": "fhir-r4",
+ "version": "4.0.1",
+ "rules": [
+  {
+   "code": "FHIR-001",
+   "title": "A part of the record is in the wrong shape",
+   "answer": "reject",
+   "why": "The part is unknown, in the wrong place or not the kind of value the standard allows.",
+   "fix": "Compare this part with the standard's definition of the record.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-002",
+   "title": "A required part is missing",
+   "answer": "reject",
+   "why": "The standard, or the guide this record says it follows, asks for this part.",
+   "fix": "Add the missing part.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-003",
+   "title": "A part appears too many times",
+   "answer": "reject",
+   "why": "The standard, or the guide this record says it follows, limits how often this part may appear.",
+   "fix": "Keep the right one and remove the others.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-004",
+   "title": "A value is written in the wrong form",
+   "answer": "reject",
+   "why": "Dates, numbers, links and codes each have one allowed form.",
+   "fix": "Rewrite the value in the form the standard uses.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-005",
+   "title": "A code is not on the allowed list",
+   "answer": "reject",
+   "why": "This part only accepts codes from a fixed list.",
+   "fix": "Choose a code from the list.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-006",
+   "title": "The record breaks one of the standard's own rules",
+   "answer": "reject",
+   "why": "The standard has rules about how parts must agree with each other.",
+   "fix": "Look up the rule named beside the location.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-007",
+   "title": "A link to another record does not work",
+   "answer": "reject",
+   "why": "The link is written wrongly, or points to the wrong kind of record or to nothing.",
+   "fix": "Correct the link.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-008",
+   "title": "An extension is used wrongly",
+   "answer": "reject",
+   "why": "Extra fields must be declared, and used only where their definition allows.",
+   "fix": "Check the extension's address, place and value.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-009",
+   "title": "The record does not match the guide it says it follows",
+   "answer": "reject",
+   "why": "The record names a guide, but one of its parts does not fit that guide.",
+   "fix": "Correct the part, or stop naming the guide if it does not apply.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-010",
+   "title": "Part of the record could not be checked",
+   "answer": "not_checked",
+   "why": "The record names a guide or a required code list that Harmattan does not have. That is not a pass.",
+   "fix": "Check this part with the official HL7 checker, or remove it if it is a slip.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-011",
+   "title": "The standard check stopped before it finished",
+   "answer": "not_checked",
+   "why": "The record was too slow or too unusual to check. That is not a pass.",
+   "fix": "Check this record on its own, or with the official HL7 checker.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-012",
+   "title": "A local code list or extra field was not checked",
+   "answer": "flag",
+   "why": "The standard allows local lists and extra fields, but Harmattan does not have this one, so it cannot tell a real code from a slip.",
+   "fix": "Check this code or field against its own list.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  },
+  {
+   "code": "FHIR-013",
+   "title": "The name beside a code does not match the code",
+   "answer": "reject",
+   "why": "One of the two is wrong, and people read the name while computers read the code.",
+   "fix": "Check which one is right, then correct the other.",
+   "source": "HL7 FHIR R4, and any guide the record says it follows",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  }
+ ]
+}

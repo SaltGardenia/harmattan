@@ -1,0 +1,88 @@
+{
+  "outcomes": [
+    {
+      "fileInfo": {
+        "fileName": "p01-newborn-not-yet-named.json",
+        "fileContent": "{\n \"resourceType\": \"Patient\",\n \"id\": \"p01-newborn-not-yet-named\",\n \"meta\": {\n  \"lastUpdated\": \"2025-08-16T12:00:00Z\",\n  \"profile\": [\n   \"https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient\"\n  ]\n },\n \"identifier\": [\n  {\n   \"type\": {\n    \"coding\": [\n     {\n      \"system\": \"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\n      \"code\": \"MOBILE\"\n     }\n    ]\n   },\n   \"system\": \"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\n   \"value\": \"08031234567\"\n  }\n ],\n \"active\": true,\n \"name\": [\n  {\n   \"family\": \"Okafor\"\n  }\n ],\n \"gender\": \"male\",\n \"birthDate\": \"2026-12-20\",\n \"address\": [\n  {\n   \"line\": [\n    \"No 10, Independence Layout\"\n   ],\n   \"city\": \"Enugu\",\n   \"district\": \"en-aninri\",\n   \"state\": \"EN\"\n  }\n ]\n}",
+        "fileType": "json"
+      },
+      "issues": [
+        {
+          "source": "TerminologyEngine",
+          "line": 12,
+          "col": 5,
+          "location": "Patient.identifier[0].type.coding[0].system",
+          "message": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "messageId": "UNKNOWN_CODESYSTEM",
+          "type": "NOTFOUND",
+          "level": "WARNING",
+          "html": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 12,
+          "col": 5,
+          "location": "Patient.identifier[0].type",
+          "message": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MOBILE)",
+          "messageId": "Terminology_TX_NoValid_2_CC",
+          "type": "CODEINVALID",
+          "level": "WARNING",
+          "html": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MOBILE)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 2,
+          "location": "Patient",
+          "message": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "messageId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "type": "INVARIANT",
+          "level": "WARNING",
+          "html": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "invId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 26,
+          "col": 4,
+          "location": "Patient.name[0]",
+          "message": "Patient.name.given: minimum required \u003d 1, but only found 0 (from https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0)",
+          "messageId": "Validation_VAL_Profile_Minimum",
+          "type": "STRUCTURE",
+          "level": "ERROR",
+          "html": "Patient.name.given: minimum required \u003d 1, but only found 0 (from https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0"
+        }
+      ]
+    }
+  ],
+  "sessionId": "ebfc8602-40e0-401f-8815-84fb0bb24626",
+  "validationTimes": {}
+}

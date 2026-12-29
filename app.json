@@ -1,0 +1,26 @@
+{
+  "name": "harmattan",
+  "env": {
+    "HARMATTAN_FIRST_PASSWORD": {
+      "description": "Made for you. Sign in as manager with it",
+      "generator": "secret"
+    },
+    "GOMEMLIMIT": {
+      "description": "Leave as it is. It keeps Harmattan inside the 512 MB below",
+      "value": "400MiB"
+    }
+  },
+  "options": {
+    "allow-unauthenticated": true,
+    "memory": "512Mi",
+    "cpu": "1",
+    "max-instances": 1
+  },
+  "hooks": {
+    "postcreate": {
+      "commands": [
+        "gcloud run services update \"$K_SERVICE\" --project \"$GOOGLE_CLOUD_PROJECT\" --region \"$GOOGLE_CLOUD_REGION\" --update-env-vars \"HARMATTAN_PAGE_HOST=${SERVICE_URL#https://}\""
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+ "pack": "ng-insurance",
+ "version": "1.0.0",
+ "layer": "programme",
+ "needs": {
+  "ng-national": "1.0.0"
+ },
+ "rules": [
+  {
+   "code": "NG-INS-001",
+   "title": "The insurance cover belongs to someone else",
+   "answer": "reject",
+   "why": "The claim is for one person, but the cover used for payment names another.",
+   "fix": "Link the cover of the person who was treated.",
+   "source": "HL7 FHIR R4 Claim.patient and Coverage.beneficiary",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-002",
+   "title": "The treatment falls outside the cover dates",
+   "answer": "flag",
+   "why": "The cover was not running on the day of treatment.",
+   "fix": "Check the dates. If they are right, ask the HMO before sending the claim.",
+   "source": "HL7 FHIR R4 Coverage.period and Claim.item.serviced",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-003",
+   "title": "A line's amount is not quantity times price",
+   "answer": "flag",
+   "why": "The amount differs from quantity, price and any discount multiplied together.",
+   "fix": "Correct the line. If a co-payment was taken off, record it as a discount.",
+   "source": "HL7 FHIR R4 Claim.item.net",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-004",
+   "title": "The total is not the sum of its lines",
+   "answer": "flag",
+   "why": "The lines add up to a different amount.",
+   "fix": "Add the lines again and correct the total.",
+   "source": "HL7 FHIR R4 Claim.total",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-005",
+   "title": "An amount is not in naira",
+   "answer": "flag",
+   "why": "Claims in Nigeria are normally paid in naira.",
+   "fix": "Use the currency code NGN, unless the insurer agreed to another.",
+   "source": "Harmattan's judgement; every amount in the Nigeria Core 0.1.0 draft is in naira",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-006",
+   "title": "A line points to a diagnosis that is not there",
+   "answer": "flag",
+   "why": "The line gives a diagnosis number that the claim does not hold.",
+   "fix": "Add the diagnosis to the claim, or correct the number on the line.",
+   "source": "HL7 FHIR R4 Claim.item.diagnosisSequence",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-007",
+   "title": "The claim has no diagnosis",
+   "answer": "flag",
+   "why": "An insurer cannot tell why the patient was treated.",
+   "fix": "Add the diagnosis and its code.",
+   "source": "NHIS Operational Guidelines, October 2005, claim form contents",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-INS-008",
+   "title": "The claim is for treatment that has not happened yet",
+   "answer": "reject",
+   "why": "A claim is for finished treatment, but this one is dated in the future.",
+   "fix": "Correct the date. To ask for approval first, send it as a preauthorization.",
+   "source": "HL7 FHIR R4 Claim.use",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  }
+ ],
+ "exceptions": {
+  "why": "",
+  "list": []
+ }
+}

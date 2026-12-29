@@ -1,0 +1,52 @@
+{
+  "outcomes": [
+    {
+      "fileInfo": {
+        "fileName": "p03-no-id-at-all.json",
+        "fileContent": "{\n \"resourceType\": \"Patient\",\n \"id\": \"p03-no-id-at-all\",\n \"meta\": {\n  \"lastUpdated\": \"2025-08-16T12:00:00Z\",\n  \"profile\": [\n   \"https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient\"\n  ]\n },\n \"active\": true,\n \"name\": [\n  {\n   \"family\": \"Okafor\",\n   \"given\": [\n    \"Chinedu\",\n    \"Emeka\"\n   ]\n  }\n ],\n \"gender\": \"male\",\n \"birthDate\": \"2020-05-15\",\n \"address\": [\n  {\n   \"line\": [\n    \"No 10, Independence Layout\"\n   ],\n   \"city\": \"Enugu\",\n   \"district\": \"en-aninri\",\n   \"state\": \"EN\"\n  }\n ]\n}",
+        "fileType": "json"
+      },
+      "issues": [
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 2,
+          "location": "Patient",
+          "message": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "messageId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "type": "INVARIANT",
+          "level": "WARNING",
+          "html": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "invId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 2,
+          "location": "Patient",
+          "message": "Patient.identifier: minimum required \u003d 1, but only found 0 (from https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0)",
+          "messageId": "Validation_VAL_Profile_Minimum",
+          "type": "STRUCTURE",
+          "level": "ERROR",
+          "html": "Patient.identifier: minimum required \u003d 1, but only found 0 (from https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0"
+        }
+      ]
+    }
+  ],
+  "sessionId": "5fa70d8a-42b4-4e26-b346-d31ef0398366",
+  "validationTimes": {}
+}

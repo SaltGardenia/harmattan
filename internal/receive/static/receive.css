@@ -1,0 +1,20 @@
+.connect{flex-wrap:wrap}.connect code{background:var(--haze);border-radius:6px;padding:8px 12px;font-size:14px;overflow-wrap:anywhere}
+.status{align-items:center}.status strong{color:var(--ink)}.status .quiet{min-height:36px;padding:4px 12px}
+.ask{font-size:19px;max-width:52ch;margin:8px 0 20px}#now h2{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;max-width:900px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.card h3{margin:0 0 6px}
+.card dl{margin:0}.card dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:8px 0;border-top:1px solid var(--line)}.card dt{color:var(--soft)}.card dd{margin:0;font-weight:650;overflow-wrap:anywhere;user-select:all}
+.came{display:flex;gap:12px;align-items:center;min-height:44px;margin:18px 0 0;font-weight:650}
+.came i{width:14px;height:14px;border-radius:50%;background:var(--accept);flex:none}
+.came.waiting{color:var(--soft);font-weight:400}.came.waiting i{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+.came.new i{animation:land .7s ease-out}
+@keyframes land{from{box-shadow:0 0 0 0 var(--turquoise)}to{box-shadow:0 0 0 18px transparent}}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}.said{font-size:18px;max-width:56ch}
+#now .cause{border:0;padding:0}#now .cause h2{margin:0 0 10px}
+#notes{padding-left:20px;max-width:68ch}#notes:empty{display:none}
+.controls{padding:16px 14px 28px!important}.controls h3{padding:22px 0 4px}#faults{margin:12px -6px 0}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:400;cursor:pointer}.tick input{width:20px;height:20px;accent-color:var(--action);flex:none;margin:0}
+.gap{margin:32px 0 10px}.wide{max-width:64ch}#auth{border-top:1px solid var(--line);padding:20px 0 0;margin:24px 0 0;max-width:68ch}#auth h2{margin:0 0 8px}#auth code{overflow-wrap:anywhere}
+#log td{font-size:15px}
+@media(max-width:760px){.connect h1{flex:0 0 100%}.work.two .controls{max-height:none}}
+.status a{display:inline-flex;align-items:center;min-height:32px}

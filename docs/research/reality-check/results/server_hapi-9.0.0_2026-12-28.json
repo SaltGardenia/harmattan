@@ -1,0 +1,98 @@
+[
+ {
+  "name": "same upload sent twice",
+  "mode": "plain",
+  "handled": false,
+  "got": "statuses [201, 201], copies 2"
+ },
+ {
+  "name": "same upload sent twice",
+  "mode": "safe",
+  "handled": true,
+  "got": "statuses [201, 200], copies 1"
+ },
+ {
+  "name": "twins sharing one phone",
+  "mode": "safe, by phone",
+  "handled": false,
+  "got": "statuses [201, 200], children stored 1 of 2"
+ },
+ {
+  "name": "twins sharing one phone",
+  "mode": "safe, by phone and name",
+  "handled": true,
+  "got": "statuses [201, 201], children stored 2 of 2"
+ },
+ {
+  "name": "baby returns after naming",
+  "mode": "safe, by phone and name",
+  "handled": false,
+  "got": "records for one child 2"
+ },
+ {
+  "name": "vaccine record arrives first",
+  "mode": "plain",
+  "handled": false,
+  "got": "status 400"
+ },
+ {
+  "name": "vaccine record arrives first",
+  "mode": "safe, sent together",
+  "handled": true,
+  "got": "status 200"
+ },
+ {
+  "name": "one dose entered at two clinics",
+  "mode": "plain",
+  "handled": false,
+  "got": "first doses 2"
+ },
+ {
+  "name": "one dose entered at two clinics",
+  "mode": "safe, each clinic own number",
+  "handled": false,
+  "got": "first doses 2"
+ },
+ {
+  "name": "dose 3 with no dose 1 or 2",
+  "mode": "plain",
+  "handled": false,
+  "got": "status 201, warning False"
+ },
+ {
+  "name": "dose given before birth",
+  "mode": "plain",
+  "handled": false,
+  "got": "status 201, warning False"
+ },
+ {
+  "name": "dose dated 2031",
+  "mode": "plain",
+  "handled": false,
+  "got": "status 201, warning False"
+ },
+ {
+  "name": "old edit arrives after a newer one",
+  "mode": "plain",
+  "handled": false,
+  "got": "status 200, name now Old"
+ },
+ {
+  "name": "old edit arrives after a newer one",
+  "mode": "safe",
+  "handled": true,
+  "got": "status 409, name now Corrected"
+ },
+ {
+  "name": "one bad record in a day of uploads",
+  "mode": "batch",
+  "handled": true,
+  "got": "status 200, good records kept 2 of 2"
+ },
+ {
+  "name": "one bad record in a day of uploads",
+  "mode": "transaction",
+  "handled": false,
+  "got": "status 400, good records kept 0 of 2"
+ }
+]

@@ -1,0 +1,17 @@
+<noscript><p class="band">This page needs JavaScript. The command line does the same work without it: run <code>harmattan help</code>.</p></noscript>
+<main id="main" class="work two">
+<section class="pane side" aria-labelledby="fl"><header><h2 id="fl">What goes wrong</h2></header><div class="fill controls">
+<label for="times">For how long</label><select id="times"><option value="1">The next request</option><option value="3">The next 3 requests</option><option value="0">Until I switch it off</option></select>
+<div id="faults" role="group" aria-labelledby="fl"></div>
+<div id="own"><h3>How the exchange behaves</h3>
+<label class="tick"><input type="checkbox" id="strict"> Refuse wrong records</label>
+<label class="tick"><input type="checkbox" id="signin"> Ask for sign-in</label></div></div></section>
+<section class="pane" aria-label="Exchange"><header class="connect"><h1>Practice exchange</h1><span class="soft">Send to</span><code id="address"></code><button class="quiet" id="copy" type="button">Copy</button></header>
+<div class="fill"><p class="hint wide" id="about">A mock national exchange. Point your test software here, then break something.</p>
+<div id="now" aria-live="polite"></div>
+<div id="auth" hidden><h2>Sign-in</h2><p>Get a token from <code id="token"></code>, then send it as <code>Authorization: Bearer</code>. It lasts 5 minutes.</p>
+<p>Practice client <code>practice-app</code>, secret <code>practice-only</code>. Both are public; never use them elsewhere.</p>
+<details class="wrong"><summary>Sign in with a key instead</summary><label for="key">Your public key (JWK)</label><textarea id="key" class="short" spellcheck="false" autocomplete="off"></textarea><button type="button" id="addkey" class="quiet">Use this key</button> <p id="haskey" role="status"></p></details></div>
+<h2 class="gap">What your software sent</h2><div class="scroll" tabindex="0" role="region" aria-label="Request log"><table class="stack" id="log"><thead><tr><th scope="col">Time</th><th scope="col">Request</th><th scope="col">Sent</th><th scope="col">Answer</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div><p id="empty" class="hint">Nothing yet. Send a record to the address above and it appears here.</p>
+<ul id="notes" class="soft"></ul></div>
+<p class="status"><button type="button" id="reset" class="quiet">Reset everything</button><span id="count"></span><span>The log never holds what a record says.</span></p></section></main>

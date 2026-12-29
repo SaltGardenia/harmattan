@@ -1,0 +1,265 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Harmattan programme or state rule pack",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "pack",
+  "version",
+  "layer",
+  "needs"
+ ],
+ "anyOf": [
+  {
+   "required": [
+    "change"
+   ]
+  },
+  {
+   "required": [
+    "add"
+   ]
+  }
+ ],
+ "properties": {
+  "pack": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9-]{1,40}$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
+  },
+  "layer": {
+   "enum": [
+    "programme",
+    "state"
+   ]
+  },
+  "needs": {
+   "type": "object",
+   "required": [
+    "ng-national"
+   ],
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
+   },
+   "description": "The exact version of each pack this one builds on"
+  },
+  "change": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 200,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "answer",
+     "why",
+     "fix",
+     "source",
+     "date",
+     "review"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "The document, version and page behind it"
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "When it last changed"
+     },
+     "review": {
+      "enum": [
+       "awaiting_clinician",
+       "not_needed",
+       "reviewed"
+      ]
+     },
+     "reviewedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "The clinician, their role and the date. Only for reviewed rules"
+     },
+     "answer": {
+      "enum": [
+       "flag",
+       "reject"
+      ]
+     },
+     "exception": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "Needed when the new answer is gentler: why that is safe"
+     },
+     "fix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     }
+    },
+    "if": {
+     "properties": {
+      "review": {
+       "const": "reviewed"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "reviewedBy"
+     ]
+    },
+    "else": {
+     "not": {
+      "required": [
+       "reviewedBy"
+      ]
+     }
+    }
+   }
+  },
+  "add": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 200,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "title",
+     "answer",
+     "why",
+     "fix",
+     "source",
+     "date",
+     "review",
+     "kind",
+     "part",
+     "check",
+     "good",
+     "bad"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[A-Z]{2,10}-[0-9]{3}$",
+      "not": {
+       "pattern": "^(NG|FHIR)-"
+      }
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "The document, version and page behind it"
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "When it last changed"
+     },
+     "review": {
+      "enum": [
+       "awaiting_clinician",
+       "not_needed",
+       "reviewed"
+      ]
+     },
+     "reviewedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "The clinician, their role and the date. Only for reviewed rules"
+     },
+     "answer": {
+      "enum": [
+       "flag",
+       "reject"
+      ]
+     },
+     "fix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     },
+     "kind": {
+      "enum": [
+       "Patient",
+       "Immunization",
+       "Medication",
+       "MedicationRequest",
+       "MedicationDispense",
+       "Coverage",
+       "Claim"
+      ]
+     },
+     "part": {
+      "type": "string",
+      "description": "The part it is about, such as telecom"
+     },
+     "check": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "FHIRPath. True means the record is fine"
+     },
+     "good": {
+      "type": "object",
+      "description": "An invented record that passes"
+     },
+     "bad": {
+      "type": "object",
+      "description": "An invented record that does not"
+     }
+    },
+    "if": {
+     "properties": {
+      "review": {
+       "const": "reviewed"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "reviewedBy"
+     ]
+    },
+    "else": {
+     "not": {
+      "required": [
+       "reviewedBy"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

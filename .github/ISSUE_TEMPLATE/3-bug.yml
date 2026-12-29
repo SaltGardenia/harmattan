@@ -1,0 +1,30 @@
+name: Something is broken
+description: An install, a command or a page that does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does `harmattan doctor --json` print?
+      description: It holds no record, password or home folder name.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Patients
+      options:
+        - label: Nothing here comes from a real person's record
+          required: true

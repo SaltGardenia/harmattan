@@ -1,0 +1,1297 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Harmattan checker",
+  "version": "1",
+  "summary": "Check health records against FHIR R4 and real Nigerian situations.",
+  "description": "Started with `harmattan serve`. It answers localhost only, needs no sign-in, and saves no record. Use invented patients only.\n\nTimes are in Nigerian time. An answer is a practice check, not a government certificate.\n\nOn a shared install (`harmattan serve --shared`), every call also needs a name and password, sent as HTTP Basic, and answers 401 without them. See `docs/shared.md`.",
+  "license": {
+   "name": "Apache 2.0",
+   "identifier": "Apache-2.0"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://localhost:4880"
+  }
+ ],
+ "paths": {
+  "/api/check": {
+   "post": {
+    "operationId": "check",
+    "summary": "Check records",
+    "description": "Send one record, a Bundle, or many records one after another. Up to 20 MB or 20,000 records, or 5 MB and 5,000 on a shared install.",
+    "parameters": [
+     {
+      "name": "asOf",
+      "in": "query",
+      "description": "Check as if today were this day. Leave out for today.",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       },
+       "example": {
+        "resourceType": "Patient",
+        "name": [
+         {
+          "family": "Okafor"
+         }
+        ],
+        "birthDate": "2026-12-24"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The report. A rejected record is still 200: read the answers.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CheckedReport"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be read.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 20 MB, or 5 MB on a shared install.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "A shared install could not write its history, or Harmattan broke, so no answer is given.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Too many checks at once. Try again after the time in Retry-After.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/situations": {
+   "get": {
+    "operationId": "situations",
+    "summary": "List the built-in situations",
+    "description": "Invented patients, and the answer each should get when checked with its own asOf.",
+    "responses": {
+     "200": {
+      "description": "Every situation.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Situation"
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rules": {
+   "get": {
+    "operationId": "rules",
+    "summary": "List the rules in use",
+    "description": "Save this, and `harmattan rules --compare` shows what changed later.",
+    "responses": {
+     "200": {
+      "description": "The rules.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Rules"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rules/{code}": {
+   "get": {
+    "operationId": "rule",
+    "summary": "Explain one rule",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "description": "The rule's code, in any letter case.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The rule.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Rule"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No such rule.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rules/{code}/example": {
+   "get": {
+    "operationId": "ruleExample",
+    "summary": "Get an invented example for a rule",
+    "description": "A place to start when writing up a rule that looks wrong. When no situation shows the rule, it is an ordinary child.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "description": "The rule's code, in any letter case.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The example.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No such rule.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/wrong-rule": {
+   "post": {
+    "operationId": "wrongRule",
+    "summary": "Write up a rule that looks wrong",
+    "description": "Gives Markdown for you to read and share yourself. Nothing is sent. The example must be marked as invented, and is refused if it still looks like a real person.",
+    "parameters": [
+     {
+      "name": "asOf",
+      "in": "query",
+      "description": "Check as if today were this day. Leave out for today.",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WrongRule"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The write-up.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WriteUp"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Something is missing, or may be about a real person.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 128 KB.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/patients": {
+   "get": {
+    "operationId": "patients",
+    "summary": "Invent ordinary children",
+    "description": "Each has a first vaccine dose. The same seed gives the same children.",
+    "parameters": [
+     {
+      "name": "n",
+      "in": "query",
+      "description": "How many. 10 if left out.",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 10
+      }
+     },
+     {
+      "name": "seed",
+      "in": "query",
+      "description": "Any whole number. 1 if left out.",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A Bundle.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A number is out of range.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/counts": {
+   "get": {
+    "operationId": "counts",
+    "summary": "See the usage counts",
+    "description": "Everything kept, which stays on this machine. Empty in a container.",
+    "responses": {
+     "200": {
+      "description": "The counts.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Counts"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "They cannot be read.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "clearCounts",
+    "summary": "Clear the usage counts",
+    "responses": {
+     "204": {
+      "description": "Cleared."
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "They cannot be cleared.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/history": {
+   "get": {
+    "operationId": "history",
+    "summary": "See who did what",
+    "description": "Only on a shared install, and only for a manager. The last 500, newest first. Rule codes and totals; nothing from a record.",
+    "responses": {
+     "200": {
+      "description": "What was done.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/History"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name, or you are not a manager.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "This is not a shared install.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "It cannot be read.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/openapi.json": {
+   "get": {
+    "operationId": "contract",
+    "summary": "Get this document as OpenAPI 3.1",
+    "responses": {
+     "200": {
+      "description": "The document.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api.html": {
+   "get": {
+    "operationId": "page",
+    "summary": "Read this document as a page",
+    "responses": {
+     "200": {
+      "description": "The page.",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name. It only answers as localhost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Answer": {
+    "type": "string",
+    "enum": [
+     "accept",
+     "flag",
+     "reject",
+     "not_checked"
+    ],
+    "description": "accept and flag are usable. not_checked is never a pass."
+   },
+   "Rule": {
+    "type": "object",
+    "description": "One check, in plain words.",
+    "required": [
+     "code",
+     "title",
+     "answer",
+     "why",
+     "fix",
+     "source",
+     "date",
+     "review"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Such as NG-PLACE-002."
+     },
+     "title": {
+      "type": "string"
+     },
+     "answer": {
+      "$ref": "#/components/schemas/Answer"
+     },
+     "why": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "description": "When the rule last changed.",
+      "format": "date"
+     },
+     "review": {
+      "type": "string",
+      "enum": [
+       "awaiting_clinician",
+       "not_needed",
+       "reviewed"
+      ]
+     },
+     "reviewedBy": {
+      "type": "string",
+      "description": "The clinician, their role and the date."
+     },
+     "from": {
+      "type": "string",
+      "description": "The programme or state pack that set this rule. Left out for Harmattan's own."
+     }
+    }
+   },
+   "Finding": {
+    "type": "object",
+    "description": "One rule that spoke about one record. It never repeats what the record says.",
+    "required": [
+     "code",
+     "title",
+     "answer",
+     "why",
+     "fix",
+     "source",
+     "date",
+     "review",
+     "where"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Such as NG-PLACE-002."
+     },
+     "title": {
+      "type": "string"
+     },
+     "answer": {
+      "$ref": "#/components/schemas/Answer"
+     },
+     "why": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "description": "When the rule last changed.",
+      "format": "date"
+     },
+     "review": {
+      "type": "string",
+      "enum": [
+       "awaiting_clinician",
+       "not_needed",
+       "reviewed"
+      ]
+     },
+     "reviewedBy": {
+      "type": "string",
+      "description": "The clinician, their role and the date."
+     },
+     "from": {
+      "type": "string",
+      "description": "The programme or state pack that set this rule. Left out for Harmattan's own."
+     },
+     "where": {
+      "type": "string",
+      "description": "The part of the record."
+     },
+     "detail": {
+      "type": "string"
+     }
+    }
+   },
+   "Cause": {
+    "type": "object",
+    "description": "One rule and the records it spoke about.",
+    "required": [
+     "code",
+     "title",
+     "answer",
+     "why",
+     "fix",
+     "source",
+     "date",
+     "review",
+     "count",
+     "seen"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Such as NG-PLACE-002."
+     },
+     "title": {
+      "type": "string"
+     },
+     "answer": {
+      "$ref": "#/components/schemas/Answer"
+     },
+     "why": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "description": "When the rule last changed.",
+      "format": "date"
+     },
+     "review": {
+      "type": "string",
+      "enum": [
+       "awaiting_clinician",
+       "not_needed",
+       "reviewed"
+      ]
+     },
+     "reviewedBy": {
+      "type": "string",
+      "description": "The clinician, their role and the date."
+     },
+     "from": {
+      "type": "string",
+      "description": "The programme or state pack that set this rule. Left out for Harmattan's own."
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many times it spoke."
+     },
+     "seen": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Up to five places."
+     }
+    }
+   },
+   "Totals": {
+    "type": "object",
+    "description": "Records by answer.",
+    "required": [
+     "accept",
+     "flag",
+     "reject",
+     "notChecked"
+    ],
+    "properties": {
+     "accept": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "flag": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "reject": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "notChecked": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "Result": {
+    "type": "object",
+    "description": "The answer for one record.",
+    "required": [
+     "record",
+     "kind",
+     "answer",
+     "findings"
+    ],
+    "properties": {
+     "record": {
+      "type": "string",
+      "description": "The file, and the place in it."
+     },
+     "kind": {
+      "type": "string",
+      "description": "Such as Patient. Empty when the record does not say."
+     },
+     "answer": {
+      "$ref": "#/components/schemas/Answer"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      }
+     },
+     "guide": {
+      "type": "string",
+      "description": "The national profile the record names, when Harmattan holds it."
+     },
+     "unseen": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Rules that could not look, because what they need was not in the file."
+     }
+    }
+   },
+   "Report": {
+    "type": "object",
+    "description": "The whole outcome.",
+    "required": [
+     "schemaVersion",
+     "tool",
+     "pack",
+     "standard",
+     "rulesId",
+     "asOf",
+     "notice",
+     "totals",
+     "causes",
+     "results"
+    ],
+    "properties": {
+     "schemaVersion": {
+      "type": "integer",
+      "const": 1
+     },
+     "tool": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string",
+      "description": "Every rule pack in use, with versions."
+     },
+     "standard": {
+      "type": "string"
+     },
+     "rulesId": {
+      "type": "string",
+      "description": "Changes when any rule or list changes."
+     },
+     "asOf": {
+      "type": "string",
+      "description": "The day the records were checked against. It can be empty."
+     },
+     "notice": {
+      "type": "string"
+     },
+     "warning": {
+      "type": "string",
+      "description": "Only there when the records may be about real people. It is a guess and can miss some."
+     },
+     "totals": {
+      "$ref": "#/components/schemas/Totals"
+     },
+     "causes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Cause"
+      },
+      "description": "Worst first."
+     },
+     "results": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Result"
+      }
+     }
+    }
+   },
+   "CheckedReport": {
+    "type": "object",
+    "description": "A report, and whether every record said it was invented.",
+    "required": [
+     "schemaVersion",
+     "tool",
+     "pack",
+     "standard",
+     "rulesId",
+     "asOf",
+     "notice",
+     "totals",
+     "causes",
+     "results",
+     "invented",
+     "lines"
+    ],
+    "properties": {
+     "schemaVersion": {
+      "type": "integer",
+      "const": 1
+     },
+     "tool": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string",
+      "description": "Every rule pack in use, with versions."
+     },
+     "standard": {
+      "type": "string"
+     },
+     "rulesId": {
+      "type": "string",
+      "description": "Changes when any rule or list changes."
+     },
+     "asOf": {
+      "type": "string",
+      "description": "The day the records were checked against. It can be empty."
+     },
+     "notice": {
+      "type": "string"
+     },
+     "warning": {
+      "type": "string",
+      "description": "Only there when the records may be about real people. It is a guess and can miss some."
+     },
+     "totals": {
+      "$ref": "#/components/schemas/Totals"
+     },
+     "causes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Cause"
+      },
+      "description": "Worst first."
+     },
+     "results": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Result"
+      }
+     },
+     "invented": {
+      "type": "boolean",
+      "description": "True when every record is marked as invented."
+     },
+     "lines": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "description": "For each rule code, the lines of the text you sent that it points at. Positions only, never values."
+     }
+    }
+   },
+   "Rules": {
+    "type": "object",
+    "description": "Every rule in use.",
+    "required": [
+     "schemaVersion",
+     "packs",
+     "rulesId",
+     "rules"
+    ],
+    "properties": {
+     "schemaVersion": {
+      "type": "integer",
+      "const": 1
+     },
+     "packs": {
+      "type": "string"
+     },
+     "rulesId": {
+      "type": "string"
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      }
+     }
+    }
+   },
+   "Situation": {
+    "type": "object",
+    "description": "One real-life case, with invented patients.",
+    "required": [
+     "code",
+     "title",
+     "area",
+     "expect",
+     "asOf",
+     "record"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "area": {
+      "type": "string",
+      "enum": [
+       "patients",
+       "vaccines",
+       "medicines",
+       "insurance",
+       "codes"
+      ],
+      "description": "The part of care it is about."
+     },
+     "expect": {
+      "$ref": "#/components/schemas/Answer"
+     },
+     "asOf": {
+      "type": "string",
+      "format": "date"
+     },
+     "record": {
+      "$ref": "#/components/schemas/Record"
+     }
+    }
+   },
+   "Record": {
+    "type": "object",
+    "description": "A FHIR R4 record, or a Bundle of them.",
+    "required": [
+     "resourceType"
+    ],
+    "properties": {
+     "resourceType": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "WrongRule": {
+    "type": "object",
+    "description": "What you think is wrong.",
+    "required": [
+     "code",
+     "expect",
+     "because",
+     "example"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "The rule."
+     },
+     "expect": {
+      "type": "string",
+      "enum": [
+       "accept",
+       "flag",
+       "reject"
+      ],
+      "description": "What the answer should be."
+     },
+     "because": {
+      "type": "string",
+      "description": "Why, in a sentence or two. Leave out real names, numbers and places.",
+      "maxLength": 2000
+     },
+     "example": {
+      "$ref": "#/components/schemas/Record"
+     }
+    }
+   },
+   "WriteUp": {
+    "type": "object",
+    "description": "The report, ready to share.",
+    "required": [
+     "title",
+     "text",
+     "spoke",
+     "got"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "description": "Markdown."
+     },
+     "spoke": {
+      "type": "boolean",
+      "description": "Whether the rule spoke about the example."
+     },
+     "got": {
+      "$ref": "#/components/schemas/Answer"
+     }
+    }
+   },
+   "Counts": {
+    "type": "object",
+    "description": "How Harmattan was used on this machine. Nothing here comes from a record.",
+    "required": [
+     "schemaVersion",
+     "off",
+     "runs",
+     "records",
+     "rules",
+     "time",
+     "versions"
+    ],
+    "properties": {
+     "schemaVersion": {
+      "type": "integer",
+      "const": 1
+     },
+     "off": {
+      "type": "boolean",
+      "description": "True when counting is off."
+     },
+     "since": {
+      "type": "string",
+      "description": "The day counting began.",
+      "format": "date"
+     },
+     "runs": {
+      "$ref": "#/components/schemas/Tally"
+     },
+     "records": {
+      "$ref": "#/components/schemas/Tally"
+     },
+     "rules": {
+      "type": "object",
+      "description": "By rule, then answer.",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Tally"
+      }
+     },
+     "time": {
+      "$ref": "#/components/schemas/Tally"
+     },
+     "versions": {
+      "$ref": "#/components/schemas/Tally"
+     }
+    }
+   },
+   "Tally": {
+    "type": "object",
+    "description": "A name and how many times.",
+    "additionalProperties": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "Error": {
+    "type": "object",
+    "description": "What went wrong, in plain words.",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   },
+   "History": {
+    "type": "object",
+    "description": "What was done on a shared install.",
+    "required": [
+     "events",
+     "unreadable"
+    ],
+    "properties": {
+     "events": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Event"
+      }
+     },
+     "unreadable": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Damaged lines left out."
+     }
+    }
+   },
+   "Event": {
+    "type": "object",
+    "description": "One thing somebody did.",
+    "required": [
+     "at",
+     "who",
+     "did"
+    ],
+    "properties": {
+     "at": {
+      "type": "string",
+      "description": "UTC time."
+     },
+     "who": {
+      "type": "string"
+     },
+     "did": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string",
+      "description": "The user a change was about."
+     },
+     "role": {
+      "type": "string"
+     },
+     "rulesId": {
+      "type": "string"
+     },
+     "records": {
+      "type": "object",
+      "description": "How many records got each answer.",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     },
+     "rules": {
+      "type": "object",
+      "description": "How often each rule spoke.",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  }
+ }
+}

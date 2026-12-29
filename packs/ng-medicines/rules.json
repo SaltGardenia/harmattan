@@ -1,0 +1,84 @@
+{
+ "pack": "ng-medicines",
+ "version": "1.0.0",
+ "layer": "programme",
+ "needs": {
+  "ng-national": "1.0.0"
+ },
+ "rules": [
+  {
+   "code": "NG-MED-001",
+   "title": "The medicine's barcode number is wrong",
+   "answer": "reject",
+   "why": "The number's length or last digit does not follow the rule every GTIN follows, so it was mistyped or cut short.",
+   "fix": "Scan the pack again. Do not type the number by hand.",
+   "source": "GS1, how to calculate a check digit manually",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-002",
+   "title": "The medicine had expired when it was handed over",
+   "answer": "reject",
+   "why": "The hand-over is dated after the batch expired.",
+   "fix": "Check both dates against the pack. If they are right, tell the patient and the pharmacist.",
+   "source": "HL7 FHIR R4 Medication.batch and MedicationDispense.whenHandedOver; Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-003",
+   "title": "The medicine is dated as handed over in the future",
+   "answer": "reject",
+   "why": "A finished hand-over cannot have a date that has not come yet.",
+   "fix": "Correct the date. If it was not handed over yet, do not mark it as completed.",
+   "source": "HL7 FHIR R4 MedicationDispense.whenHandedOver; Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-004",
+   "title": "The medicine was handed over before it was prescribed",
+   "answer": "flag",
+   "why": "The prescription is dated on a later day. A spoken order may have been written down afterwards.",
+   "fix": "Check both dates. If the order was spoken first, keep the record.",
+   "source": "HL7 FHIR R4 MedicationRequest.authoredOn; Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-005",
+   "title": "The batch number or expiry date is missing",
+   "answer": "flag",
+   "why": "Without both, nobody can find this patient if the batch is recalled.",
+   "fix": "Record the batch number and expiry date from the pack.",
+   "source": "NAFDAC (Pharmaceutical Products (Traceability)) Regulations 2024, S.I. No. 49, regulations 5 and 12",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-006",
+   "title": "The medicine went to a different patient",
+   "answer": "reject",
+   "why": "The hand-over and its prescription name two different people.",
+   "fix": "Find out who received the medicine, then link both records to that person.",
+   "source": "HL7 FHIR R4 MedicationDispense.subject and authorizingPrescription",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-MED-007",
+   "title": "The prescription does not say how to take the medicine",
+   "answer": "flag",
+   "why": "The patient cannot know how much to take, or when.",
+   "fix": "Add the dose, how often and for how long.",
+   "source": "Nigeria Core 0.1.0 (government draft), ng-medication-request",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  }
+ ],
+ "exceptions": {
+  "why": "",
+  "list": []
+ }
+}

@@ -1,0 +1,1748 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Harmattan receive",
+  "version": "1",
+  "summary": "A practice exchange for software that sends records.",
+  "description": "Started with `harmattan receive` or `harmattan practice`. Point your test software at `/fhir`. Use `/api/test` to run the typed situations from a script, and `/api/practice` to break the exchange on purpose.\n\nFor each task: start it, send the records from your software, then say it is done. Everything is forgotten when it stops. `/api` answers localhost only. `/fhir` asks for sign-in only when you switch that on, and holds invented patients only.\n\nWhile a fault is on, `/fhir` may also answer 429, 503 or 422, or drop the line.",
+  "license": {
+   "name": "Apache 2.0",
+   "identifier": "Apache-2.0"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://localhost:4895"
+  }
+ ],
+ "paths": {
+  "/api/test": {
+   "get": {
+    "operationId": "state",
+    "summary": "See the tasks and results",
+    "responses": {
+     "200": {
+      "description": "The run so far.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/State"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/test/start": {
+   "post": {
+    "operationId": "start",
+    "summary": "Start a situation",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Start"
+       },
+       "example": {
+        "code": "unnamed-baby"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The run so far.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/State"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "No such situation.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/test/done": {
+   "post": {
+    "operationId": "done",
+    "summary": "Finish the situation",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Done"
+       },
+       "example": {
+        "stopped": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The run so far.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/State"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Nothing was started.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/practice": {
+   "get": {
+    "operationId": "practice",
+    "summary": "See the switches and the log",
+    "responses": {
+     "200": {
+      "description": "How things stand.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Practice"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "change",
+    "summary": "Break something, or put it right",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Change"
+       },
+       "example": {
+        "fault": "lost-answer",
+        "times": 1
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "How things stand.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Practice"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be used, and nothing changed.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/practice/reset": {
+   "post": {
+    "operationId": "reset",
+    "summary": "Forget everything",
+    "description": "Empties the records, log, tokens, faults and results. The facility list comes back.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "How things stand.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Practice"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not application/json.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/token": {
+   "post": {
+    "operationId": "token",
+    "summary": "Get a practice token",
+    "description": "Send `grant_type=client_credentials` with the practice client `practice-app` and its public secret `practice-only`, or with a signed request as SMART Backend Services asks.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "grant_type"
+        ],
+        "properties": {
+         "grant_type": {
+          "type": "string"
+         },
+         "client_id": {
+          "type": "string"
+         },
+         "client_secret": {
+          "type": "string"
+         },
+         "client_assertion_type": {
+          "type": "string"
+         },
+         "client_assertion": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A token for 5 minutes.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Token"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be read.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenError"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The client could not be trusted.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/report.json": {
+   "get": {
+    "operationId": "report",
+    "summary": "Get the report",
+    "responses": {
+     "200": {
+      "description": "The report.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Report"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/report.html": {
+   "get": {
+    "operationId": "reportPage",
+    "summary": "Get the report as a page",
+    "responses": {
+     "200": {
+      "description": "The page.",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/openapi.json": {
+   "get": {
+    "operationId": "contract",
+    "summary": "Get this document as OpenAPI 3.1",
+    "responses": {
+     "200": {
+      "description": "The document.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api.html": {
+   "get": {
+    "operationId": "page",
+    "summary": "Read this document as a page",
+    "responses": {
+     "200": {
+      "description": "The page.",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The page was opened under another name.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fhir/metadata": {
+   "get": {
+    "operationId": "metadata",
+    "summary": "What the practice server can do",
+    "responses": {
+     "200": {
+      "description": "A CapabilityStatement.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fhir/.well-known/smart-configuration": {
+   "get": {
+    "operationId": "signIn",
+    "summary": "How to sign in",
+    "responses": {
+     "200": {
+      "description": "The sign-in details.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SignIn"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fhir": {
+   "post": {
+    "operationId": "bundle",
+    "summary": "Send a Bundle",
+    "description": "A transaction is kept whole or not at all. In a batch, each record stands alone. Up to 5 MB.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/fhir+json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A transaction-response or batch-response Bundle.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be used.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "412": {
+      "description": "It was made from an old version, or its condition is unclear.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 5 MB.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "XML. Send JSON.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Refused: it breaks a rule, or points to a patient who is not here.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fhir/{kind}": {
+   "get": {
+    "operationId": "search",
+    "summary": "Search",
+    "description": "Patients by identifier, name, family, given, birthdate or gender; doses by patient; facilities (Organization, Location) by identifier, name or address-state. A search it does not know gets no results and a note.",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "description": "Such as Patient or Immunization.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A searchset Bundle.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "create",
+    "summary": "Send one record",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "description": "Such as Patient or Immunization.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Exist",
+      "in": "header",
+      "description": "Create only if this search finds nothing.",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/fhir+json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "It was already here.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "Kept.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be used.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "412": {
+      "description": "If-None-Exist did not point to one record.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 5 MB.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "XML. Send JSON.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Refused: it breaks a rule, or points to a patient who is not here.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "507": {
+      "description": "The practice server is full.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fhir/{kind}/{id}": {
+   "get": {
+    "operationId": "read",
+    "summary": "Read one record",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "description": "Such as Patient or Immunization.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "description": "The record's id.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The record.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not here.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "operationId": "update",
+    "summary": "Replace one record",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "description": "Such as Patient or Immunization.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "description": "The record's id.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-Match",
+      "in": "header",
+      "description": "Change only this version, such as W/\"2\".",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/fhir+json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Replaced.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "Kept.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be used.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "412": {
+      "description": "The change was made from an old version.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 5 MB.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "XML. Send JSON.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Refused: it breaks a rule, or points to a patient who is not here.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "507": {
+      "description": "The practice server is full.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "remove",
+    "summary": "Remove one record",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "description": "Such as Patient or Immunization.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "description": "The record's id.",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is gone."
+     },
+     "401": {
+      "description": "Sign-in is on, and the token is missing or old.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The name, or the website that asked, is not on this machine or your private network. Start it with --page-host to allow one.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Another record still points to it.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "State": {
+    "type": "object",
+    "description": "How the run stands.",
+    "required": [
+     "tasks",
+     "current",
+     "arrived",
+     "headline",
+     "tests",
+     "notes",
+     "notice"
+    ],
+    "properties": {
+     "tasks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Task"
+      }
+     },
+     "current": {
+      "type": "string",
+      "description": "The situation being tried, or empty."
+     },
+     "arrived": {
+      "type": "object",
+      "description": "Records that came for it, by kind.",
+      "additionalProperties": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "headline": {
+      "type": "string"
+     },
+     "tests": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Test"
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Things noticed about how your software sends."
+     },
+     "notice": {
+      "type": "string"
+     }
+    }
+   },
+   "Task": {
+    "type": "object",
+    "description": "Records to type into your software.",
+    "required": [
+     "code",
+     "title",
+     "expect",
+     "do",
+     "groups"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "expect": {
+      "type": "string",
+      "enum": [
+       "send",
+       "stop"
+      ],
+      "description": "stop means your software should refuse it."
+     },
+     "do": {
+      "type": "string"
+     },
+     "groups": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Group"
+      }
+     }
+    }
+   },
+   "Group": {
+    "type": "object",
+    "description": "One record.",
+    "required": [
+     "title",
+     "lines"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "description": "A label and its value."
+     }
+    }
+   },
+   "Start": {
+    "type": "object",
+    "description": "Which situation.",
+    "required": [
+     "code"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     }
+    }
+   },
+   "Done": {
+    "type": "object",
+    "description": "How it went.",
+    "required": [],
+    "properties": {
+     "stopped": {
+      "type": "boolean",
+      "description": "True if your software refused the record."
+     }
+    }
+   },
+   "Test": {
+    "type": "object",
+    "description": "One situation and what happened.",
+    "required": [
+     "code",
+     "title",
+     "expect",
+     "result",
+     "what",
+     "rules",
+     "calls"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "expect": {
+      "type": "string",
+      "enum": [
+       "send",
+       "stop"
+      ]
+     },
+     "result": {
+      "$ref": "#/components/schemas/Outcome"
+     },
+     "what": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "serverSaid": {
+      "type": "string",
+      "description": "FHIR's fixed code for the reason, such as `duplicate`. Never the server's own words."
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "calls": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Call"
+      }
+     },
+     "attested": {
+      "type": "boolean",
+      "description": "True when a person said so and Harmattan did not see it."
+     }
+    }
+   },
+   "Outcome": {
+    "type": "string",
+    "enum": [
+     "pass",
+     "fail",
+     "not_tested"
+    ],
+    "description": "not_tested is never a pass."
+   },
+   "Call": {
+    "type": "object",
+    "description": "One request.",
+    "required": [
+     "method",
+     "path",
+     "status"
+    ],
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "status": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "Report": {
+    "type": "object",
+    "description": "The whole run. `harmattan test --json` gives the same shape.",
+    "required": [
+     "schemaVersion",
+     "tool",
+     "pack",
+     "rulesId",
+     "address",
+     "how",
+     "started",
+     "notes",
+     "totals",
+     "tests",
+     "leftBehind",
+     "notice"
+    ],
+    "properties": {
+     "schemaVersion": {
+      "type": "integer",
+      "const": 1
+     },
+     "tool": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "rulesId": {
+      "type": "string",
+      "description": "Changes when any rule or list changes."
+     },
+     "address": {
+      "type": "string"
+     },
+     "software": {
+      "type": "string"
+     },
+     "how": {
+      "type": "string"
+     },
+     "started": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "totals": {
+      "$ref": "#/components/schemas/Totals"
+     },
+     "tests": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Test"
+      }
+     },
+     "leftBehind": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "notice": {
+      "type": "string"
+     }
+    }
+   },
+   "Totals": {
+    "type": "object",
+    "description": "Tests by outcome.",
+    "required": [
+     "pass",
+     "fail",
+     "notTested"
+    ],
+    "properties": {
+     "pass": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "fail": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "notTested": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "Record": {
+    "type": "object",
+    "description": "A FHIR R4 record, or a Bundle of them.",
+    "required": [
+     "resourceType"
+    ],
+    "properties": {
+     "resourceType": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "OperationOutcome": {
+    "type": "object",
+    "description": "A FHIR R4 OperationOutcome.",
+    "required": [
+     "resourceType",
+     "issue"
+    ],
+    "properties": {
+     "resourceType": {
+      "type": "string",
+      "const": "OperationOutcome"
+     },
+     "issue": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Issue"
+      }
+     }
+    }
+   },
+   "Issue": {
+    "type": "object",
+    "description": "One thing to fix or follow up.",
+    "required": [
+     "severity",
+     "code",
+     "details"
+    ],
+    "properties": {
+     "severity": {
+      "type": "string",
+      "enum": [
+       "fatal",
+       "error",
+       "warning",
+       "information"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": "FHIR's own word for the kind of problem."
+     },
+     "details": {
+      "type": "object",
+      "description": "What it is, and how to fix it.",
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "coding": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "The rule.",
+         "required": [
+          "system",
+          "code"
+         ],
+         "properties": {
+          "system": {
+           "type": "string"
+          },
+          "code": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "expression": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Where, as a FHIR path."
+     },
+     "diagnostics": {
+      "type": "string"
+     }
+    }
+   },
+   "Error": {
+    "type": "object",
+    "description": "What went wrong, in plain words.",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   },
+   "Practice": {
+    "type": "object",
+    "description": "The switches, and what your software sent.",
+    "required": [
+     "faults",
+     "fault",
+     "left",
+     "strict",
+     "signIn",
+     "hasKey",
+     "log",
+     "records",
+     "notes",
+     "inFrontOf"
+    ],
+    "properties": {
+     "faults": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Fault"
+      }
+     },
+     "fault": {
+      "type": "string",
+      "description": "The fault that is on, or empty."
+     },
+     "left": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Requests it still has to run. 0 means until switched off."
+     },
+     "strict": {
+      "type": "boolean",
+      "description": "Wrong records are refused."
+     },
+     "signIn": {
+      "type": "boolean",
+      "description": "Requests need a token."
+     },
+     "hasKey": {
+      "type": "boolean",
+      "description": "A public key was added."
+     },
+     "log": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Request"
+      },
+      "description": "The last 200 requests, newest first."
+     },
+     "records": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Records held, without the facility list."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Things noticed about how your software sends."
+     },
+     "inFrontOf": {
+      "type": "string",
+      "description": "The test system requests pass on to, or empty."
+     }
+    }
+   },
+   "Fault": {
+    "type": "object",
+    "description": "One thing that can go wrong.",
+    "required": [
+     "code",
+     "title",
+     "good"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "good": {
+      "type": "string",
+      "description": "What good software does."
+     }
+    }
+   },
+   "Request": {
+    "type": "object",
+    "description": "One request, without anything a record or an address says.",
+    "required": [
+     "n",
+     "at",
+     "method",
+     "path",
+     "sent",
+     "guarded",
+     "status",
+     "millis",
+     "fault",
+     "rules"
+    ],
+    "properties": {
+     "n": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "at": {
+      "type": "string",
+      "description": "UTC time."
+     },
+     "method": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string",
+      "description": "The kind of record, never its id."
+     },
+     "sent": {
+      "type": "string",
+      "description": "Kinds and numbers, such as transaction: 1 Patient, 1 Immunization."
+     },
+     "guarded": {
+      "type": "boolean",
+      "description": "It carried If-None-Exist or If-Match."
+     },
+     "status": {
+      "type": "integer",
+      "description": "0 when no answer was given."
+     },
+     "millis": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "fault": {
+      "type": "string"
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Rules that spoke about what was sent."
+     }
+    }
+   },
+   "Change": {
+    "type": "object",
+    "description": "What to switch. A part left out stays as it is.",
+    "properties": {
+     "fault": {
+      "type": "string",
+      "description": "A fault's code, or empty for none."
+     },
+     "times": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "How many requests the fault lasts. 0 means until switched off."
+     },
+     "strict": {
+      "type": "boolean"
+     },
+     "signIn": {
+      "type": "boolean"
+     },
+     "key": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Your public key as a JWK, RSA or P-384."
+     }
+    }
+   },
+   "Token": {
+    "type": "object",
+    "description": "A practice token.",
+    "required": [
+     "access_token",
+     "token_type",
+     "expires_in",
+     "scope"
+    ],
+    "properties": {
+     "access_token": {
+      "type": "string"
+     },
+     "token_type": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer",
+      "description": "Seconds."
+     },
+     "scope": {
+      "type": "string"
+     }
+    }
+   },
+   "TokenError": {
+    "type": "object",
+    "description": "Why no token was given.",
+    "required": [
+     "error",
+     "error_description"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     },
+     "error_description": {
+      "type": "string"
+     }
+    }
+   },
+   "SignIn": {
+    "type": "object",
+    "description": "Where and how to sign in, as SMART asks.",
+    "additionalProperties": true
+   }
+  }
+ }
+}

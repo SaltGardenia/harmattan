@@ -1,0 +1,96 @@
+{
+ "entry": [
+  {
+   "fullUrl": "https://example.org/Patient/a",
+   "resource": {
+    "active": true,
+    "address": [
+     {
+      "district": "en-aninri",
+      "state": "EN"
+     }
+    ],
+    "birthDate": "2026-02-01",
+    "gender": "female",
+    "id": "a",
+    "identifier": [
+     {
+      "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs",
+      "type": {
+       "coding": [
+        {
+         "code": "NIN",
+         "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs"
+        }
+       ]
+      },
+      "value": "00001234567"
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-28T09:00:00+01:00",
+     "profile": [
+      "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient"
+     ],
+     "tag": [
+      {
+       "code": "invented-by-harmattan",
+       "system": "https://github.com/ikechukwuifeanyi/harmattan/tags"
+      }
+     ]
+    },
+    "name": [
+     {
+      "family": "Okafor",
+      "given": [
+       "Adaeze"
+      ]
+     }
+    ],
+    "resourceType": "Patient"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/Immunization/b",
+   "resource": {
+    "doseQuantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 0.5
+    },
+    "expirationDate": "2027-12-31",
+    "id": "b",
+    "lotNumber": "INVENTED-1",
+    "meta": {
+     "lastUpdated": "2026-12-28T09:00:00+01:00",
+     "profile": [
+      "https://nphcda.gov.ng/ig/StructureDefinition/NgImmImmunization"
+     ],
+     "tag": [
+      {
+       "code": "invented-by-harmattan",
+       "system": "https://github.com/ikechukwuifeanyi/harmattan/tags"
+      }
+     ]
+    },
+    "occurrenceDateTime": "2026-01-02",
+    "patient": {
+     "reference": "Patient/a"
+    },
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "IMMZ.Z.DE1",
+       "system": "https://nphcda.gov.ng/ig/CodeSystem/ng-vaccine-local"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "resourceType": "Bundle",
+ "type": "collection"
+}

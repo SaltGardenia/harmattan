@@ -1,0 +1,19 @@
+# Render reads this when someone presses "Deploy to Render". See docs/install.md.
+# There is no disk, so users and history start again on each deploy. Use invented patients only.
+services:
+  - type: web
+    name: harmattan
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: HARMATTAN_FIRST_PASSWORD # find it under Environment, then sign in as "manager"
+        generateValue: true
+      - key: GOMEMLIMIT # the free plan has 512 MB
+        value: 400MiB
+      - key: HARMATTAN_PAGE_HOST
+        fromService:
+          name: harmattan
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

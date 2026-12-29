@@ -1,0 +1,13 @@
+*
+!go.mod
+!go.sum
+!*.go
+!api
+!cmd
+!deploy
+!docs
+!internal
+!packs
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.txt

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 906" width="760" height="906" role="img" aria-labelledby="name about">
+<title id="name">How Harmattan is built</title>
+<desc id="about">Five ways in lead to one core. It reads a record, checks it against the health standard and the Nigerian rules side by side, and gives one answer to people, pipelines, other systems and AI agents. Rule packs feed the Nigerian rules as data. Separately, the test commands save invented patients on a FHIR test server and compare what comes back, and a practice server checks what your software sends.</desc>
+<style>
+svg{--bg:#fff;--ink:#1E0D30;--soft:#64587A;--line:#8E7CAF;--edge:#C9BBE6;--box:#fff;--core:#F4F0FF;--strong:#46216D;font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media(prefers-color-scheme:dark){svg{--bg:#0F0D13;--ink:#EDEAF2;--soft:#A9A2B5;--line:#8A8299;--edge:#3B3547;--box:#16131B;--core:#1C1922;--strong:#46216D}}
+.bg{fill:var(--bg)}.box{fill:var(--box);stroke:var(--edge)}.core{fill:var(--core)}.strong{fill:var(--strong)}
+.line{fill:none;stroke:var(--line);stroke-width:1.6}.rule{stroke:var(--edge)}.tip{fill:var(--line)}
+text{text-anchor:middle}.t{fill:var(--ink);font-size:15px;font-weight:650}.s{fill:var(--soft);font-size:13.5px}.h{fill:var(--ink);font-size:17px;font-weight:700;text-anchor:start}.r{text-anchor:end}.t.w,.s.w{fill:#fff}
+</style>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="bg" width="760" height="906" rx="14"/>
+<text class="h" x="24" y="40">Five ways in</text>
+<rect class="box" x="24" y="56" width="132" height="58" rx="8"/>
+<text class="t" x="90" y="84">Files and folders</text>
+<text class="s" x="90" y="103">command line</text>
+<rect class="box" x="169" y="56" width="132" height="58" rx="8"/>
+<text class="t" x="235" y="84">Web page</text>
+<text class="s" x="235" y="103">checker, API</text>
+<rect class="box" x="314" y="56" width="132" height="58" rx="8"/>
+<text class="t" x="380" y="84">Live check</text>
+<text class="s" x="380" y="103">beside a system</text>
+<rect class="box" x="459" y="56" width="132" height="58" rx="8"/>
+<text class="t" x="525" y="84">AI agents</text>
+<text class="s" x="525" y="103">MCP</text>
+<rect class="box" x="604" y="56" width="132" height="58" rx="8"/>
+<text class="t" x="670" y="84">Go programs</text>
+<text class="s" x="670" y="103">library</text>
+<path class="line" d="M90 114V134"/>
+<path class="line" d="M235 114V134"/>
+<path class="line" d="M380 114V134"/>
+<path class="line" d="M525 114V134"/>
+<path class="line" d="M670 114V134"/>
+<path class="line" d="M90 134H670"/>
+<rect class="core" x="24" y="162" width="532" height="346" rx="14"/>
+<path class="line" d="M290 134V200" marker-end="url(#tip)"/>
+<text class="h" x="44" y="190">One core</text>
+<text class="s r" x="536" y="190">keeps nothing, sends nothing</text>
+<rect class="box" x="150" y="202" width="280" height="68" rx="8"/>
+<text class="t" x="290" y="226">Read</text>
+<text class="s" x="290" y="245">size limits, safe parsing,</text>
+<text class="s" x="290" y="263">warns if people look real</text>
+<rect class="box" x="48" y="310" width="226" height="76" rx="8"/>
+<text class="t" x="161" y="338">Health standard</text>
+<text class="s" x="161" y="357">FHIR R4, and the Nigerian</text>
+<text class="s" x="161" y="375">guide a record names</text>
+<rect class="box" x="306" y="310" width="226" height="76" rx="8"/>
+<text class="t" x="419" y="338">Nigerian rules</text>
+<text class="s" x="419" y="357">people, places, vaccines,</text>
+<text class="s" x="419" y="375">medicines, insurance</text>
+<path class="line" d="M290 270V290"/>
+<path class="line" d="M161 290H419"/>
+<path class="line" d="M161 290V308" marker-end="url(#tip)"/>
+<path class="line" d="M419 290V308" marker-end="url(#tip)"/>
+<path class="line" d="M161 386V408"/>
+<path class="line" d="M419 386V408"/>
+<path class="line" d="M161 408H419"/>
+<path class="line" d="M290 408V420" marker-end="url(#tip)"/>
+<rect class="strong" x="110" y="422" width="360" height="68" rx="8"/>
+<text class="t w" x="290" y="445">One answer</text>
+<text class="s w" x="290" y="464">accept, flag, reject or not checked,</text>
+<text class="s w" x="290" y="482">with the reason and the fix</text>
+<rect class="box" x="588" y="310" width="148" height="76" rx="8"/>
+<text class="t" x="662" y="338">Rule packs</text>
+<text class="s" x="662" y="357">national, state or</text>
+<text class="s" x="662" y="375">your own; only data</text>
+<path class="line" d="M588 348H534" marker-end="url(#tip)"/>
+<path class="line" d="M290 490V532"/>
+<path class="line" d="M108.5 532H651.5"/>
+<path class="line" d="M108.5 532V552" marker-end="url(#tip)"/>
+<rect class="box" x="24" y="554" width="169" height="76" rx="8"/>
+<text class="t" x="108.5" y="582">People</text>
+<text class="s" x="108.5" y="601">terminal, web page,</text>
+<text class="s" x="108.5" y="619">HTML report</text>
+<path class="line" d="M289.5 532V552" marker-end="url(#tip)"/>
+<rect class="box" x="205" y="554" width="169" height="76" rx="8"/>
+<text class="t" x="289.5" y="582">Pipelines</text>
+<text class="s" x="289.5" y="601">GitHub, GitLab,</text>
+<text class="s" x="289.5" y="619">JUnit, SARIF</text>
+<path class="line" d="M470.5 532V552" marker-end="url(#tip)"/>
+<rect class="box" x="386" y="554" width="169" height="76" rx="8"/>
+<text class="t" x="470.5" y="582">Other systems</text>
+<text class="s" x="470.5" y="601">JSON, FHIR</text>
+<text class="s" x="470.5" y="619">OperationOutcome</text>
+<path class="line" d="M651.5 532V552" marker-end="url(#tip)"/>
+<rect class="box" x="567" y="554" width="169" height="76" rx="8"/>
+<text class="t" x="651.5" y="582">AI agents</text>
+<text class="s" x="651.5" y="601">the same answer,</text>
+<text class="s" x="651.5" y="619">through MCP</text>
+<path class="rule" d="M24 662H736"/>
+<text class="h" x="24" y="694">Testing a whole system, with invented patients only</text>
+<rect class="box" x="24" y="714" width="190" height="70" rx="8"/>
+<text class="t" x="119" y="739">Test, simulate</text>
+<text class="s" x="119" y="758">harmattan test</text>
+<text class="s" x="119" y="776">harmattan simulate</text>
+<rect class="box" x="546" y="714" width="190" height="70" rx="8"/>
+<text class="t" x="641" y="748">Your FHIR test server</text>
+<text class="s" x="641" y="767">never a live one</text>
+<path class="line" d="M214 738H544" marker-end="url(#tip)"/>
+<path class="line" d="M546 764H216" marker-end="url(#tip)"/>
+<text class="s" x="380" y="730">saves invented patients</text>
+<text class="s" x="380" y="782">reads them back, compares, removes</text>
+<rect class="box" x="24" y="812" width="190" height="70" rx="8"/>
+<text class="t" x="119" y="846">Your software</text>
+<text class="s" x="119" y="865">anything that only sends</text>
+<rect class="box" x="546" y="812" width="190" height="70" rx="8"/>
+<text class="t" x="641" y="846">Practice server</text>
+<text class="s" x="641" y="865">can be down, slow or busy</text>
+<path class="line" d="M214 847H544" marker-end="url(#tip)"/>
+<text class="s" x="380" y="839">sends records</text>
+<text class="s" x="380" y="866">the same core checks them</text>
+</svg>

@@ -1,0 +1,184 @@
+# Contributing to Harmattan
+
+Harmattan helps health software handle real Nigerian patients. You can help without writing code: if you work in a Nigerian clinic, the most useful thing is a situation we don't cover yet.
+
+There is no agreement to sign. You keep the copyright in your work, share it under the project's Apache 2.0 licence, and [sign off](#sign-your-work) each commit.
+
+## Three rules that never bend
+1. **Invented patients only.** Never put a real person's record, or part of one, in code, tests, screenshots or messages. Hiding the name isn't enough.
+2. **Never quote a record back.** Reports and errors name the part, such as `birthDate`, never what it says.
+3. **"Could not check" is never a pass.**
+
+## Get started
+You need Go 1.26.
+
+```bash
+go test ./internal/rules
+```
+```bash
+go run ./cmd/harmattan try
+```
+The first takes seconds. The second shows every situation at work.
+
+Without Go, use Docker: `docker build -t harmattan:dev .`, then `docker run --rm --network none harmattan:dev try`.
+
+## Ways to help
+| You are | You can |
+|---|---|
+| A clinician or records officer | Tell us what happens in your clinic, or review a rule in your field |
+| A developer | Fix a bug, add a rule, or test Harmattan with your system |
+| A student | Try the [exercises](docs/exercises/README.md) and tell us where you got stuck |
+| A writer or designer | Make a page or a message clearer |
+| A programme or state team | Write a [rule pack](docs/rule-packs.md) |
+
+## Suggest a situation
+Tell us:
+- what happened, with every personal detail changed
+- how often you see it
+- what the software did, and what it should have done
+- where the rule is written down, if you know
+
+## Where things are
+| Folder | What it holds |
+|---|---|
+| `packs/ng/rules.json` | what each national rule says |
+| `packs/ng-immunisation/rules.json` | what each vaccine rule says |
+| `packs/ng-medicines/rules.json`, `packs/ng-insurance/rules.json` | what each medicine and insurance rule says |
+| `packs/ng-codes/rules.json` | what each rule for diagnosis and lab codes says |
+| `packs/ng/requirements.json` | what Nigeria asks of health software, with sources |
+| `packs/ng/seen.txt` | the version of each national guide we last looked at |
+| `packs/example/outreach.json` | an invented programme pack to copy |
+| `packs/ng/reference.json` | states, local government areas and vaccines |
+| `internal/rules/check.go` | how each Nigerian rule is checked |
+| `internal/patients/patients.go` | the situations |
+| `internal/standard` | the FHIR check |
+| `internal/engine` | joins both checks into one answer |
+| `internal/ready` | the readiness report |
+| `cmd/harmattan` | the commands |
+| `deploy` | installers, and files for pipelines and servers |
+| `docs` | the documentation, which the program and the website both show |
+| `brand` | the logo, colours and pictures, and the scripts that make them |
+
+`docs/architecture.md` explains why it is built this way.
+
+## Add a rule
+This is for rules that suit all of Nigeria. A rule for one programme or state goes in its own pack, with no Go code: see `docs/rule-packs.md`.
+
+First decide the answer. **Reject** only when the record is certainly wrong. If a real patient could look like this, **flag** it: a wrong reject can turn someone away.
+
+The example below flags an address with a local government area but no state. Harmattan does not have it, so you can add it for real.
+
+**1. Describe it** in `packs/ng/rules.json`, or `packs/ng-immunisation/rules.json` for vaccines, inside `rules`:
+
+```json
+{
+ "code": "NG-PLACE-005",
+ "title": "The address has no state",
+ "answer": "flag",
+ "why": "People often give only their local government area.",
+ "fix": "Add the state that the area belongs to.",
+ "source": "Harmattan's judgement",
+ "date": "2026-12-28",
+ "review": "awaiting_clinician"
+}
+```
+Give the document, version and page in `source`. If nothing written supports the rule, say `Harmattan's judgement`. Always set `review` to `awaiting_clinician`. Only a named clinician's review can change it.
+
+**2. Add its code** to the `implemented` list at the top of `internal/rules/check.go`.
+
+**3. Check for it** in the same file. This goes at the end of `place`:
+
+```go
+	if state == "" {
+		r.addAt(i, "NG-PLACE-005", "address", at, "")
+	}
+```
+Use `r.add` when there is only one such part, and `r.addAt` when there can be several, so that reports mark the right line. The last value is an optional detail. It must never hold anything the record says.
+
+**4. Show it at work.** Add a situation in `internal/patients/patients.go`:
+
+```go
+		{"no-state", "An address with no state", "flag", []string{"NG-PLACE-005"}, []m{with(child("a"), "address", []any{m{"district": "en-aninri"}})}},
+```
+The list names every rule that should speak, in alphabetical order.
+
+**5. Test the edges** in `TestEdges`, in `internal/rules/rules_test.go`. Always include a case that is close but fine:
+
+```go
+		{"an area and no state", at("", "en-aninri"), []string{"NG-PLACE-005"}},
+		{"a state and no area", at("EN", ""), nil},
+```
+
+The tests fail if you miss any of steps 1 to 4.
+
+**Does the draft national guide refuse a record you only flag?** Add it to `exceptions` in the same file, and say why in your change.
+
+## Before you send a change
+```bash
+gofmt -l cmd internal packs
+```
+```bash
+go vet ./...
+```
+```bash
+go test ./...
+```
+The first should print nothing. If you have a C compiler, also run `go test -race ./...`, which takes a few minutes.
+
+`.github/workflows/ci.yml` runs all of these on each change, with a race check, staticcheck, a scan for known weaknesses and a build of the container.
+
+If you changed an HTTP call, change its file in `api/` too, then run `go test ./internal/apidoc -update` to write `docs/api.md` again.
+
+If you changed the FHIR check or its library, also compare it with HL7's own cases. Set `HL7_CASES` to the `validator` folder of [FHIR/fhir-test-cases](https://github.com/FHIR/fhir-test-cases), then run `go test ./internal/standard -run Official -v`.
+
+To check Nigeria's own examples, set `CORE_EXAMPLES` to a folder of the example records from [ng-core](https://github.com/digitalhealth-gov-ng/ng-core), then run `go test ./internal/engine -run NigeriaCore -v`. `packs/ng/core.py` rebuilds the guide file from the published package.
+
+## Send it
+1. **Open an issue first** for a new rule, a new library or anything large. Small fixes can come straight in.
+2. **Fork the repository** and make a branch for one change.
+3. **Commit with a sign-off:** `git commit -s`.
+4. **Open a pull request.** Say what changed, why, its source and how you tested it. Say what you didn't test.
+
+A new library needs a reason: what it does, its licence, and why we shouldn't write that part ourselves.
+
+### Sign your work
+A sign-off says that you wrote the change, or have the right to share it. The full text is the [Developer Certificate of Origin](DCO), which Linux and many other projects use. It is one line in the commit message, with your name and the email in your Git settings:
+```
+Signed-off-by: Ada Okafor <ada@example.org>
+```
+`git commit -s` adds it for you. Forgot? `git rebase --signoff main` adds it to every commit on your branch, then push again with `git push --force-with-lease`. A check on the pull request says which commits lack one. The email becomes public, so use GitHub's private address if you prefer.
+
+### Use of AI tools
+You can use them. You must understand, test and be able to explain every line you send, because the sign-off is yours. Say in the pull request which tool you used and what it did. Don't add an AI tool as an author, a co-author or the one who signed off. `AGENTS.md` has the rules for agents.
+
+## What happens next
+| Step | Who | What they look at |
+|---|---|---|
+| 1. Checks | GitHub | Tests on Linux, macOS and Windows, known weaknesses, code scanning, and sign-offs. On your first pull requests a maintainer has to start them |
+| 2. First review | An automated reviewer, when one is on | Likely mistakes. It only comments. Answer what is right, and say why the rest isn't |
+| 3. Review | A maintainer, and someone from the field when a rule is about care | Whether it is correct, its source holds up, and people will understand it |
+| 4. Merge | A maintainer | All checks pass, every conversation is settled and a maintainer approves. Your commits become one |
+
+A person always decides. If you hear nothing for a week, leave a comment on the pull request. [How the project is run](GOVERNANCE.md) says who can do what.
+
+## Good first tasks
+- Add the example rule above.
+- Find the official document behind a rule whose source has no link, such as `NG-ID-001`.
+- Add an edge case to `TestEdges` for a rule that has none.
+- Open a `--sarif` report in your code editor and tell us what is hard to read.
+
+## Say what changed
+Add a line under `## Unreleased` in `CHANGELOG.md`, in the same pull request, when people will notice the change. Use Added, Changed, Removed, Fixed or Security, and **Rules** for anything that can change an answer. Write for the person who updates, not for us.
+
+The changelog page on the website and the notes on GitHub are made from this file, so never edit those.
+
+## Make a release
+For maintainers. Versions follow the rules at the top of `CHANGELOG.md`.
+1. Run `go run ./cmd/release 1.0.0` with the new version. It dates the changelog and writes the version into every file that names it. Merge that as one pull request.
+2. Push the tag, such as `v1.0.0`. `release.yml` stops if any file disagrees. Then it tests, builds, signs a record of the build and writes a draft release.
+3. Install from the draft on a clean machine, then publish it. `published.yml` updates the website and the MCP Registry.
+
+`standards.yml` looks at Nigeria's guides every Monday and opens an issue when one changes. Read the change, then write its new commit in `packs/ng/seen.txt`. Dependabot does the same for libraries.
+
+## Security problems and real patient data
+Don't open a public issue for a security problem, or if you find real patient data in the project. Report it privately from the repository's Security tab.

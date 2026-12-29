@@ -1,0 +1,42 @@
+{
+ "pack": "example-facility-number",
+ "version": "1.0.0",
+ "layer": "state",
+ "needs": {
+  "ng-national": "1.0.0",
+  "ng-immunisation": "1.0.0"
+ },
+ "add": [
+  {
+   "code": "EXB-FAC-001",
+   "title": "The facility number does not look right",
+   "answer": "flag",
+   "why": "In this invented scheme a facility number is EX, a dash and six digits. Harmattan ships no national rule, because we found no official format.",
+   "fix": "Copy the number from the owner's facility list.",
+   "source": "Example only, not a real numbering scheme",
+   "date": "2026-12-28",
+   "review": "not_needed",
+   "kind": "Immunization",
+   "part": "location.identifier",
+   "check": "location.identifier.where(system = 'https://facilities.example.org').all(value.matches('^EX-[0-9]{6}$'))",
+   "good": {
+    "resourceType": "Immunization",
+    "location": {
+     "identifier": {
+      "system": "https://facilities.example.org",
+      "value": "EX-000123"
+     }
+    }
+   },
+   "bad": {
+    "resourceType": "Immunization",
+    "location": {
+     "identifier": {
+      "system": "https://facilities.example.org",
+      "value": "123"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+# Four alerts, each with something a person can do. The numbers are starting points: set them from your own first month.
+groups:
+  - name: harmattan
+    rules:
+      - alert: HarmattanDown
+        expr: up{job="harmattan"} == 0
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: Records are not being checked
+          action: Restart Harmattan. Records should keep flowing without it.
+      - alert: HarmattanRejectsJumped
+        expr: >
+          sum(rate(harmattan_records_total{answer="reject"}[30m])) / sum(rate(harmattan_records_total[30m])) > 0.10
+          and sum(increase(harmattan_records_total[30m])) > 50
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of records are wrong"
+          action: Look up harmattan_findings_total by rule, then ask the sending system what changed.
+      - alert: HarmattanCannotCheck
+        expr: sum(increase(harmattan_refused_messages_total{reason=~"busy|slow|broke"}[15m])) > 5
+        for: 5m
+        labels: {severity: ticket}
+        annotations:
+          summary: Some messages went unchecked
+          action: Read Harmattan's log. Busy means it needs more processor.
+      - alert: HarmattanWrongKey
+        expr: sum(increase(harmattan_refused_messages_total{reason="sign_in"}[15m])) > 20
+        labels: {severity: ticket}
+        annotations:
+          summary: Something keeps using the wrong key
+          action: Check the sender's key. If no sender changed, treat it as an attack.

@@ -1,0 +1,47 @@
+{
+ "active": true,
+ "address": [
+  {
+   "district": "en-aninri",
+   "state": "EN"
+  }
+ ],
+ "birthDate": "1988-05-02",
+ "gender": "female",
+ "id": "a",
+ "identifier": [
+  {
+   "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs",
+   "type": {
+    "coding": [
+     {
+      "code": "NIN",
+      "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs"
+     }
+    ]
+   },
+   "value": "0000123456"
+  }
+ ],
+ "meta": {
+  "lastUpdated": "2026-12-28T09:00:00+01:00",
+  "profile": [
+   "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient"
+  ],
+  "tag": [
+   {
+    "code": "invented-by-harmattan",
+    "system": "https://github.com/ikechukwuifeanyi/harmattan/tags"
+   }
+  ]
+ },
+ "name": [
+  {
+   "family": "Bello",
+   "given": [
+    "Musa"
+   ]
+  }
+ ],
+ "resourceType": "Patient"
+}

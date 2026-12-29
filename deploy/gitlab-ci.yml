@@ -1,0 +1,30 @@
+# Copy into .gitlab-ci.yml. Problems show in the merge request's test report.
+health-records:
+  image: ghcr.io/ikechukwuifeanyi/harmattan:1.0.0-ci # works once the first release is out
+  stage: test
+  timeout: 10 minutes
+  script:
+    - harmattan check test-records --junit harmattan.xml
+    # Many old problems? Save them once with "harmattan check test-records --json > harmattan-known.json",
+    # then add --known harmattan-known.json above. Only new problems will fail.
+  artifacts:
+    when: always
+    reports:
+      junit: harmattan.xml
+    expire_in: 1 week
+
+# Remove this job if your software does not answer FHIR requests.
+health-system:
+  image: ghcr.io/ikechukwuifeanyi/harmattan:1.0.0-ci
+  stage: test
+  timeout: 15 minutes
+  services:
+    - name: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA # your software's own image
+      alias: app
+  script:
+    - harmattan test http://app:8080/fhir --test-system --junit harmattan-system.xml
+  artifacts:
+    when: always
+    reports:
+      junit: harmattan-system.xml
+    expire_in: 1 week

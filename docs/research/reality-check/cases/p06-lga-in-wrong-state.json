@@ -1,0 +1,46 @@
+{
+ "resourceType": "Patient",
+ "id": "p06-lga-in-wrong-state",
+ "meta": {
+  "lastUpdated": "2025-08-16T12:00:00Z",
+  "profile": [
+   "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient"
+  ]
+ },
+ "identifier": [
+  {
+   "type": {
+    "coding": [
+     {
+      "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs",
+      "code": "NIN"
+     }
+    ]
+   },
+   "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs",
+   "value": "12345678901"
+  }
+ ],
+ "active": true,
+ "name": [
+  {
+   "family": "Okafor",
+   "given": [
+    "Chinedu",
+    "Emeka"
+   ]
+  }
+ ],
+ "gender": "male",
+ "birthDate": "2020-05-15",
+ "address": [
+  {
+   "line": [
+    "No 10, Independence Layout"
+   ],
+   "city": "Enugu",
+   "district": "en-aninri",
+   "state": "KD"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "pack": "ng-national",
+ "version": "1.0.0",
+ "layer": "national",
+ "guide": {
+  "name": "ng.gov.digitalhealth.fhir-ig",
+  "version": "0.1.0"
+ },
+ "rules": [
+  {
+   "code": "NG-ID-001",
+   "title": "The national ID number is not 11 digits",
+   "answer": "reject",
+   "why": "A National Identification Number has exactly 11 digits.",
+   "fix": "Check the number against the person's NIN slip or card.",
+   "source": "NIMC number format",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-ID-002",
+   "title": "The patient has no ID",
+   "answer": "flag",
+   "why": "Many people arrive without an ID. Care should not wait for one.",
+   "fix": "Register them now and add an ID at the next visit.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PHONE-001",
+   "title": "The phone number is not a Nigerian mobile number",
+   "answer": "flag",
+   "why": "Nigerian mobile numbers have 11 digits and start with 07, 08 or 09, or use +234.",
+   "fix": "Ask for the number again.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PHONE-002",
+   "title": "Several patients share this phone number",
+   "answer": "flag",
+   "why": "Twins, siblings and whole families often share one phone. It does not mean they are the same person.",
+   "fix": "Keep the records separate. Use names and birth dates to tell them apart.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-NAME-001",
+   "title": "The baby has no name yet",
+   "answer": "flag",
+   "why": "Many babies are vaccinated before their naming day.",
+   "fix": "Register the baby now, linked to the mother, and add the name later.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-NAME-002",
+   "title": "The person has only one name",
+   "answer": "flag",
+   "why": "Some people use a single name.",
+   "fix": "Accept it. Do not invent a second name.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-NAME-003",
+   "title": "The patient has no name at all",
+   "answer": "flag",
+   "why": "An unknown patient still needs care, but the record is easy to lose.",
+   "fix": "Add a name when it is known.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-NAME-004",
+   "title": "This may be the same person as another patient",
+   "answer": "flag",
+   "why": "Two records share a birth date and have the same names in another order, in a slightly different spelling, or with one name left out. Clinics often create a second record this way.",
+   "fix": "Ask the person or their family, and check both records. Never join them on this alone.",
+   "source": "Mutemaringa and others, 2023, doi.org/10.23889/ijpds.v8i1.1771 (South Africa); no Nigerian study found",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-DATE-001",
+   "title": "The birth date is in the future",
+   "answer": "reject",
+   "why": "Nobody can be registered before they are born.",
+   "fix": "Check the year first. It is the most common slip.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-DATE-002",
+   "title": "The birth date makes the person over 120 years old",
+   "answer": "flag",
+   "why": "This is almost always a typing mistake.",
+   "fix": "Check the birth year.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-DATE-003",
+   "title": "The birth date is only partly known",
+   "answer": "flag",
+   "why": "Many people do not know their exact birth date.",
+   "fix": "Accept it and keep it marked as partial. Do not fill in a made-up day.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-DATE-004",
+   "title": "A date cannot be read",
+   "answer": "reject",
+   "why": "The date is not written in a form the health standard allows.",
+   "fix": "Write dates as year-month-day, such as 2026-08-10.",
+   "source": "HL7 FHIR R4 date format",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PLACE-001",
+   "title": "The state is not on the national list",
+   "answer": "reject",
+   "why": "The state code is not one of the 36 states or the FCT.",
+   "fix": "Use the two-letter code from the national list.",
+   "source": "NPHCDA Immunization guide 0.9.0 (draft)",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PLACE-002",
+   "title": "The local government area is not in this state",
+   "answer": "reject",
+   "why": "Each local government area belongs to exactly one state.",
+   "fix": "Correct the state or the local government area.",
+   "source": "NPHCDA Immunization guide 0.9.0 (draft)",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PLACE-003",
+   "title": "The local government area is not on the national list",
+   "answer": "reject",
+   "why": "The code is not one of the 774 local government areas.",
+   "fix": "Choose the area from the national list.",
+   "source": "NPHCDA Immunization guide 0.9.0 (draft)",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-PLACE-004",
+   "title": "The ward belongs to another local government area",
+   "answer": "flag",
+   "why": "The ward name is known, but in a different local government area. Outreach teams would be sent to the wrong place.",
+   "fix": "Ask which ward they live in, then correct the ward or the area.",
+   "source": "GRID3 Operational Wards v4.0, October 2026; not an official list",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-KIND-001",
+   "title": "No Nigerian rules cover this kind of record yet",
+   "answer": "not_checked",
+   "why": "Harmattan has no Nigerian rules of its own for this kind, and the record does not name a Nigerian guide it could be checked against.",
+   "fix": "If your software follows Nigeria Core, name its profile in the record. Otherwise do not count this record as passed.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "not_needed"
+  }
+ ],
+ "exceptions": {
+  "why": "Nigeria's draft guides refuse these records, but the FHIR standard allows them and clinics meet them every day. Harmattan flags them instead. A clinician must confirm each one.",
+  "list": [
+   {
+    "kind": "Patient",
+    "part": "name.given",
+    "rules": [
+     "NG-NAME-001",
+     "NG-NAME-002"
+    ]
+   },
+   {
+    "kind": "Patient",
+    "part": "name.family",
+    "rules": [
+     "NG-NAME-002"
+    ]
+   },
+   {
+    "kind": "Patient",
+    "part": "name",
+    "rules": [
+     "NG-NAME-003"
+    ]
+   },
+   {
+    "kind": "Patient",
+    "part": "identifier",
+    "rules": [
+     "NG-ID-002"
+    ]
+   }
+  ]
+ }
+}

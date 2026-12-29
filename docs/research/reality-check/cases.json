@@ -1,0 +1,72 @@
+[
+ {
+  "name": "p00-ordinary-child",
+  "want": "accept",
+  "why": "control"
+ },
+ {
+  "name": "p01-newborn-not-yet-named",
+  "want": "accept",
+  "why": "vaccinated before naming"
+ },
+ {
+  "name": "p02-single-name-adult",
+  "want": "accept",
+  "why": "person uses one name"
+ },
+ {
+  "name": "p03-no-id-at-all",
+  "want": "accept",
+  "why": "no NIN, card or phone"
+ },
+ {
+  "name": "p04-nin-10-digits",
+  "want": "reject",
+  "why": "NIN must have 11 digits"
+ },
+ {
+  "name": "p05-nin-has-letters",
+  "want": "reject",
+  "why": "NIN must be digits"
+ },
+ {
+  "name": "p06-lga-in-wrong-state",
+  "want": "reject",
+  "why": "Aninri is in Enugu, not Kaduna"
+ },
+ {
+  "name": "p07-born-in-future",
+  "want": "reject",
+  "why": "birth date 2031"
+ },
+ {
+  "name": "p08-made-up-lga",
+  "want": "reject",
+  "why": "control: LGA not in national list"
+ },
+ {
+  "name": "i00-ordinary-dose",
+  "want": "accept",
+  "why": "control"
+ },
+ {
+  "name": "i01-paper-record-no-lot",
+  "want": "accept",
+  "why": "old paper card has no lot number"
+ },
+ {
+  "name": "i02-expired-vaccine-used",
+  "want": "reject",
+  "why": "given after expiry date"
+ },
+ {
+  "name": "i03-dose-in-future",
+  "want": "reject",
+  "why": "given in 2031"
+ },
+ {
+  "name": "i04-made-up-vaccine",
+  "want": "reject",
+  "why": "control: vaccine not in national list"
+ }
+]

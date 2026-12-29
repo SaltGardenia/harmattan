@@ -1,0 +1,103 @@
+{
+ "pack": "ng-immunisation",
+ "version": "1.0.0",
+ "layer": "programme",
+ "needs": {
+  "ng-national": "1.0.0"
+ },
+ "guide": {
+  "name": "ng.gov.nphcda.immunization",
+  "version": "0.9.0"
+ },
+ "rules": [
+  {
+   "code": "NG-VAX-001",
+   "title": "The vaccine is not on the national list",
+   "answer": "reject",
+   "why": "The code is not in the national vaccine list.",
+   "fix": "Choose the vaccine from the national list.",
+   "source": "NPHCDA Immunization guide 0.9.0 (draft)",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-002",
+   "title": "The vaccine had expired when it was given",
+   "answer": "reject",
+   "why": "The expiry date is before the day of the dose.",
+   "fix": "Check both dates. If they are right, tell the clinic lead: the child may need another dose.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-003",
+   "title": "The dose is dated in the future",
+   "answer": "reject",
+   "why": "A dose already given cannot have a future date.",
+   "fix": "Check the year and the device's clock.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-004",
+   "title": "The dose is dated before the child was born",
+   "answer": "reject",
+   "why": "One of the two dates must be wrong.",
+   "fix": "Check the birth date and the dose date.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-005",
+   "title": "The lot number or expiry date is missing",
+   "answer": "flag",
+   "why": "Old paper cards often have neither. The dose still counts.",
+   "fix": "Keep the dose. Add the missing details only if you can find them.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-006",
+   "title": "An earlier dose is missing",
+   "answer": "flag",
+   "why": "The child may have had it at another clinic.",
+   "fix": "Ask for the child's card before repeating a dose.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-VAX-007",
+   "title": "The same dose is recorded twice for this child",
+   "answer": "flag",
+   "why": "Two clinics may have entered it, or it was uploaded twice.",
+   "fix": "Compare the two records. Do not delete either one automatically.",
+   "source": "Harmattan's judgement",
+   "date": "2026-12-28",
+   "review": "awaiting_clinician"
+  }
+ ],
+ "exceptions": {
+  "why": "Nigeria's draft guides refuse these records, but the FHIR standard allows them and clinics meet them every day. Harmattan flags them instead. A clinician must confirm each one.",
+  "list": [
+   {
+    "kind": "Immunization",
+    "part": "lotNumber",
+    "rules": [
+     "NG-VAX-005"
+    ]
+   },
+   {
+    "kind": "Immunization",
+    "part": "expirationDate",
+    "rules": [
+     "NG-VAX-005"
+    ]
+   }
+  ]
+ }
+}

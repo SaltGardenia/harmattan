@@ -1,0 +1,123 @@
+{
+  "outcomes": [
+    {
+      "fileInfo": {
+        "fileName": "own-Patient-patient-003.json",
+        "fileContent": "{\"resourceType\":\"Patient\",\"id\":\"patient-003\",\"meta\":{\"lastUpdated\":\"2025-08-16T12:00:00Z\",\"profile\":[\"https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient\"]},\"text\":{\"status\":\"generated\",\"div\":\"\u003cdiv xmlns\u003d\\\"http://www.w3.org/1999/xhtml\\\"\u003e\u003cp\u003e\u003cb\u003ePatient\u003c/b\u003e: Chinedu Obi (male), born 1990-11-11\u003c/p\u003e\u003cp\u003e\u003cb\u003eIdentifiers\u003c/b\u003e: MRN: ENU-445-9932\u003c/p\u003e\u003cp\u003e\u003cb\u003eAddress\u003c/b\u003e: Enugu City, Enugu State, Nigeria\u003c/p\u003e\u003c/div\u003e\"},\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\"code\":\"MRN\"}]},\"system\":\"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\"value\":\"LUTH-MRN-2025-0789\"},{\"type\":{\"coding\":[{\"system\":\"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\"code\":\"MOBILE\"}]},\"system\":\"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\"value\":\"08051234567\"}],\"active\":true,\"name\":[{\"family\":\"Adeyemi\",\"given\":[\"Tolu\",\"Oluwatobi\"]}],\"gender\":\"male\",\"birthDate\":\"2022-09-21\",\"address\":[{\"line\":[\"Flat 3, Block B, Surulere Housing Estate\"],\"city\":\"Surulere\",\"district\":\"la-surulere\",\"state\":\"LA\"}],\"contact\":[{\"relationship\":[{\"text\":\"MOTHER\"}],\"name\":{\"family\":\"Adeyemi\",\"given\":[\"Kemi\"]},\"telecom\":[{\"system\":\"phone\",\"value\":\"08063456789\"}],\"address\":{\"extension\":[{\"url\":\"https://nphcda.gov.ng/ig/StructureDefinition/nigeria-administrative-ward\",\"valueCodeableConcept\":{\"coding\":[{\"code\":\"fc-amac-gurdi\",\"display\":\"Gurdi\"}]}}],\"line\":[\"Flat 3, Block B, Surulere Housing Estate\"],\"city\":\"Surulere\",\"district\":\"la-surulere\",\"state\":\"LA\"}}]}",
+        "fileType": "json"
+      },
+      "issues": [
+        {
+          "source": "TerminologyEngine",
+          "line": 1,
+          "col": 526,
+          "location": "Patient.identifier[0].type.coding[0].system",
+          "message": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "messageId": "UNKNOWN_CODESYSTEM",
+          "type": "NOTFOUND",
+          "level": "WARNING",
+          "html": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 1,
+          "col": 526,
+          "location": "Patient.identifier[0].type",
+          "message": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MRN)",
+          "messageId": "Terminology_TX_NoValid_2_CC",
+          "type": "CODEINVALID",
+          "level": "WARNING",
+          "html": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MRN)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 1,
+          "col": 729,
+          "location": "Patient.identifier[1].type.coding[0].system",
+          "message": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "messageId": "UNKNOWN_CODESYSTEM",
+          "type": "NOTFOUND",
+          "level": "WARNING",
+          "html": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 1,
+          "col": 729,
+          "location": "Patient.identifier[1].type",
+          "message": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MOBILE)",
+          "messageId": "Terminology_TX_NoValid_2_CC",
+          "type": "CODEINVALID",
+          "level": "WARNING",
+          "html": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#MOBILE)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 1102,
+          "location": "Patient.contact[0].relationship[0]",
+          "message": "No code provided, and a code should be provided from the value set \u0027Patient Contact Relationship \u0027 (http://hl7.org/fhir/ValueSet/patient-contactrelationship|4.0.1)",
+          "messageId": "Terminology_TX_Code_ValueSet_Ext",
+          "type": "CODEINVALID",
+          "level": "WARNING",
+          "html": "No code provided, and a code should be provided from the value set \u0027Patient Contact Relationship \u0027 (http://hl7.org/fhir/ValueSet/patient-contactrelationship|4.0.1)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 1,
+          "col": 1386,
+          "location": "Patient.contact[0].address.extension[0].value.ofType(CodeableConcept).coding[0]",
+          "message": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+          "messageId": "Coding_has_no_system__cannot_validate",
+          "type": "INVALID",
+          "level": "WARNING",
+          "html": "Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        }
+      ]
+    }
+  ],
+  "sessionId": "2d23b9b1-70a9-4a2f-a70f-c3a1e4cd2e80",
+  "validationTimes": {}
+}

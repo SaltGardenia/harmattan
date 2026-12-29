@@ -1,0 +1,34 @@
+name: A situation from a clinic
+description: Something that happens in Nigerian care and Harmattan does not cover. No code needed.
+labels: [situation]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Change every name, number, date and place first.
+    validations:
+      required: true
+  - type: textarea
+    id: often
+    attributes:
+      label: How often do you see it?
+    validations:
+      required: true
+  - type: textarea
+    id: software
+    attributes:
+      label: What did the software do, and what should it have done?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Is it written down anywhere?
+      description: A guideline, form or circular, with the page if you know it.
+  - type: checkboxes
+    attributes:
+      label: Patients
+      options:
+        - label: Nothing here comes from a real person's record
+          required: true

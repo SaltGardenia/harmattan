@@ -1,0 +1,55 @@
+{
+ "resourceType": "Immunization",
+ "id": "i03-dose-in-future",
+ "meta": {
+  "profile": [
+   "https://nphcda.gov.ng/ig/StructureDefinition/NgImmImmunization"
+  ]
+ },
+ "status": "completed",
+ "vaccineCode": {
+  "coding": [
+   {
+    "system": "https://nphcda.gov.ng/ig/CodeSystem/ng-vaccine-local",
+    "code": "IMMZ.Z.DE4",
+    "display": "Pentavalent 1"
+   }
+  ]
+ },
+ "patient": {
+  "reference": "Patient/patient-001"
+ },
+ "occurrenceDateTime": "2031-08-10T09:35:00+01:00",
+ "lotNumber": "PENTA-LOT-24-0098",
+ "expirationDate": "2026-03-31",
+ "site": {
+  "coding": [
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActSite",
+    "code": "LA",
+    "display": "Left arm"
+   }
+  ]
+ },
+ "route": {
+  "coding": [
+   {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-RouteOfAdministration",
+    "code": "IM",
+    "display": "Injection, intramuscular"
+   }
+  ]
+ },
+ "doseQuantity": {
+  "value": 0.5,
+  "unit": "mL",
+  "system": "http://unitsofmeasure.org",
+  "code": "mL"
+ },
+ "protocolApplied": [
+  {
+   "series": "RI Infant",
+   "doseNumberPositiveInt": 1
+  }
+ ]
+}

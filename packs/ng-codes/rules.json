@@ -1,0 +1,40 @@
+{
+ "pack": "ng-codes",
+ "version": "1.0.0",
+ "layer": "programme",
+ "needs": {
+  "ng-national": "1.0.0"
+ },
+ "rules": [
+  {
+   "code": "NG-DIAG-001",
+   "title": "The diagnosis uses no national code list",
+   "answer": "flag",
+   "why": "Nigeria plans to share diagnoses in SNOMED CT, or in ICD-11 where that costs too much. Other systems can't read a local code or plain words.",
+   "fix": "Add an ICD-11 or SNOMED CT code beside the one you use now. Keep your own code too.",
+   "source": "Nigeria Digital Health Architecture (December 2025), page 22",
+   "date": "2026-12-29",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-LAB-001",
+   "title": "The lab result uses no national code list",
+   "answer": "flag",
+   "why": "Nigeria plans to share laboratory results in LOINC or SNOMED CT. A result under a laboratory's own code can't be compared with one from elsewhere.",
+   "fix": "Add the LOINC code for the test beside the one you use now. Keep your own code too.",
+   "source": "Nigeria Digital Health Architecture (December 2025), page 22",
+   "date": "2026-12-29",
+   "review": "awaiting_clinician"
+  },
+  {
+   "code": "NG-LAB-002",
+   "title": "The LOINC number is mistyped",
+   "answer": "flag",
+   "why": "The last digit of a LOINC number is worked out from the others. This one does not match, so a digit is wrong or two were swapped.",
+   "fix": "Copy the number again from the test list. It may point to another test.",
+   "source": "LOINC Users' Guide, appendix C, calculating Mod 10 check digits",
+   "date": "2026-12-29",
+   "review": "awaiting_clinician"
+  }
+ ]
+}

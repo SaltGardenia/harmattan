@@ -1,0 +1,147 @@
+# Tests Harmattan itself. To test your own software with Harmattan, copy deploy/github-actions.yml.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1" # Mondays, because new weaknesses are found in old code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GOTOOLCHAIN: local
+  HARMATTAN_COUNTS: "off"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Formatting
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - name: Libraries are listed and unchanged
+        run: go mod tidy -diff && go mod verify
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Builds for the computers people use
+        run: |
+          for on in linux/amd64 linux/arm64 windows/amd64 darwin/amd64 darwin/arm64; do
+            GOOS="${on%/*}" GOARCH="${on#*/}" CGO_ENABLED=0 go build -trimpath -o /dev/null ./cmd/harmattan
+          done
+
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test -race -timeout 40m ./...
+
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Common mistakes
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: Known weaknesses in the code and its libraries
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t harmattan:ci .
+      - name: Every situation, with no network
+        run: docker run --rm --network none --read-only --cap-drop ALL harmattan:ci try
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Install, try and remove
+        if: runner.os != 'Windows'
+        run: |
+          sh deploy/release.sh 0.0.1 dist
+          sh dist/install.sh --from dist --to "$RUNNER_TEMP/bin"
+          "$RUNNER_TEMP/bin/harmattan" try
+          sh dist/install.sh --uninstall --to "$RUNNER_TEMP/bin"
+          test ! -e "$RUNNER_TEMP/bin/harmattan"
+      - name: Install, try and remove on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory dist | Out-Null
+          go build -trimpath -ldflags "-X main.version=0.0.1" -o harmattan.exe ./cmd/harmattan
+          if ($LASTEXITCODE) { exit 1 }
+          Compress-Archive harmattan.exe, LICENSE dist\harmattan_0.0.1_windows_amd64.zip
+          $sum = (Get-FileHash dist\harmattan_0.0.1_windows_amd64.zip).Hash.ToLower()
+          Set-Content dist\SHA256SUMS "$sum  harmattan_0.0.1_windows_amd64.zip" -Encoding ascii
+          $to = Join-Path $env:RUNNER_TEMP 'bin'
+          .\deploy\install.ps1 -From dist -To $to
+          & $to\harmattan.exe try
+          if ($LASTEXITCODE) { exit 1 }
+          .\deploy\install.ps1 -Uninstall -To $to
+          if (Test-Path $to\harmattan.exe) { exit 1 }
+
+  team-page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: The server script, as a real service
+        run: |
+          PLATFORMS=linux/amd64 sh deploy/release.sh 0.0.1 dist
+          sudo sh dist/server.sh --from dist >/dev/null
+          sudo sh dist/server.sh --from dist >/dev/null # an update keeps the users
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4880/)" = 401
+          sudo systemctl disable --now harmattan-team
+      - name: Docker Compose
+        run: |
+          docker build -t harmattan:ci .
+          HARMATTAN_FIRST_PASSWORD="$(openssl rand -hex 32)"
+          export HARMATTAN_FIRST_PASSWORD HARMATTAN_IMAGE=harmattan:ci
+          docker compose -f deploy/team.yml up -d --wait
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4880/)" = 401
+          docker compose -f deploy/team.yml down -v

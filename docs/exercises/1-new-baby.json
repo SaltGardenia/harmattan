@@ -1,0 +1,44 @@
+{
+ "active": true,
+ "address": [
+  {
+   "district": "en-aninri",
+   "state": "EN"
+  }
+ ],
+ "birthDate": "2026-12-24",
+ "gender": "female",
+ "id": "a",
+ "identifier": [
+  {
+   "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs",
+   "type": {
+    "coding": [
+     {
+      "code": "MOBILE",
+      "system": "https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs"
+     }
+    ]
+   },
+   "value": "08000000101"
+  }
+ ],
+ "meta": {
+  "lastUpdated": "2026-12-28T09:00:00+01:00",
+  "profile": [
+   "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient"
+  ],
+  "tag": [
+   {
+    "code": "invented-by-harmattan",
+    "system": "https://github.com/ikechukwuifeanyi/harmattan/tags"
+   }
+  ]
+ },
+ "name": [
+  {
+   "family": "Okafor"
+  }
+ ],
+ "resourceType": "Patient"
+}

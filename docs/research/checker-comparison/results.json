@@ -1,0 +1,116 @@
+[
+ {
+  "Name": "i00-ordinary-dose.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "i01-paper-record-no-lot.json",
+  "Valid": false,
+  "Errors": [
+   "Minimum cardinality of 'Immunization.lotNumber' is 1, but found 0",
+   "Minimum cardinality of 'Immunization.expirationDate' is 1, but found 0"
+  ]
+ },
+ {
+  "Name": "i02-expired-vaccine-used.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "i03-dose-in-future.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "i04-made-up-vaccine.json",
+  "Valid": false,
+  "Errors": [
+   "None of the codings provided are in the value set 'https://nphcda.gov.ng/ig/ValueSet/ng-vaccine-local-vs', and a coding from this value set is required (codes = https://nphcda.gov.ng/ig/CodeSystem/ng-vaccine-local#NOPE)",
+   "The code 'NOPE' is not valid in the CodeSystem 'https://nphcda.gov.ng/ig/CodeSystem/ng-vaccine-local'"
+  ]
+ },
+ {
+  "Name": "own-Immunization-immunization-001.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "own-Immunization-immunization-002.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "own-Immunization-immunization-003.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "own-Patient-patient-001.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "own-Patient-patient-002.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "own-Patient-patient-003.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p00-ordinary-child.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p01-newborn-not-yet-named.json",
+  "Valid": false,
+  "Errors": [
+   "Minimum cardinality of 'Patient.name[0].given' is 1, but found 0"
+  ]
+ },
+ {
+  "Name": "p02-single-name-adult.json",
+  "Valid": false,
+  "Errors": [
+   "Minimum cardinality of 'Patient.name[0].given' is 1, but found 0"
+  ]
+ },
+ {
+  "Name": "p03-no-id-at-all.json",
+  "Valid": false,
+  "Errors": [
+   "Minimum cardinality of 'Patient.identifier' is 1, but found 0"
+  ]
+ },
+ {
+  "Name": "p04-nin-10-digits.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p05-nin-has-letters.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p06-lga-in-wrong-state.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p07-born-in-future.json",
+  "Valid": true,
+  "Errors": null
+ },
+ {
+  "Name": "p08-made-up-lga.json",
+  "Valid": false,
+  "Errors": [
+   "The value provided ('en-nowhere') is not in the value set 'https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas' (required)"
+  ]
+ }
+]

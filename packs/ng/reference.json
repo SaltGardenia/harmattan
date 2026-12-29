@@ -1,0 +1,3306 @@
+{
+ "source": {
+  "name": "NPHCDA Immunization guide 0.9.0 (draft), CC0-1.0",
+  "url": "https://build.fhir.org/ig/Nigeria-FHIR-Community/NPHCDA-ImmunizationIG/",
+  "checked": "2026-12-28"
+ },
+ "corrections": [
+  {
+   "code": "ka-sanga",
+   "state": "KD",
+   "why": "The official code starts with KA, which is not a state code. Kaduna uses KD and is one LGA short without it."
+  },
+  {
+   "code": "IMMZ.Z.DE28",
+   "why": "Tetanus diphtheria has no dose number in the guide and is repeated through life, so dose order and repeats are not checked."
+  },
+  {
+   "code": "patient-identifier-cs",
+   "why": "The guide publishes this code list under CodeSystem/ but its own patient rule demands the address under ValueSet/. Harmattan knows both, so the codes can be checked."
+  }
+ ],
+ "states": {
+  "AB": "Abia",
+  "AD": "Adamawa",
+  "AK": "Akwa Ibom",
+  "AN": "Anambra",
+  "BA": "Bauchi",
+  "BY": "Bayelsa",
+  "BE": "Benue",
+  "BO": "Borno",
+  "CR": "Cross River",
+  "DE": "Delta",
+  "EB": "Ebonyi",
+  "ED": "Edo",
+  "EK": "Ekiti",
+  "EN": "Enugu",
+  "GO": "Gombe",
+  "IM": "Imo",
+  "JI": "Jigawa",
+  "KD": "Kaduna",
+  "KN": "Kano",
+  "KT": "Katsina",
+  "KB": "Kebbi",
+  "KO": "Kogi",
+  "KW": "Kwara",
+  "LA": "Lagos",
+  "NA": "Nasarawa",
+  "NI": "Niger",
+  "OG": "Ogun",
+  "ON": "Ondo",
+  "OS": "Osun",
+  "OY": "Oyo",
+  "PL": "Plateau",
+  "RI": "Rivers",
+  "SO": "Sokoto",
+  "TA": "Taraba",
+  "YO": "Yobe",
+  "ZA": "Zamfara",
+  "FC": "Federal Capital Territory (FCT)"
+ },
+ "lgas": {
+  "ab-aba-north": {
+   "name": "Aba North",
+   "state": "AB"
+  },
+  "ab-aba-south": {
+   "name": "Aba South",
+   "state": "AB"
+  },
+  "ab-arochukwu": {
+   "name": "Arochukwu",
+   "state": "AB"
+  },
+  "ab-bende": {
+   "name": "Bende",
+   "state": "AB"
+  },
+  "ab-ikwuano": {
+   "name": "Ikwuano",
+   "state": "AB"
+  },
+  "ab-isiala-ngwa-north": {
+   "name": "Isiala Ngwa North",
+   "state": "AB"
+  },
+  "ab-isiala-ngwa-south": {
+   "name": "Isiala Ngwa South",
+   "state": "AB"
+  },
+  "ab-isuikwuato": {
+   "name": "Isuikwuato",
+   "state": "AB"
+  },
+  "ab-obingwa": {
+   "name": "Obingwa",
+   "state": "AB"
+  },
+  "ab-ohafia": {
+   "name": "Ohafia",
+   "state": "AB"
+  },
+  "ab-osisioma-ngwa": {
+   "name": "Osisioma Ngwa South",
+   "state": "AB"
+  },
+  "ab-ugwunagbo": {
+   "name": "Ugwunagbo",
+   "state": "AB"
+  },
+  "ab-ukwa-east": {
+   "name": "Ukwa East",
+   "state": "AB"
+  },
+  "ab-ukwa-west": {
+   "name": "Ukwa West",
+   "state": "AB"
+  },
+  "ab-umuahia-north": {
+   "name": "Umuahia North",
+   "state": "AB"
+  },
+  "ab-umuahia-south": {
+   "name": "Umuahia South",
+   "state": "AB"
+  },
+  "ab-umu-nneochi": {
+   "name": "Umu Nneochi",
+   "state": "AB"
+  },
+  "ad-demsa": {
+   "name": "Demsa",
+   "state": "AD"
+  },
+  "ad-fufore": {
+   "name": "Fufore",
+   "state": "AD"
+  },
+  "ad-ganye": {
+   "name": "Ganye",
+   "state": "AD"
+  },
+  "ad-girei": {
+   "name": "Girei",
+   "state": "AD"
+  },
+  "ad-gombi": {
+   "name": "Gombi",
+   "state": "AD"
+  },
+  "ad-guyuk": {
+   "name": "Guyuk",
+   "state": "AD"
+  },
+  "ad-hong": {
+   "name": "Hong",
+   "state": "AD"
+  },
+  "ad-jada": {
+   "name": "Jada",
+   "state": "AD"
+  },
+  "ad-lamurde": {
+   "name": "Lamurde",
+   "state": "AD"
+  },
+  "ad-madagali": {
+   "name": "Madagali",
+   "state": "AD"
+  },
+  "ad-maiha": {
+   "name": "Maiha",
+   "state": "AD"
+  },
+  "ad-mayo-belwa": {
+   "name": "Mayo Belwa",
+   "state": "AD"
+  },
+  "ad-michika": {
+   "name": "Michika",
+   "state": "AD"
+  },
+  "ad-mubi-north": {
+   "name": "Mubi North",
+   "state": "AD"
+  },
+  "ad-mubi-south": {
+   "name": "Mubi South",
+   "state": "AD"
+  },
+  "ad-numan": {
+   "name": "Numan",
+   "state": "AD"
+  },
+  "ad-shelleng": {
+   "name": "Shelleng",
+   "state": "AD"
+  },
+  "ad-song": {
+   "name": "Song",
+   "state": "AD"
+  },
+  "ad-toungo": {
+   "name": "Toungo",
+   "state": "AD"
+  },
+  "ad-yola-north": {
+   "name": "Yola North",
+   "state": "AD"
+  },
+  "ad-yola-south": {
+   "name": "Yola South",
+   "state": "AD"
+  },
+  "ak-abak": {
+   "name": "Abak",
+   "state": "AK"
+  },
+  "ak-eastern-obolo": {
+   "name": "Eastern Obolo",
+   "state": "AK"
+  },
+  "ak-eket": {
+   "name": "Eket",
+   "state": "AK"
+  },
+  "ak-esit-eket": {
+   "name": "Esit Eket (Uquo)",
+   "state": "AK"
+  },
+  "ak-essien-udim": {
+   "name": "Essien Udim",
+   "state": "AK"
+  },
+  "ak-etim-ekpo": {
+   "name": "Etim Ekpo",
+   "state": "AK"
+  },
+  "ak-etinan": {
+   "name": "Etinan",
+   "state": "AK"
+  },
+  "ak-ibeno": {
+   "name": "Ibeno",
+   "state": "AK"
+  },
+  "ak-ibesikpo-asutan": {
+   "name": "Ibesikpo Asutan",
+   "state": "AK"
+  },
+  "ak-ibiono-ibom": {
+   "name": "Ibiono Ibom",
+   "state": "AK"
+  },
+  "ak-ika": {
+   "name": "Ika",
+   "state": "AK"
+  },
+  "ak-ikono": {
+   "name": "Ikono",
+   "state": "AK"
+  },
+  "ak-ikot-abasi": {
+   "name": "Ikot Abasi",
+   "state": "AK"
+  },
+  "ak-ikot-ekpene": {
+   "name": "Ikot Ekpene",
+   "state": "AK"
+  },
+  "ak-ini": {
+   "name": "Ini",
+   "state": "AK"
+  },
+  "ak-itu": {
+   "name": "Itu",
+   "state": "AK"
+  },
+  "ak-mbo": {
+   "name": "Mbo",
+   "state": "AK"
+  },
+  "ak-mkpat-enin": {
+   "name": "Mkpat Enin",
+   "state": "AK"
+  },
+  "ak-nsit-atai": {
+   "name": "Nsit Atai",
+   "state": "AK"
+  },
+  "ak-nsit-ibom": {
+   "name": "Nsit Ibom",
+   "state": "AK"
+  },
+  "ak-nsit-ubium": {
+   "name": "Nsit Ubiom",
+   "state": "AK"
+  },
+  "ak-obot-akara": {
+   "name": "Obot Akara",
+   "state": "AK"
+  },
+  "ak-okobo": {
+   "name": "Okobo",
+   "state": "AK"
+  },
+  "ak-onna": {
+   "name": "Onna",
+   "state": "AK"
+  },
+  "ak-oron": {
+   "name": "Oron",
+   "state": "AK"
+  },
+  "ak-oruk-anam": {
+   "name": "Oruk Anam",
+   "state": "AK"
+  },
+  "ak-udung-uko": {
+   "name": "Udung Uko",
+   "state": "AK"
+  },
+  "ak-ukanafun": {
+   "name": "Ukanafun",
+   "state": "AK"
+  },
+  "ak-uruan": {
+   "name": "Uruan",
+   "state": "AK"
+  },
+  "ak-urue-offong": {
+   "name": "Urue Offong (Oruko)",
+   "state": "AK"
+  },
+  "ak-uyo": {
+   "name": "Uyo",
+   "state": "AK"
+  },
+  "an-aguata": {
+   "name": "Aguata",
+   "state": "AN"
+  },
+  "an-anambra-east": {
+   "name": "Anambra East",
+   "state": "AN"
+  },
+  "an-anambra-west": {
+   "name": "Anambra West (Mbamili)",
+   "state": "AN"
+  },
+  "an-anaocha": {
+   "name": "Anaocha",
+   "state": "AN"
+  },
+  "an-akwa-north": {
+   "name": "Akwa North",
+   "state": "AN"
+  },
+  "an-akwa-south": {
+   "name": "Akwa South",
+   "state": "AN"
+  },
+  "an-ayamelum": {
+   "name": "Ayamelum",
+   "state": "AN"
+  },
+  "an-dunukofia": {
+   "name": "Dunukofia",
+   "state": "AN"
+  },
+  "an-ekwusigo": {
+   "name": "Ekwusigo",
+   "state": "AN"
+  },
+  "an-idemili-north": {
+   "name": "Idemili North",
+   "state": "AN"
+  },
+  "an-idemili-south": {
+   "name": "Idemili South",
+   "state": "AN"
+  },
+  "an-ihiala": {
+   "name": "Ihiala",
+   "state": "AN"
+  },
+  "an-njikoka": {
+   "name": "Njikoka",
+   "state": "AN"
+  },
+  "an-nnewi-north": {
+   "name": "Nnewi North",
+   "state": "AN"
+  },
+  "an-nnewi-south": {
+   "name": "Nnewi South",
+   "state": "AN"
+  },
+  "an-ogbaru": {
+   "name": "Ogbaru",
+   "state": "AN"
+  },
+  "an-onitsha-north": {
+   "name": "Onitsha North",
+   "state": "AN"
+  },
+  "an-onitsha-south": {
+   "name": "Onitsha South",
+   "state": "AN"
+  },
+  "an-orumba-north": {
+   "name": "Orumba North",
+   "state": "AN"
+  },
+  "an-orumba-south": {
+   "name": "Orumba South",
+   "state": "AN"
+  },
+  "an-oyi": {
+   "name": "Oyi",
+   "state": "AN"
+  },
+  "ba-alkaleri": {
+   "name": "Alkaleri",
+   "state": "BA"
+  },
+  "ba-bauchi": {
+   "name": "Bauchi",
+   "state": "BA"
+  },
+  "ba-bogoro": {
+   "name": "Bogoro",
+   "state": "BA"
+  },
+  "ba-damban": {
+   "name": "Damban",
+   "state": "BA"
+  },
+  "ba-darazo": {
+   "name": "Darazo",
+   "state": "BA"
+  },
+  "ba-dass": {
+   "name": "Dass",
+   "state": "BA"
+  },
+  "ba-gamawa": {
+   "name": "Gamawa",
+   "state": "BA"
+  },
+  "ba-ganjuwa": {
+   "name": "Ganjuwa",
+   "state": "BA"
+  },
+  "ba-giade": {
+   "name": "Giade",
+   "state": "BA"
+  },
+  "ba-itas-gadau": {
+   "name": "Itas (Gadau)",
+   "state": "BA"
+  },
+  "ba-jamaare": {
+   "name": "Jamaare",
+   "state": "BA"
+  },
+  "ba-katagum": {
+   "name": "Katagum",
+   "state": "BA"
+  },
+  "ba-kirfi": {
+   "name": "Kirfi",
+   "state": "BA"
+  },
+  "ba-misau": {
+   "name": "Misau",
+   "state": "BA"
+  },
+  "ba-ningi": {
+   "name": "Ningi",
+   "state": "BA"
+  },
+  "ba-shira": {
+   "name": "Shira",
+   "state": "BA"
+  },
+  "ba-tafawa-balewa": {
+   "name": "Tafawa Balewa",
+   "state": "BA"
+  },
+  "ba-toro": {
+   "name": "Toro",
+   "state": "BA"
+  },
+  "ba-warji": {
+   "name": "Warji",
+   "state": "BA"
+  },
+  "ba-zaki": {
+   "name": "Zaki",
+   "state": "BA"
+  },
+  "by-brass": {
+   "name": "Brass",
+   "state": "BY"
+  },
+  "by-ekeremor": {
+   "name": "Ekeremor",
+   "state": "BY"
+  },
+  "by-kolokuma-opokuma": {
+   "name": "Kolokuma (Opokuma)",
+   "state": "BY"
+  },
+  "by-nembe": {
+   "name": "Nembe",
+   "state": "BY"
+  },
+  "by-ogbia": {
+   "name": "Ogbia",
+   "state": "BY"
+  },
+  "by-sagbama": {
+   "name": "Sagbama",
+   "state": "BY"
+  },
+  "by-southern-ijaw": {
+   "name": "Southern Ijaw",
+   "state": "BY"
+  },
+  "by-yenagoa": {
+   "name": "Yenagoa",
+   "state": "BY"
+  },
+  "be-ado": {
+   "name": "Ado",
+   "state": "BE"
+  },
+  "be-agatu": {
+   "name": "Agatu",
+   "state": "BE"
+  },
+  "be-apa": {
+   "name": "Apa",
+   "state": "BE"
+  },
+  "be-buruku": {
+   "name": "Buruku",
+   "state": "BE"
+  },
+  "be-gboko": {
+   "name": "Gboko",
+   "state": "BE"
+  },
+  "be-guma": {
+   "name": "Guma",
+   "state": "BE"
+  },
+  "be-gwer-east": {
+   "name": "Gwer East",
+   "state": "BE"
+  },
+  "be-gwer-west": {
+   "name": "Gwer West",
+   "state": "BE"
+  },
+  "be-katsina-ala": {
+   "name": "Katsina Ala",
+   "state": "BE"
+  },
+  "be-konshisha": {
+   "name": "Konshisha",
+   "state": "BE"
+  },
+  "be-kwande": {
+   "name": "Kwande",
+   "state": "BE"
+  },
+  "be-logo": {
+   "name": "Logo",
+   "state": "BE"
+  },
+  "be-makurdi": {
+   "name": "Makurdi",
+   "state": "BE"
+  },
+  "be-obi": {
+   "name": "Obi",
+   "state": "BE"
+  },
+  "be-ogbadibo": {
+   "name": "Ogbadibo",
+   "state": "BE"
+  },
+  "be-ohimini": {
+   "name": "Ohimini",
+   "state": "BE"
+  },
+  "be-oju": {
+   "name": "Oju",
+   "state": "BE"
+  },
+  "be-okpokwu": {
+   "name": "Okpokwu",
+   "state": "BE"
+  },
+  "be-otukpo": {
+   "name": "Otukpo",
+   "state": "BE"
+  },
+  "be-tarka": {
+   "name": "Tarka",
+   "state": "BE"
+  },
+  "be-ukum": {
+   "name": "Ukum",
+   "state": "BE"
+  },
+  "be-ushongo": {
+   "name": "Ushongo",
+   "state": "BE"
+  },
+  "be-vandeikya": {
+   "name": "Vandeikya",
+   "state": "BE"
+  },
+  "bo-abadam": {
+   "name": "Abadam",
+   "state": "BO"
+  },
+  "bo-askira-uba": {
+   "name": "Askira (Uba)",
+   "state": "BO"
+  },
+  "bo-bama": {
+   "name": "Bama",
+   "state": "BO"
+  },
+  "bo-bayo": {
+   "name": "Bayo",
+   "state": "BO"
+  },
+  "bo-biu": {
+   "name": "Biu",
+   "state": "BO"
+  },
+  "bo-chibok": {
+   "name": "Chibok",
+   "state": "BO"
+  },
+  "bo-damboa": {
+   "name": "Damboa",
+   "state": "BO"
+  },
+  "bo-dikwa": {
+   "name": "Dikwa",
+   "state": "BO"
+  },
+  "bo-gubio": {
+   "name": "Gubio",
+   "state": "BO"
+  },
+  "bo-guzamala": {
+   "name": "Guzamala",
+   "state": "BO"
+  },
+  "bo-gwoza": {
+   "name": "Gwoza",
+   "state": "BO"
+  },
+  "bo-hawul": {
+   "name": "Hawul",
+   "state": "BO"
+  },
+  "bo-jere": {
+   "name": "Jere",
+   "state": "BO"
+  },
+  "bo-kaga": {
+   "name": "Kaga",
+   "state": "BO"
+  },
+  "bo-kala-balge": {
+   "name": "Kala (Balge)",
+   "state": "BO"
+  },
+  "bo-konduga": {
+   "name": "Konduga",
+   "state": "BO"
+  },
+  "bo-kukawa": {
+   "name": "Kukawa",
+   "state": "BO"
+  },
+  "bo-kwaya-kusar": {
+   "name": "Kwaya Kusar",
+   "state": "BO"
+  },
+  "bo-mafa": {
+   "name": "Mafa",
+   "state": "BO"
+  },
+  "bo-magumeri": {
+   "name": "Magumeri",
+   "state": "BO"
+  },
+  "bo-maiduguri": {
+   "name": "Maiduguri",
+   "state": "BO"
+  },
+  "bo-marte": {
+   "name": "Marte",
+   "state": "BO"
+  },
+  "bo-mobbar": {
+   "name": "Mobbar",
+   "state": "BO"
+  },
+  "bo-monguno": {
+   "name": "Monguno",
+   "state": "BO"
+  },
+  "bo-ngala": {
+   "name": "Ngala",
+   "state": "BO"
+  },
+  "bo-nganzai": {
+   "name": "Nganzai",
+   "state": "BO"
+  },
+  "bo-shani": {
+   "name": "Shani",
+   "state": "BO"
+  },
+  "cr-abi": {
+   "name": "Abi",
+   "state": "CR"
+  },
+  "cr-akamkpa": {
+   "name": "Akamkpa",
+   "state": "CR"
+  },
+  "cr-akpabuyo": {
+   "name": "Akpabuyo",
+   "state": "CR"
+  },
+  "cr-bakassi": {
+   "name": "Bakassi",
+   "state": "CR"
+  },
+  "cr-bekwarra": {
+   "name": "Bekwarra",
+   "state": "CR"
+  },
+  "cr-biase": {
+   "name": "Biase",
+   "state": "CR"
+  },
+  "cr-boki": {
+   "name": "Boki",
+   "state": "CR"
+  },
+  "cr-calabar-municipal": {
+   "name": "Calabar Municipal",
+   "state": "CR"
+  },
+  "cr-calabar-south": {
+   "name": "Calabar South",
+   "state": "CR"
+  },
+  "cr-etung": {
+   "name": "Etung",
+   "state": "CR"
+  },
+  "cr-ikom": {
+   "name": "Ikom",
+   "state": "CR"
+  },
+  "cr-obanliku": {
+   "name": "Obanliku",
+   "state": "CR"
+  },
+  "cr-obubra": {
+   "name": "Obubra",
+   "state": "CR"
+  },
+  "cr-obudu": {
+   "name": "Obudu",
+   "state": "CR"
+  },
+  "cr-odukpani": {
+   "name": "Odukpani",
+   "state": "CR"
+  },
+  "cr-ogoja": {
+   "name": "Ogoja",
+   "state": "CR"
+  },
+  "cr-yakurr": {
+   "name": "Yakurr",
+   "state": "CR"
+  },
+  "cr-yala": {
+   "name": "Yala",
+   "state": "CR"
+  },
+  "de-aniochanorth": {
+   "name": "Aniocha North",
+   "state": "DE"
+  },
+  "de-aniochasouth": {
+   "name": "Aniocha South",
+   "state": "DE"
+  },
+  "de-bomadi": {
+   "name": "Bomadi",
+   "state": "DE"
+  },
+  "de-burutu": {
+   "name": "Burutu",
+   "state": "DE"
+  },
+  "de-ethiope-east": {
+   "name": "Ethiope East",
+   "state": "DE"
+  },
+  "de-ethiope-west": {
+   "name": "Ethiope West",
+   "state": "DE"
+  },
+  "de-ika-north-east": {
+   "name": "Ika North East",
+   "state": "DE"
+  },
+  "de-ika-south": {
+   "name": "Ika South",
+   "state": "DE"
+  },
+  "de-isoko-north": {
+   "name": "Isoko North",
+   "state": "DE"
+  },
+  "de-isoko-south": {
+   "name": "Isoko South",
+   "state": "DE"
+  },
+  "de-ndokwa-east": {
+   "name": "Ndokwa East",
+   "state": "DE"
+  },
+  "de-ndokwa-west": {
+   "name": "Ndokwa West",
+   "state": "DE"
+  },
+  "de-okpe": {
+   "name": "Okpe",
+   "state": "DE"
+  },
+  "de-oshimili-north": {
+   "name": "Oshimili North",
+   "state": "DE"
+  },
+  "de-oshimili-south": {
+   "name": "Oshimili South",
+   "state": "DE"
+  },
+  "de-patani": {
+   "name": "Patani",
+   "state": "DE"
+  },
+  "de-sapele": {
+   "name": "Sapele",
+   "state": "DE"
+  },
+  "de-udu": {
+   "name": "Udu",
+   "state": "DE"
+  },
+  "de-ughelli-north": {
+   "name": "Ughelli North",
+   "state": "DE"
+  },
+  "de-ughelli-south": {
+   "name": "Ughelli South",
+   "state": "DE"
+  },
+  "de-ukwuani": {
+   "name": "Ukwuani",
+   "state": "DE"
+  },
+  "de-uvwie": {
+   "name": "Uvwie",
+   "state": "DE"
+  },
+  "de-warri-north": {
+   "name": "Warri North",
+   "state": "DE"
+  },
+  "de-warri-south": {
+   "name": "Warri South",
+   "state": "DE"
+  },
+  "de-warri-south-west": {
+   "name": "Warri South West",
+   "state": "DE"
+  },
+  "eb-abakaliki": {
+   "name": "Abakaliki",
+   "state": "EB"
+  },
+  "eb-afikpo-north": {
+   "name": "Afikpo North",
+   "state": "EB"
+  },
+  "eb-afikpo-south": {
+   "name": "Afikpo South",
+   "state": "EB"
+  },
+  "eb-ebonyi": {
+   "name": "Ebonyi",
+   "state": "EB"
+  },
+  "eb-ezza-north": {
+   "name": "Ezza North",
+   "state": "EB"
+  },
+  "eb-ezza-south": {
+   "name": "Ezza South",
+   "state": "EB"
+  },
+  "eb-ikwo": {
+   "name": "Ikwo",
+   "state": "EB"
+  },
+  "eb-ishielu": {
+   "name": "Ishielu",
+   "state": "EB"
+  },
+  "eb-ivo": {
+   "name": "Ivo",
+   "state": "EB"
+  },
+  "eb-izzi": {
+   "name": "Izzi",
+   "state": "EB"
+  },
+  "eb-ohaozara": {
+   "name": "Ohaozara",
+   "state": "EB"
+  },
+  "eb-ohaukwu": {
+   "name": "Ohaukwu",
+   "state": "EB"
+  },
+  "eb-onicha": {
+   "name": "Onicha",
+   "state": "EB"
+  },
+  "ed-akoko-edo": {
+   "name": "Akoko-Edo",
+   "state": "ED"
+  },
+  "ed-egor": {
+   "name": "Egor",
+   "state": "ED"
+  },
+  "ed-esan-central": {
+   "name": "Esan Central",
+   "state": "ED"
+  },
+  "ed-esan-north-east": {
+   "name": "Esan North-East",
+   "state": "ED"
+  },
+  "ed-esan-south-east": {
+   "name": "Esan South-East",
+   "state": "ED"
+  },
+  "ed-esan-west": {
+   "name": "Esan West",
+   "state": "ED"
+  },
+  "ed-etsako-central": {
+   "name": "Etsako Central",
+   "state": "ED"
+  },
+  "ed-etsako-east": {
+   "name": "Etsako East",
+   "state": "ED"
+  },
+  "ed-etsako-west": {
+   "name": "Etsako West",
+   "state": "ED"
+  },
+  "ed-igueben": {
+   "name": "Igueben",
+   "state": "ED"
+  },
+  "ed-ikpoba-okha": {
+   "name": "Ikpoba-Okha",
+   "state": "ED"
+  },
+  "ed-oredo": {
+   "name": "Oredo",
+   "state": "ED"
+  },
+  "ed-orhionmwon": {
+   "name": "Orhionmwon",
+   "state": "ED"
+  },
+  "ed-ovia-north-east": {
+   "name": "Ovia North-East",
+   "state": "ED"
+  },
+  "ed-ovia-south-west": {
+   "name": "Ovia South-West",
+   "state": "ED"
+  },
+  "ed-owan-east": {
+   "name": "Owan East",
+   "state": "ED"
+  },
+  "ed-owan-west": {
+   "name": "Owan West",
+   "state": "ED"
+  },
+  "ed-uhunmwonde": {
+   "name": "Uhunmwonde",
+   "state": "ED"
+  },
+  "ek-ado-ekiti": {
+   "name": "Ado-Ekiti",
+   "state": "EK"
+  },
+  "ek-efon": {
+   "name": "Efon",
+   "state": "EK"
+  },
+  "ek-ekiti-east": {
+   "name": "Ekiti-East",
+   "state": "EK"
+  },
+  "ek-ekiti-south-west": {
+   "name": "Ekiti-South-West",
+   "state": "EK"
+  },
+  "ek-ekiti-west": {
+   "name": "Ekiti-West",
+   "state": "EK"
+  },
+  "ek-emure": {
+   "name": "Emure",
+   "state": "EK"
+  },
+  "ek-gbonyin": {
+   "name": "Gbonyin",
+   "state": "EK"
+  },
+  "ek-ido-osi": {
+   "name": "Ido-Osi",
+   "state": "EK"
+  },
+  "ek-ijero": {
+   "name": "Ijero",
+   "state": "EK"
+  },
+  "ek-ikere": {
+   "name": "Ikere",
+   "state": "EK"
+  },
+  "ek-ikole": {
+   "name": "Ikole",
+   "state": "EK"
+  },
+  "ek-ilejemeje": {
+   "name": "Ilejemeje",
+   "state": "EK"
+  },
+  "ek-irepodun-ifelodun": {
+   "name": "Irepodun (Ifelodun)",
+   "state": "EK"
+  },
+  "ek-ise-orun": {
+   "name": "Ise (Orun)",
+   "state": "EK"
+  },
+  "ek-moba": {
+   "name": "Moba",
+   "state": "EK"
+  },
+  "ek-oye": {
+   "name": "Oye",
+   "state": "EK"
+  },
+  "en-aninri": {
+   "name": "Aninri",
+   "state": "EN"
+  },
+  "en-awgu": {
+   "name": "Awgu",
+   "state": "EN"
+  },
+  "en-enugu-east": {
+   "name": "Enugu East",
+   "state": "EN"
+  },
+  "en-enugu-north": {
+   "name": "Enugu North",
+   "state": "EN"
+  },
+  "en-enugu-south": {
+   "name": "Enugu South",
+   "state": "EN"
+  },
+  "en-ezeagu": {
+   "name": "Ezeagu",
+   "state": "EN"
+  },
+  "en-igbo-etiti": {
+   "name": "Igbo Etiti",
+   "state": "EN"
+  },
+  "en-igbo-eze-north": {
+   "name": "Igbo Eze North",
+   "state": "EN"
+  },
+  "en-igbo-eze-south": {
+   "name": "Igbo Eze South",
+   "state": "EN"
+  },
+  "en-isi-uzo": {
+   "name": "Isi Uzo",
+   "state": "EN"
+  },
+  "en-nkanu-east": {
+   "name": "Nkanu East",
+   "state": "EN"
+  },
+  "en-nkanu-west": {
+   "name": "Nkanu West",
+   "state": "EN"
+  },
+  "en-nsukka": {
+   "name": "Nsukka",
+   "state": "EN"
+  },
+  "en-oji-river": {
+   "name": "Oji River",
+   "state": "EN"
+  },
+  "en-udenu": {
+   "name": "Udenu",
+   "state": "EN"
+  },
+  "en-udi": {
+   "name": "Udi",
+   "state": "EN"
+  },
+  "en-uzo-uwani": {
+   "name": "Uzo Uwani",
+   "state": "EN"
+  },
+  "go-akko": {
+   "name": "Akko",
+   "state": "GO"
+  },
+  "go-balanga": {
+   "name": "Balanga",
+   "state": "GO"
+  },
+  "go-billiri": {
+   "name": "Billiri",
+   "state": "GO"
+  },
+  "go-dukku": {
+   "name": "Dukku",
+   "state": "GO"
+  },
+  "go-funakaye": {
+   "name": "Funakaye",
+   "state": "GO"
+  },
+  "go-gombe": {
+   "name": "Gombe",
+   "state": "GO"
+  },
+  "go-kaltungo": {
+   "name": "Kaltungo",
+   "state": "GO"
+  },
+  "go-kwami": {
+   "name": "Kwami",
+   "state": "GO"
+  },
+  "go-nafada": {
+   "name": "Nafada",
+   "state": "GO"
+  },
+  "go-shongom": {
+   "name": "Shongom",
+   "state": "GO"
+  },
+  "go-yamaltu-deba": {
+   "name": "Yamaltu Deba",
+   "state": "GO"
+  },
+  "im-aboh-mbaise": {
+   "name": "Aboh Mbaise",
+   "state": "IM"
+  },
+  "im-ahiazu-mbaise": {
+   "name": "Ahiazu Mbaise",
+   "state": "IM"
+  },
+  "im-ehime-mbano": {
+   "name": "Ehime Mbano",
+   "state": "IM"
+  },
+  "im-ezinihitte-mbaise": {
+   "name": "Ezinihitte Mbaise",
+   "state": "IM"
+  },
+  "im-ideato-north": {
+   "name": "Ideato North",
+   "state": "IM"
+  },
+  "im-ideato-south": {
+   "name": "Ideato South",
+   "state": "IM"
+  },
+  "im-ihitte-uboma": {
+   "name": "Ihitte Uboma",
+   "state": "IM"
+  },
+  "im-ikeduru": {
+   "name": "Ikeduru",
+   "state": "IM"
+  },
+  "im-isiala-mbano": {
+   "name": "Isiala Mbano",
+   "state": "IM"
+  },
+  "im-isu": {
+   "name": "Isu",
+   "state": "IM"
+  },
+  "im-mbaitoli": {
+   "name": "Mbaitoli",
+   "state": "IM"
+  },
+  "im-ngor-okpala": {
+   "name": "Ngor Okpala",
+   "state": "IM"
+  },
+  "im-njaba": {
+   "name": "Njaba",
+   "state": "IM"
+  },
+  "im-nkwerre": {
+   "name": "Nkwerre",
+   "state": "IM"
+  },
+  "im-nwangele": {
+   "name": "Nwangele",
+   "state": "IM"
+  },
+  "im-obowo": {
+   "name": "Obowo",
+   "state": "IM"
+  },
+  "im-oguta": {
+   "name": "Oguta",
+   "state": "IM"
+  },
+  "im-ohaji-egbema": {
+   "name": "Ohaji (Egbema)",
+   "state": "IM"
+  },
+  "im-okigwe": {
+   "name": "Okigwe",
+   "state": "IM"
+  },
+  "im-onuimo": {
+   "name": "Onuimo",
+   "state": "IM"
+  },
+  "im-orlu": {
+   "name": "Orlu",
+   "state": "IM"
+  },
+  "im-orsu": {
+   "name": "Orsu",
+   "state": "IM"
+  },
+  "im-oru-east": {
+   "name": "Oru East",
+   "state": "IM"
+  },
+  "im-oru-west": {
+   "name": "Oru West",
+   "state": "IM"
+  },
+  "im-owerri-municipal": {
+   "name": "Owerri Municipal",
+   "state": "IM"
+  },
+  "im-owerri-north": {
+   "name": "Owerri North",
+   "state": "IM"
+  },
+  "im-owerri-west": {
+   "name": "Owerri West",
+   "state": "IM"
+  },
+  "ji-auyo": {
+   "name": "Auyo",
+   "state": "JI"
+  },
+  "ji-babura": {
+   "name": "Babura",
+   "state": "JI"
+  },
+  "ji-biriniwa": {
+   "name": "Biriniwa",
+   "state": "JI"
+  },
+  "ji-birnin-kudu": {
+   "name": "Birnin Kudu",
+   "state": "JI"
+  },
+  "ji-buji": {
+   "name": "Buji",
+   "state": "JI"
+  },
+  "ji-dutse": {
+   "name": "Dutse",
+   "state": "JI"
+  },
+  "ji-gagarawa": {
+   "name": "Gagarawa",
+   "state": "JI"
+  },
+  "ji-garki": {
+   "name": "Garki",
+   "state": "JI"
+  },
+  "ji-gumel": {
+   "name": "Gumel",
+   "state": "JI"
+  },
+  "ji-guri": {
+   "name": "Guri",
+   "state": "JI"
+  },
+  "ji-gwaram": {
+   "name": "Gwaram",
+   "state": "JI"
+  },
+  "ji-gwiwa": {
+   "name": "Gwiwa",
+   "state": "JI"
+  },
+  "ji-hadejia": {
+   "name": "Hadejia",
+   "state": "JI"
+  },
+  "ji-jahun": {
+   "name": "Jahun",
+   "state": "JI"
+  },
+  "ji-kafin-hausa": {
+   "name": "Kafin Hausa",
+   "state": "JI"
+  },
+  "ji-kaugama": {
+   "name": "Kaugama",
+   "state": "JI"
+  },
+  "ji-kazaure": {
+   "name": "Kazaure",
+   "state": "JI"
+  },
+  "ji-kiri-kasama": {
+   "name": "Kiri Kasama",
+   "state": "JI"
+  },
+  "ji-kiyawa": {
+   "name": "Kiyawa",
+   "state": "JI"
+  },
+  "ji-maigatari": {
+   "name": "Maigatari",
+   "state": "JI"
+  },
+  "ji-malam-madori": {
+   "name": "Malam Madori",
+   "state": "JI"
+  },
+  "ji-miga": {
+   "name": "Miga",
+   "state": "JI"
+  },
+  "ji-ringim": {
+   "name": "Ringim",
+   "state": "JI"
+  },
+  "ji-roni": {
+   "name": "Roni",
+   "state": "JI"
+  },
+  "ji-sule-tankarkar": {
+   "name": "Sule Tankarkar",
+   "state": "JI"
+  },
+  "ji-taura": {
+   "name": "Taura",
+   "state": "JI"
+  },
+  "ji-yankwashi": {
+   "name": "Yankwashi",
+   "state": "JI"
+  },
+  "kd-birnin-gwari": {
+   "name": "Birnin Gwari",
+   "state": "KD"
+  },
+  "kd-chikun": {
+   "name": "Chikun",
+   "state": "KD"
+  },
+  "kd-giwa": {
+   "name": "Giwa",
+   "state": "KD"
+  },
+  "kd-igabi": {
+   "name": "Igabi",
+   "state": "KD"
+  },
+  "kd-ikara": {
+   "name": "Ikara",
+   "state": "KD"
+  },
+  "kd-jaba": {
+   "name": "Jaba",
+   "state": "KD"
+  },
+  "kd-jema'a": {
+   "name": "Jema'A",
+   "state": "KD"
+  },
+  "kd-kachia": {
+   "name": "Kachia",
+   "state": "KD"
+  },
+  "kd-kaduna-north": {
+   "name": "Kaduna North",
+   "state": "KD"
+  },
+  "kd-kaduna-south": {
+   "name": "Kaduna South",
+   "state": "KD"
+  },
+  "kd-kagarko": {
+   "name": "Kagarko",
+   "state": "KD"
+  },
+  "kd-kajuru": {
+   "name": "Kajuru",
+   "state": "KD"
+  },
+  "kd-kaura": {
+   "name": "Kaura",
+   "state": "KD"
+  },
+  "kd-kauru": {
+   "name": "Kauru",
+   "state": "KD"
+  },
+  "kd-kubau": {
+   "name": "Kubau",
+   "state": "KD"
+  },
+  "kd-kudan": {
+   "name": "Kudan",
+   "state": "KD"
+  },
+  "kd-lere": {
+   "name": "Lere",
+   "state": "KD"
+  },
+  "kd-makarfi": {
+   "name": "Makarfi",
+   "state": "KD"
+  },
+  "kd-sabon-gari": {
+   "name": "Sabon Gari",
+   "state": "KD"
+  },
+  "ka-sanga": {
+   "name": "Sanga",
+   "state": "KD"
+  },
+  "kd-soba": {
+   "name": "Soba",
+   "state": "KD"
+  },
+  "kd-zangon-kataf": {
+   "name": "Zangon Kataf",
+   "state": "KD"
+  },
+  "kd-zaria": {
+   "name": "Zaria",
+   "state": "KD"
+  },
+  "kn-ajingi": {
+   "name": "Ajingi",
+   "state": "KN"
+  },
+  "kn-albasu": {
+   "name": "Albasu",
+   "state": "KN"
+  },
+  "kn-bagwai": {
+   "name": "Bagwai",
+   "state": "KN"
+  },
+  "kn-bebeji": {
+   "name": "Bebeji",
+   "state": "KN"
+  },
+  "kn-bichi": {
+   "name": "Bichi",
+   "state": "KN"
+  },
+  "kn-bunkere": {
+   "name": "Bunkure",
+   "state": "KN"
+  },
+  "kn-dala": {
+   "name": "Dala",
+   "state": "KN"
+  },
+  "kn-dambatta": {
+   "name": "Dambatta",
+   "state": "KN"
+  },
+  "kn-dawakin-kudu": {
+   "name": "Dawakin Kudu",
+   "state": "KN"
+  },
+  "kn-dawakin-tofa": {
+   "name": "Dawakin Tofa",
+   "state": "KN"
+  },
+  "kn-doguwa": {
+   "name": "Doguwa",
+   "state": "KN"
+  },
+  "kn-fagge": {
+   "name": "Fagge",
+   "state": "KN"
+  },
+  "kn-gabasawa": {
+   "name": "Gabasawa",
+   "state": "KN"
+  },
+  "kn-garko": {
+   "name": "Garko",
+   "state": "KN"
+  },
+  "kn-mallam": {
+   "name": "Garun Mallam",
+   "state": "KN"
+  },
+  "kn-gaya": {
+   "name": "Gaya",
+   "state": "KN"
+  },
+  "kn-gezawa": {
+   "name": "Gezawa",
+   "state": "KN"
+  },
+  "kn-gwale": {
+   "name": "Gwale",
+   "state": "KN"
+  },
+  "kn-gwarzo": {
+   "name": "Gwarzo",
+   "state": "KN"
+  },
+  "kn-kabo": {
+   "name": "Kabo",
+   "state": "KN"
+  },
+  "kn-kano-municipal": {
+   "name": "Kano Municipal",
+   "state": "KN"
+  },
+  "kn-karaye": {
+   "name": "Karaye",
+   "state": "KN"
+  },
+  "kn-kibiya": {
+   "name": "Kibiya",
+   "state": "KN"
+  },
+  "kn-kiru": {
+   "name": "Kiru",
+   "state": "KN"
+  },
+  "kn-kumbotso": {
+   "name": "Kumbotso",
+   "state": "KN"
+  },
+  "kn-kunchi": {
+   "name": "Kunchi",
+   "state": "KN"
+  },
+  "kn-kano": {
+   "name": "Kura",
+   "state": "KN"
+  },
+  "kn-madobi": {
+   "name": "Madobi",
+   "state": "KN"
+  },
+  "kn-makoda": {
+   "name": "Makoda",
+   "state": "KN"
+  },
+  "kn-minjibir": {
+   "name": "Minjibir",
+   "state": "KN"
+  },
+  "kn-nassarawa": {
+   "name": "Nassarawa",
+   "state": "KN"
+  },
+  "kn-rano": {
+   "name": "Rano",
+   "state": "KN"
+  },
+  "kn-rimin-gado": {
+   "name": "Rimin Gado",
+   "state": "KN"
+  },
+  "kn-rago": {
+   "name": "Rogo",
+   "state": "KN"
+  },
+  "kn-shanono": {
+   "name": "Shanono",
+   "state": "KN"
+  },
+  "kn-sumailia": {
+   "name": "Sumaila",
+   "state": "KN"
+  },
+  "kn-takai": {
+   "name": "Takai",
+   "state": "KN"
+  },
+  "kn-tarauni": {
+   "name": "Tarauni",
+   "state": "KN"
+  },
+  "kn-tofa": {
+   "name": "Tofa",
+   "state": "KN"
+  },
+  "kn-tsanyawa": {
+   "name": "Tsanyawa",
+   "state": "KN"
+  },
+  "kn-tundun-wada": {
+   "name": "Tudun Wada",
+   "state": "KN"
+  },
+  "kn-ungogo": {
+   "name": "Ungogo",
+   "state": "KN"
+  },
+  "kn-warawa": {
+   "name": "Warawa",
+   "state": "KN"
+  },
+  "kn-wudil": {
+   "name": "Wudil",
+   "state": "KN"
+  },
+  "kt-bakori": {
+   "name": "Bakori",
+   "state": "KT"
+  },
+  "kt-batagarawa": {
+   "name": "Batagarawa",
+   "state": "KT"
+  },
+  "kt-batsari": {
+   "name": "Batsari",
+   "state": "KT"
+  },
+  "kt-baure": {
+   "name": "Baure",
+   "state": "KT"
+  },
+  "kt-bindawa": {
+   "name": "Bindawa",
+   "state": "KT"
+  },
+  "kt-charanchi": {
+   "name": "Charanchi",
+   "state": "KT"
+  },
+  "kt-dandume": {
+   "name": "Dandume",
+   "state": "KT"
+  },
+  "kt-danja": {
+   "name": "Danja",
+   "state": "KT"
+  },
+  "kt-dan-musa": {
+   "name": "Dan Musa",
+   "state": "KT"
+  },
+  "kt-daura": {
+   "name": "Daura",
+   "state": "KT"
+  },
+  "kt-dutsi": {
+   "name": "Dutsi",
+   "state": "KT"
+  },
+  "kt-dutsin-ma": {
+   "name": "Dutsin Ma",
+   "state": "KT"
+  },
+  "kt-faskari": {
+   "name": "Faskari",
+   "state": "KT"
+  },
+  "kt-funtua": {
+   "name": "Funtua",
+   "state": "KT"
+  },
+  "kt-ingawa": {
+   "name": "Ingawa",
+   "state": "KT"
+  },
+  "kt-jibia": {
+   "name": "Jibia",
+   "state": "KT"
+  },
+  "kt-kafur": {
+   "name": "Kafur",
+   "state": "KT"
+  },
+  "kt-kaita": {
+   "name": "Kaita",
+   "state": "KT"
+  },
+  "kt-kankara": {
+   "name": "Kankara",
+   "state": "KT"
+  },
+  "kt-kankia": {
+   "name": "Kankia",
+   "state": "KT"
+  },
+  "kt-katsina": {
+   "name": "Katsina",
+   "state": "KT"
+  },
+  "kt-kurfi": {
+   "name": "Kurfi",
+   "state": "KT"
+  },
+  "kt-kusada": {
+   "name": "Kusada",
+   "state": "KT"
+  },
+  "kt-mai-adua": {
+   "name": "Mai Adua",
+   "state": "KT"
+  },
+  "kt-malumfashi": {
+   "name": "Malumfashi",
+   "state": "KT"
+  },
+  "kt-mani": {
+   "name": "Mani",
+   "state": "KT"
+  },
+  "kt-mashi": {
+   "name": "Mashi",
+   "state": "KT"
+  },
+  "kt-matazu": {
+   "name": "Matazu",
+   "state": "KT"
+  },
+  "kt-musawa": {
+   "name": "Musawa",
+   "state": "KT"
+  },
+  "kt-rimi": {
+   "name": "Rimi",
+   "state": "KT"
+  },
+  "kt-sabuwa": {
+   "name": "Sabuwa",
+   "state": "KT"
+  },
+  "kt-safana": {
+   "name": "Safana",
+   "state": "KT"
+  },
+  "kt-sandamu": {
+   "name": "Sandamu",
+   "state": "KT"
+  },
+  "kt-zango": {
+   "name": "Zango",
+   "state": "KT"
+  },
+  "kb-aliero": {
+   "name": "Aliero",
+   "state": "KB"
+  },
+  "kb-arewa-dandi": {
+   "name": "Arewa Dandi",
+   "state": "KB"
+  },
+  "kb-argungu": {
+   "name": "Argungu",
+   "state": "KB"
+  },
+  "kb-augie": {
+   "name": "Augie",
+   "state": "KB"
+  },
+  "kb-bagudo": {
+   "name": "Bagudo",
+   "state": "KB"
+  },
+  "kb-birninkebbi": {
+   "name": "Birnin Kebbi",
+   "state": "KB"
+  },
+  "kb-bunza": {
+   "name": "Bunza",
+   "state": "KB"
+  },
+  "kb-dandi": {
+   "name": "Dandi",
+   "state": "KB"
+  },
+  "kb-fakai": {
+   "name": "Fakai",
+   "state": "KB"
+  },
+  "kb-gwandu": {
+   "name": "Gwandu",
+   "state": "KB"
+  },
+  "kb-jega": {
+   "name": "Jega",
+   "state": "KB"
+  },
+  "kb-kalgo": {
+   "name": "Kalgo",
+   "state": "KB"
+  },
+  "kb-koko-besse": {
+   "name": "Koko (Besse)",
+   "state": "KB"
+  },
+  "kb-maiyama": {
+   "name": "Maiyama",
+   "state": "KB"
+  },
+  "kb-ngaski": {
+   "name": "Ngaski",
+   "state": "KB"
+  },
+  "kb-sakaba": {
+   "name": "Sakaba",
+   "state": "KB"
+  },
+  "kb-shanga": {
+   "name": "Shanga",
+   "state": "KB"
+  },
+  "kb-suru": {
+   "name": "Suru",
+   "state": "KB"
+  },
+  "kb-wasagu-danko": {
+   "name": "Wasagu (Danko)",
+   "state": "KB"
+  },
+  "kb-yauri": {
+   "name": "Yauri",
+   "state": "KB"
+  },
+  "kb-zuru": {
+   "name": "Zuru",
+   "state": "KB"
+  },
+  "ko-adavi": {
+   "name": "Adavi",
+   "state": "KO"
+  },
+  "ko-ajaokuta": {
+   "name": "Ajaokuta",
+   "state": "KO"
+  },
+  "ko-ankpa": {
+   "name": "Ankpa",
+   "state": "KO"
+  },
+  "ko-bassa": {
+   "name": "Bassa",
+   "state": "KO"
+  },
+  "ko-dekina": {
+   "name": "Dekina",
+   "state": "KO"
+  },
+  "ko-ibaji": {
+   "name": "Ibaji",
+   "state": "KO"
+  },
+  "ko-idah": {
+   "name": "Idah",
+   "state": "KO"
+  },
+  "ko-igalamela-odolu": {
+   "name": "Igalamela (Odolu)",
+   "state": "KO"
+  },
+  "ko-ijumu": {
+   "name": "Ijumu",
+   "state": "KO"
+  },
+  "ko-kabba-bunu": {
+   "name": "Kabba (Bunu)",
+   "state": "KO"
+  },
+  "ko-kogi": {
+   "name": "Kogi",
+   "state": "KO"
+  },
+  "ko-lokoja": {
+   "name": "Lokoja",
+   "state": "KO"
+  },
+  "ko-mopa-muro": {
+   "name": "Mopa Muro",
+   "state": "KO"
+  },
+  "ko-ofu": {
+   "name": "Ofu",
+   "state": "KO"
+  },
+  "ko-ogori-magongo": {
+   "name": "Ogori Magongo",
+   "state": "KO"
+  },
+  "ko-okehi": {
+   "name": "Okehi",
+   "state": "KO"
+  },
+  "ko-okene": {
+   "name": "Okene",
+   "state": "KO"
+  },
+  "ko-olamaboro": {
+   "name": "Olamaboro",
+   "state": "KO"
+  },
+  "ko-omala": {
+   "name": "Omala",
+   "state": "KO"
+  },
+  "ko-yagba-east": {
+   "name": "Yagba East",
+   "state": "KO"
+  },
+  "ko-yagba-west": {
+   "name": "Yagba West",
+   "state": "KO"
+  },
+  "kw-asa": {
+   "name": "Asa",
+   "state": "KW"
+  },
+  "kw-baruten": {
+   "name": "Baruten",
+   "state": "KW"
+  },
+  "kw-edu": {
+   "name": "Edu",
+   "state": "KW"
+  },
+  "kw-ekiti": {
+   "name": "Ekiti",
+   "state": "KW"
+  },
+  "kw-ifelodun": {
+   "name": "Ifelodun",
+   "state": "KW"
+  },
+  "kw-ilorineast": {
+   "name": "Ilorin East",
+   "state": "KW"
+  },
+  "kw-ilorinsouth": {
+   "name": "Ilorin South",
+   "state": "KW"
+  },
+  "kw-ilorinwest": {
+   "name": "Ilorin West",
+   "state": "KW"
+  },
+  "kw-irepodun": {
+   "name": "Irepodun",
+   "state": "KW"
+  },
+  "kw-isin": {
+   "name": "Isin",
+   "state": "KW"
+  },
+  "kw-kaiama": {
+   "name": "Kaiama",
+   "state": "KW"
+  },
+  "kw-moro": {
+   "name": "Moro",
+   "state": "KW"
+  },
+  "kw-offa": {
+   "name": "Offa",
+   "state": "KW"
+  },
+  "kw-oke-ero": {
+   "name": "Oke Ero",
+   "state": "KW"
+  },
+  "kw-oyun": {
+   "name": "Oyun",
+   "state": "KW"
+  },
+  "kw-pategi": {
+   "name": "Pategi",
+   "state": "KW"
+  },
+  "la-agege": {
+   "name": "Agege",
+   "state": "LA"
+  },
+  "la-ajeromi-ifelodun": {
+   "name": "Ajeromi Ifelodun",
+   "state": "LA"
+  },
+  "la-alimosho": {
+   "name": "Alimosho",
+   "state": "LA"
+  },
+  "la-amuwo-odofin": {
+   "name": "Amuwo Odofin",
+   "state": "LA"
+  },
+  "la-apapa": {
+   "name": "Apapa",
+   "state": "LA"
+  },
+  "la-badagry": {
+   "name": "Badagry",
+   "state": "LA"
+  },
+  "la-epe": {
+   "name": "Epe",
+   "state": "LA"
+  },
+  "la-eti-osa": {
+   "name": "Eti Osa",
+   "state": "LA"
+  },
+  "la-ibeju-lekki": {
+   "name": "Ibeju (Lekki)",
+   "state": "LA"
+  },
+  "la-ifako-ijaye": {
+   "name": "Ifako Ijaye",
+   "state": "LA"
+  },
+  "la-ikeja": {
+   "name": "Ikeja",
+   "state": "LA"
+  },
+  "la-ikorodu": {
+   "name": "Ikorodu",
+   "state": "LA"
+  },
+  "la-kosofe": {
+   "name": "Kosofe",
+   "state": "LA"
+  },
+  "la-lagos-island": {
+   "name": "Lagos Island",
+   "state": "LA"
+  },
+  "la-lagos-mainland": {
+   "name": "Lagos Mainland",
+   "state": "LA"
+  },
+  "la-mushin": {
+   "name": "Mushin",
+   "state": "LA"
+  },
+  "la-ojo": {
+   "name": "Ojo",
+   "state": "LA"
+  },
+  "la-oshodi-isolo": {
+   "name": "Oshodi Isolo",
+   "state": "LA"
+  },
+  "la-shomolu": {
+   "name": "Shomolu",
+   "state": "LA"
+  },
+  "la-surulere": {
+   "name": "Surulere",
+   "state": "LA"
+  },
+  "na-akwanga": {
+   "name": "Akwanga",
+   "state": "NA"
+  },
+  "na-awe": {
+   "name": "Awe",
+   "state": "NA"
+  },
+  "na-doma": {
+   "name": "Doma",
+   "state": "NA"
+  },
+  "na-karu": {
+   "name": "Karu",
+   "state": "NA"
+  },
+  "na-keana": {
+   "name": "Keana",
+   "state": "NA"
+  },
+  "na-keffi": {
+   "name": "Keffi",
+   "state": "NA"
+  },
+  "na-kokona": {
+   "name": "Kokona",
+   "state": "NA"
+  },
+  "na-lafia": {
+   "name": "Lafia",
+   "state": "NA"
+  },
+  "na-nasarawa": {
+   "name": "Nasarawa",
+   "state": "NA"
+  },
+  "na-nasarawa-eggon": {
+   "name": "Nasarawa Eggon",
+   "state": "NA"
+  },
+  "na-obi": {
+   "name": "Obi",
+   "state": "NA"
+  },
+  "na-toto": {
+   "name": "Toto",
+   "state": "NA"
+  },
+  "na-wamba": {
+   "name": "Wamba",
+   "state": "NA"
+  },
+  "ni-agaie": {
+   "name": "Agaie",
+   "state": "NI"
+  },
+  "ni-agwara": {
+   "name": "Agwara",
+   "state": "NI"
+  },
+  "ni-bida": {
+   "name": "Bida",
+   "state": "NI"
+  },
+  "ni-borgu": {
+   "name": "Borgu",
+   "state": "NI"
+  },
+  "ni-bosso": {
+   "name": "Bosso",
+   "state": "NI"
+  },
+  "ni-chanchaga": {
+   "name": "Chanchaga",
+   "state": "NI"
+  },
+  "ni-edati": {
+   "name": "Edati",
+   "state": "NI"
+  },
+  "ni-gbako": {
+   "name": "Gbako",
+   "state": "NI"
+  },
+  "ni-gurara": {
+   "name": "Gurara",
+   "state": "NI"
+  },
+  "ni-katcha": {
+   "name": "Katcha",
+   "state": "NI"
+  },
+  "ni-kontagora": {
+   "name": "Kontagora",
+   "state": "NI"
+  },
+  "ni-lapai": {
+   "name": "Lapai",
+   "state": "NI"
+  },
+  "ni-lavun": {
+   "name": "Lavun",
+   "state": "NI"
+  },
+  "ni-magama": {
+   "name": "Magama",
+   "state": "NI"
+  },
+  "ni-mariga": {
+   "name": "Mariga",
+   "state": "NI"
+  },
+  "ni-mashegu": {
+   "name": "Mashegu",
+   "state": "NI"
+  },
+  "ni-mokwa": {
+   "name": "Mokwa",
+   "state": "NI"
+  },
+  "ni-munya": {
+   "name": "Munya",
+   "state": "NI"
+  },
+  "ni-paikoro": {
+   "name": "Paikoro",
+   "state": "NI"
+  },
+  "ni-rafi": {
+   "name": "Rafi",
+   "state": "NI"
+  },
+  "ni-rijau": {
+   "name": "Rijau",
+   "state": "NI"
+  },
+  "ni-shiroro": {
+   "name": "Shiroro",
+   "state": "NI"
+  },
+  "ni-suleja": {
+   "name": "Suleja",
+   "state": "NI"
+  },
+  "ni-tafa": {
+   "name": "Tafa",
+   "state": "NI"
+  },
+  "ni-wushishi": {
+   "name": "Wushishi",
+   "state": "NI"
+  },
+  "og-abeokuta-north": {
+   "name": "Abeokuta North",
+   "state": "OG"
+  },
+  "og-abeokuta-south": {
+   "name": "Abeokuta South",
+   "state": "OG"
+  },
+  "og-ado-odo": {
+   "name": "Ado-Odo (Ota)",
+   "state": "OG"
+  },
+  "og-ewekoro": {
+   "name": "Ewekoro",
+   "state": "OG"
+  },
+  "og-ifo": {
+   "name": "Ifo",
+   "state": "OG"
+  },
+  "og-ijebu-east": {
+   "name": "Ijebu East",
+   "state": "OG"
+  },
+  "og-ijebu-north": {
+   "name": "Ijebu North",
+   "state": "OG"
+  },
+  "og-ijebu-north-east": {
+   "name": "Ijebu North East",
+   "state": "OG"
+  },
+  "og-ijebu-ode": {
+   "name": "Ijebu Ode",
+   "state": "OG"
+  },
+  "og-ikenne": {
+   "name": "Ikenne",
+   "state": "OG"
+  },
+  "og-imeko-afon": {
+   "name": "Imeko Afon",
+   "state": "OG"
+  },
+  "og-ipokia": {
+   "name": "Ipokia",
+   "state": "OG"
+  },
+  "og-obafemi-owode": {
+   "name": "Obafemi Owode",
+   "state": "OG"
+  },
+  "og-odeda": {
+   "name": "Odeda",
+   "state": "OG"
+  },
+  "og-odogbolu": {
+   "name": "Odogbolu",
+   "state": "OG"
+  },
+  "og-ogun-waterside": {
+   "name": "Ogun Waterside",
+   "state": "OG"
+  },
+  "og-remo-north": {
+   "name": "Remo North",
+   "state": "OG"
+  },
+  "og-sagamu": {
+   "name": "Sagamu",
+   "state": "OG"
+  },
+  "og-yewa-north": {
+   "name": "Yewa North",
+   "state": "OG"
+  },
+  "og-yewa-south": {
+   "name": "Yewa South",
+   "state": "OG"
+  },
+  "on-akoko-north-east": {
+   "name": "Akoko North East",
+   "state": "ON"
+  },
+  "on-akoko-north-west": {
+   "name": "Akoko North West",
+   "state": "ON"
+  },
+  "on-akoko-south-east": {
+   "name": "Akoko South East",
+   "state": "ON"
+  },
+  "on-akoko-south-west": {
+   "name": "Akoko South West",
+   "state": "ON"
+  },
+  "on-akure-north": {
+   "name": "Akure North",
+   "state": "ON"
+  },
+  "on-akure-south": {
+   "name": "Akure South",
+   "state": "ON"
+  },
+  "on-ese-odo": {
+   "name": "Ese Odo",
+   "state": "ON"
+  },
+  "on-idanre": {
+   "name": "Idanre",
+   "state": "ON"
+  },
+  "on-ifedore": {
+   "name": "Ifedore",
+   "state": "ON"
+  },
+  "on-ilaje": {
+   "name": "Ilaje",
+   "state": "ON"
+  },
+  "on-ile-oluji": {
+   "name": "Ile Oluji (Okeigbo)",
+   "state": "ON"
+  },
+  "on-irele": {
+   "name": "Irele",
+   "state": "ON"
+  },
+  "on-odigbo": {
+   "name": "Odigbo",
+   "state": "ON"
+  },
+  "on-okitipupa": {
+   "name": "Okitipupa",
+   "state": "ON"
+  },
+  "on-ondo-east": {
+   "name": "Ondo East",
+   "state": "ON"
+  },
+  "on-ondo-west": {
+   "name": "Ondo West",
+   "state": "ON"
+  },
+  "on-ose": {
+   "name": "Ose",
+   "state": "ON"
+  },
+  "on-owo": {
+   "name": "Owo",
+   "state": "ON"
+  },
+  "os-atakunmosa-east": {
+   "name": "Atakunmosa East",
+   "state": "OS"
+  },
+  "os-atakunmosa-west": {
+   "name": "Atakunmosa West",
+   "state": "OS"
+  },
+  "os-ayedaade": {
+   "name": "Ayedaade",
+   "state": "OS"
+  },
+  "os-ayedire": {
+   "name": "Ayedire",
+   "state": "OS"
+  },
+  "os-boluwaduro": {
+   "name": "Boluwaduro",
+   "state": "OS"
+  },
+  "os-boripe": {
+   "name": "Boripe",
+   "state": "OS"
+  },
+  "os-ede-north": {
+   "name": "Ede North",
+   "state": "OS"
+  },
+  "os-ede-south": {
+   "name": "Ede South",
+   "state": "OS"
+  },
+  "os-egbedore": {
+   "name": "Egbedore",
+   "state": "OS"
+  },
+  "os-ejigbo": {
+   "name": "Ejigbo",
+   "state": "OS"
+  },
+  "os-ife-central": {
+   "name": "Ife Central",
+   "state": "OS"
+  },
+  "os-ifedayo": {
+   "name": "Ifedayo",
+   "state": "OS"
+  },
+  "os-ife-east": {
+   "name": "Ife East",
+   "state": "OS"
+  },
+  "os-ifelodun": {
+   "name": "Ifelodun",
+   "state": "OS"
+  },
+  "os-ife-north": {
+   "name": "Ife North",
+   "state": "OS"
+  },
+  "os-ife-south": {
+   "name": "Ife South",
+   "state": "OS"
+  },
+  "os-ila": {
+   "name": "Ila",
+   "state": "OS"
+  },
+  "os-ilesa-east": {
+   "name": "Ilesa East",
+   "state": "OS"
+  },
+  "os-ilesa-west": {
+   "name": "Ilesa West",
+   "state": "OS"
+  },
+  "os-irepodun": {
+   "name": "Irepodun",
+   "state": "OS"
+  },
+  "os-irewole": {
+   "name": "Irewole",
+   "state": "OS"
+  },
+  "os-isokan": {
+   "name": "Isokan",
+   "state": "OS"
+  },
+  "os-iwo": {
+   "name": "Iwo",
+   "state": "OS"
+  },
+  "os-obokun": {
+   "name": "Obokun",
+   "state": "OS"
+  },
+  "os-odo-otin": {
+   "name": "Odo Otin",
+   "state": "OS"
+  },
+  "os-ola-oluwa": {
+   "name": "Ola Oluwa",
+   "state": "OS"
+  },
+  "os-olorunda": {
+   "name": "Olorunda",
+   "state": "OS"
+  },
+  "os-oriade": {
+   "name": "Oriade",
+   "state": "OS"
+  },
+  "os-orolu": {
+   "name": "Orolu",
+   "state": "OS"
+  },
+  "os-osogbo": {
+   "name": "Osogbo",
+   "state": "OS"
+  },
+  "oy-afijio": {
+   "name": "Afijio",
+   "state": "OY"
+  },
+  "oy-akinyele": {
+   "name": "Akinyele",
+   "state": "OY"
+  },
+  "oy-atiba": {
+   "name": "Atiba",
+   "state": "OY"
+  },
+  "oy-atisbo": {
+   "name": "Atisbo",
+   "state": "OY"
+  },
+  "oy-egbeda": {
+   "name": "Egbeda",
+   "state": "OY"
+  },
+  "oy-ibadan-north": {
+   "name": "Ibadan North",
+   "state": "OY"
+  },
+  "oy-ibadan-north-east": {
+   "name": "Ibadan North East",
+   "state": "OY"
+  },
+  "oy-ibadan-north-west": {
+   "name": "Ibadan North West",
+   "state": "OY"
+  },
+  "oy-ibadan-south-east": {
+   "name": "Ibadan South East",
+   "state": "OY"
+  },
+  "oy-ibadan-south-west": {
+   "name": "Ibadan South West",
+   "state": "OY"
+  },
+  "oy-ibarapa-central": {
+   "name": "Ibarapa Central",
+   "state": "OY"
+  },
+  "oy-ibarapa-east": {
+   "name": "Ibarapa East",
+   "state": "OY"
+  },
+  "oy-ibarapa-north": {
+   "name": "Ibarapa North",
+   "state": "OY"
+  },
+  "oy-ido": {
+   "name": "Ido",
+   "state": "OY"
+  },
+  "oy-irepo": {
+   "name": "Irepo",
+   "state": "OY"
+  },
+  "oy-iseyin": {
+   "name": "Iseyin",
+   "state": "OY"
+  },
+  "oy-itesiwaju": {
+   "name": "Itesiwaju",
+   "state": "OY"
+  },
+  "oy-iwajowa": {
+   "name": "Iwajowa",
+   "state": "OY"
+  },
+  "oy-kajola": {
+   "name": "Kajola",
+   "state": "OY"
+  },
+  "oy-lagelu": {
+   "name": "Lagelu",
+   "state": "OY"
+  },
+  "oy-ogbomoso-north": {
+   "name": "Ogbomoso North",
+   "state": "OY"
+  },
+  "oy-ogbomoso-south": {
+   "name": "Ogbomoso South",
+   "state": "OY"
+  },
+  "oy-ogo-oluwa": {
+   "name": "Ogo Oluwa",
+   "state": "OY"
+  },
+  "oy-olorunsogo": {
+   "name": "Olorunsogo",
+   "state": "OY"
+  },
+  "oy-oluyole": {
+   "name": "Oluyole",
+   "state": "OY"
+  },
+  "oy-ona-ara": {
+   "name": "Ona Ara",
+   "state": "OY"
+  },
+  "oy-orelope": {
+   "name": "Orelope",
+   "state": "OY"
+  },
+  "oy-oriire": {
+   "name": "Oriire",
+   "state": "OY"
+  },
+  "oy-oyo-east": {
+   "name": "Oyo East",
+   "state": "OY"
+  },
+  "oy-oyo-west": {
+   "name": "Oyo West",
+   "state": "OY"
+  },
+  "oy-saki-east": {
+   "name": "Saki East",
+   "state": "OY"
+  },
+  "oy-saki-west": {
+   "name": "Saki West",
+   "state": "OY"
+  },
+  "oy-surulere": {
+   "name": "Surulere",
+   "state": "OY"
+  },
+  "pl-barkinladi": {
+   "name": "Barkin Ladi",
+   "state": "PL"
+  },
+  "pl-bassa": {
+   "name": "Bassa",
+   "state": "PL"
+  },
+  "pl-bokkos": {
+   "name": "Bokkos",
+   "state": "PL"
+  },
+  "pl-jos-east": {
+   "name": "Jos East",
+   "state": "PL"
+  },
+  "pl-jos-north": {
+   "name": "Jos North",
+   "state": "PL"
+  },
+  "pl-jos-south": {
+   "name": "Jos South",
+   "state": "PL"
+  },
+  "pl-kanam": {
+   "name": "Kanam",
+   "state": "PL"
+  },
+  "pl-kanke": {
+   "name": "Kanke",
+   "state": "PL"
+  },
+  "pl-langtang-north": {
+   "name": "Langtang North",
+   "state": "PL"
+  },
+  "pl-langtang-south": {
+   "name": "Langtang South",
+   "state": "PL"
+  },
+  "pl-mangu": {
+   "name": "Mangu",
+   "state": "PL"
+  },
+  "pl-mikang": {
+   "name": "Mikang",
+   "state": "PL"
+  },
+  "pl-pankshin": {
+   "name": "Pankshin",
+   "state": "PL"
+  },
+  "pl-qua'an-pan": {
+   "name": "Qua'An Pan",
+   "state": "PL"
+  },
+  "pl-riyom": {
+   "name": "Riyom",
+   "state": "PL"
+  },
+  "pl-shendam": {
+   "name": "Shendam",
+   "state": "PL"
+  },
+  "pl-wase": {
+   "name": "Wase",
+   "state": "PL"
+  },
+  "ri-abua-odual": {
+   "name": "Abua Odual",
+   "state": "RI"
+  },
+  "ri-ahoada-east": {
+   "name": "Ahoada East",
+   "state": "RI"
+  },
+  "ri-ahoada-west": {
+   "name": "Ahoada West",
+   "state": "RI"
+  },
+  "ri-akuku-toru": {
+   "name": "Akuku Toru",
+   "state": "RI"
+  },
+  "ri-andoni": {
+   "name": "Andoni",
+   "state": "RI"
+  },
+  "ri-asari-toru": {
+   "name": "Asari Toru",
+   "state": "RI"
+  },
+  "ri-bonny": {
+   "name": "Bonny",
+   "state": "RI"
+  },
+  "ri-degema": {
+   "name": "Degema",
+   "state": "RI"
+  },
+  "ri-eleme": {
+   "name": "Eleme",
+   "state": "RI"
+  },
+  "ri-emohua": {
+   "name": "Emohua",
+   "state": "RI"
+  },
+  "ri-etche": {
+   "name": "Etche",
+   "state": "RI"
+  },
+  "ri-gokana": {
+   "name": "Gokana",
+   "state": "RI"
+  },
+  "ri-ikwerre": {
+   "name": "Ikwerre",
+   "state": "RI"
+  },
+  "ri-khana": {
+   "name": "Khana",
+   "state": "RI"
+  },
+  "ri-obio-akpor": {
+   "name": "Obio Akpor",
+   "state": "RI"
+  },
+  "ri-ogba-egbema-ndoni": {
+   "name": "Ogba Egbema (Ndoni)",
+   "state": "RI"
+  },
+  "ri-ogu-bolo": {
+   "name": "Ogu (Bolo)",
+   "state": "RI"
+  },
+  "ri-okrika": {
+   "name": "Okrika",
+   "state": "RI"
+  },
+  "ri-omuma": {
+   "name": "Omuma",
+   "state": "RI"
+  },
+  "ri-opobo-nkoro": {
+   "name": "Opobo (Nkoro)",
+   "state": "RI"
+  },
+  "ri-oyigbo": {
+   "name": "Oyigbo",
+   "state": "RI"
+  },
+  "ri-port-harcourt": {
+   "name": "Port Harcourt",
+   "state": "RI"
+  },
+  "ri-tai": {
+   "name": "Tai",
+   "state": "RI"
+  },
+  "so-binji": {
+   "name": "Binji",
+   "state": "SO"
+  },
+  "so-bodinga": {
+   "name": "Bodinga",
+   "state": "SO"
+  },
+  "so-dange-shuni": {
+   "name": "Dange Shuni",
+   "state": "SO"
+  },
+  "so-gada": {
+   "name": "Gada",
+   "state": "SO"
+  },
+  "so-goronyo": {
+   "name": "Goronyo",
+   "state": "SO"
+  },
+  "so-gudu": {
+   "name": "Gudu",
+   "state": "SO"
+  },
+  "so-gwadabawa": {
+   "name": "Gwadabawa",
+   "state": "SO"
+  },
+  "so-illela": {
+   "name": "Illela",
+   "state": "SO"
+  },
+  "so-isa": {
+   "name": "Isa",
+   "state": "SO"
+  },
+  "so-kebbe": {
+   "name": "Kebbe",
+   "state": "SO"
+  },
+  "so-kware": {
+   "name": "Kware",
+   "state": "SO"
+  },
+  "so-rabah": {
+   "name": "Rabah",
+   "state": "SO"
+  },
+  "so-sabon-birni": {
+   "name": "Sabon Birni",
+   "state": "SO"
+  },
+  "so-shagari": {
+   "name": "Shagari",
+   "state": "SO"
+  },
+  "so-silame": {
+   "name": "Silame",
+   "state": "SO"
+  },
+  "so-sokoto-north": {
+   "name": "Sokoto North",
+   "state": "SO"
+  },
+  "so-sokoto-south": {
+   "name": "Sokoto South",
+   "state": "SO"
+  },
+  "so-tambuwal": {
+   "name": "Tambuwal",
+   "state": "SO"
+  },
+  "so-tangaza": {
+   "name": "Tangaza",
+   "state": "SO"
+  },
+  "so-tureta": {
+   "name": "Tureta",
+   "state": "SO"
+  },
+  "so-wamakko": {
+   "name": "Wamakko",
+   "state": "SO"
+  },
+  "so-wurno": {
+   "name": "Wurno",
+   "state": "SO"
+  },
+  "so-yabo": {
+   "name": "Yabo",
+   "state": "SO"
+  },
+  "ta-ardo-kola": {
+   "name": "Ardo Kola",
+   "state": "TA"
+  },
+  "ta-bali": {
+   "name": "Bali",
+   "state": "TA"
+  },
+  "ta-donga": {
+   "name": "Donga",
+   "state": "TA"
+  },
+  "ta-gashaka": {
+   "name": "Gashaka",
+   "state": "TA"
+  },
+  "ta-gassol": {
+   "name": "Gassol",
+   "state": "TA"
+  },
+  "ta-ibi": {
+   "name": "Ibi",
+   "state": "TA"
+  },
+  "ta-jalingo": {
+   "name": "Jalingo",
+   "state": "TA"
+  },
+  "ta-karim-lamido": {
+   "name": "Karim Lamido",
+   "state": "TA"
+  },
+  "ta-kurmi": {
+   "name": "Kurmi",
+   "state": "TA"
+  },
+  "ta-lau": {
+   "name": "Lau",
+   "state": "TA"
+  },
+  "ta-sardauna": {
+   "name": "Sardauna",
+   "state": "TA"
+  },
+  "ta-takum": {
+   "name": "Takum",
+   "state": "TA"
+  },
+  "ta-ussa": {
+   "name": "Ussa",
+   "state": "TA"
+  },
+  "ta-wukari": {
+   "name": "Wukari",
+   "state": "TA"
+  },
+  "ta-yorro": {
+   "name": "Yorro",
+   "state": "TA"
+  },
+  "ta-zing": {
+   "name": "Zing",
+   "state": "TA"
+  },
+  "yo-bade": {
+   "name": "Bade",
+   "state": "YO"
+  },
+  "yo-bursari": {
+   "name": "Bursari",
+   "state": "YO"
+  },
+  "yo-damaturu": {
+   "name": "Damaturu",
+   "state": "YO"
+  },
+  "yo-fika": {
+   "name": "Fika",
+   "state": "YO"
+  },
+  "yo-fune": {
+   "name": "Fune",
+   "state": "YO"
+  },
+  "yo-geidam": {
+   "name": "Geidam",
+   "state": "YO"
+  },
+  "yo-gujba": {
+   "name": "Gujba",
+   "state": "YO"
+  },
+  "yo-gulani": {
+   "name": "Gulani",
+   "state": "YO"
+  },
+  "yo-jakusko": {
+   "name": "Jakusko",
+   "state": "YO"
+  },
+  "yo-karasuwa": {
+   "name": "Karasuwa",
+   "state": "YO"
+  },
+  "yo-machina": {
+   "name": "Machina",
+   "state": "YO"
+  },
+  "yo-nangere": {
+   "name": "Nangere",
+   "state": "YO"
+  },
+  "yo-nguru": {
+   "name": "Nguru",
+   "state": "YO"
+  },
+  "yo-potiskum": {
+   "name": "Potiskum",
+   "state": "YO"
+  },
+  "yo-tarmuwa": {
+   "name": "Tarmuwa",
+   "state": "YO"
+  },
+  "yo-yunusari": {
+   "name": "Yunusari",
+   "state": "YO"
+  },
+  "yo-yusufari": {
+   "name": "Yusufari",
+   "state": "YO"
+  },
+  "za-anka": {
+   "name": "Anka",
+   "state": "ZA"
+  },
+  "za-bakura": {
+   "name": "Bakura",
+   "state": "ZA"
+  },
+  "za-birnin-magaji": {
+   "name": "Birnin Magaji (Kiyaw)",
+   "state": "ZA"
+  },
+  "za-bukkuyum": {
+   "name": "Bukkuyum",
+   "state": "ZA"
+  },
+  "za-bungudu": {
+   "name": "Bungudu",
+   "state": "ZA"
+  },
+  "za-gummi": {
+   "name": "Gummi",
+   "state": "ZA"
+  },
+  "za-gusau": {
+   "name": "Gusau",
+   "state": "ZA"
+  },
+  "za-kaura-namoda": {
+   "name": "Kaura Namoda",
+   "state": "ZA"
+  },
+  "za-maradun": {
+   "name": "Maradun",
+   "state": "ZA"
+  },
+  "za-maru": {
+   "name": "Maru",
+   "state": "ZA"
+  },
+  "za-shinkafi": {
+   "name": "Shinkafi",
+   "state": "ZA"
+  },
+  "za-talata-mafara": {
+   "name": "Talata Mafara",
+   "state": "ZA"
+  },
+  "za-tsafe": {
+   "name": "Tsafe",
+   "state": "ZA"
+  },
+  "za-zurmi": {
+   "name": "Zurmi",
+   "state": "ZA"
+  },
+  "fc-abaji": {
+   "name": "Abaji",
+   "state": "FC"
+  },
+  "fc-bwari": {
+   "name": "Bwari",
+   "state": "FC"
+  },
+  "fc-gwagwalada": {
+   "name": "Gwagwalada",
+   "state": "FC"
+  },
+  "fc-kuje": {
+   "name": "Kuje",
+   "state": "FC"
+  },
+  "fc-kwali": {
+   "name": "Kwali",
+   "state": "FC"
+  },
+  "fc-municipal": {
+   "name": "Municipal",
+   "state": "FC"
+  }
+ },
+ "vaccines": {
+  "IMMZ.Z.DE1": {
+   "name": "BCG birth dose",
+   "series": "BCG",
+   "dose": 1
+  },
+  "IMMZ.Z.DE2": {
+   "name": "HepB birth dose",
+   "series": "HepB birth dose",
+   "dose": 1
+  },
+  "IMMZ.Z.DE3": {
+   "name": "Polio (OPV0) birth dose",
+   "series": "OPV",
+   "dose": 0
+  },
+  "IMMZ.Z.DE4": {
+   "name": "Pentavalent 1",
+   "series": "Pentavalent",
+   "dose": 1
+  },
+  "IMMZ.Z.DE5": {
+   "name": "Oral Polio Vaccine (OPV 1)",
+   "series": "OPV",
+   "dose": 1
+  },
+  "IMMZ.Z.DE6": {
+   "name": "Pneumococcal Conjugate Vaccine (PCV 1)",
+   "series": "PCV",
+   "dose": 1
+  },
+  "IMMZ.Z.DE7": {
+   "name": "Rotavirus 1",
+   "series": "Rotavirus",
+   "dose": 1
+  },
+  "IMMZ.Z.DE8": {
+   "name": "Inactivated Polio Vaccine (IPV 1)",
+   "series": "IPV",
+   "dose": 1
+  },
+  "IMMZ.Z.DE9": {
+   "name": "Oral Polio Vaccine (OPV 2)",
+   "series": "OPV",
+   "dose": 2
+  },
+  "IMMZ.Z.DE10": {
+   "name": "Pneumococcal Conjugate Vaccine (PCV 2)",
+   "series": "PCV",
+   "dose": 2
+  },
+  "IMMZ.Z.DE11": {
+   "name": "Pentavalent 2",
+   "series": "Pentavalent",
+   "dose": 2
+  },
+  "IMMZ.Z.DE12": {
+   "name": "Rotavirus 2",
+   "series": "Rotavirus",
+   "dose": 2
+  },
+  "IMMZ.Z.DE13": {
+   "name": "Oral Polio Vaccine (OPV 3)",
+   "series": "OPV",
+   "dose": 3
+  },
+  "IMMZ.Z.DE14": {
+   "name": "Pentavalent 3",
+   "series": "Pentavalent",
+   "dose": 3
+  },
+  "IMMZ.Z.DE15": {
+   "name": "Pneumococcal Conjugate Vaccine (PCV 3)",
+   "series": "PCV",
+   "dose": 3
+  },
+  "IMMZ.Z.DE16": {
+   "name": "Rotavirus 3",
+   "series": "Rotavirus",
+   "dose": 3
+  },
+  "IMMZ.Z.DE17": {
+   "name": "Inactivated Polio Vaccine (IPV 2)",
+   "series": "IPV",
+   "dose": 2
+  },
+  "IMMZ.Z.DE18": {
+   "name": "Malaria 1",
+   "series": "Malaria",
+   "dose": 1
+  },
+  "IMMZ.Z.DE19": {
+   "name": "Vitamin A 1",
+   "series": "Vitamin A",
+   "dose": 1
+  },
+  "IMMZ.Z.DE20": {
+   "name": "Malaria 2",
+   "series": "Malaria",
+   "dose": 2
+  },
+  "IMMZ.Z.DE21": {
+   "name": "Malaria 3",
+   "series": "Malaria",
+   "dose": 3
+  },
+  "IMMZ.Z.DE22": {
+   "name": "Measles Rubella (MR 1)",
+   "series": "Measles rubella",
+   "dose": 1
+  },
+  "IMMZ.Z.DE23": {
+   "name": "Yellow Fever",
+   "series": "Yellow Fever",
+   "dose": 1
+  },
+  "IMMZ.Z.DE24": {
+   "name": "Meningitis",
+   "series": "Meningitis",
+   "dose": 1
+  },
+  "IMMZ.Z.DE25": {
+   "name": "Vitamin A 2",
+   "series": "Vitamin A",
+   "dose": 2
+  },
+  "IMMZ.Z.DE26": {
+   "name": "Measles Rubella (MR 2)",
+   "series": "Measles rubella",
+   "dose": 2
+  },
+  "IMMZ.Z.DE27": {
+   "name": "Malaria 4",
+   "series": "Malaria",
+   "dose": 4
+  },
+  "IMMZ.Z.DE28": {
+   "name": "Tetanus Diphtheria",
+   "series": "",
+   "dose": 1
+  },
+  "IMMZ.Z.DE29": {
+   "name": "Human PapillomaVirus (HPV)",
+   "series": "Human PapillomaVirus (HPV)",
+   "dose": 1
+  }
+ }
+}

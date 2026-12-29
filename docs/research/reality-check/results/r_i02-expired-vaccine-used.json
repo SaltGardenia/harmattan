@@ -1,0 +1,52 @@
+{
+  "outcomes": [
+    {
+      "fileInfo": {
+        "fileName": "i02-expired-vaccine-used.json",
+        "fileContent": "{\n \"resourceType\": \"Immunization\",\n \"id\": \"i02-expired-vaccine-used\",\n \"meta\": {\n  \"profile\": [\n   \"https://nphcda.gov.ng/ig/StructureDefinition/NgImmImmunization\"\n  ]\n },\n \"status\": \"completed\",\n \"vaccineCode\": {\n  \"coding\": [\n   {\n    \"system\": \"https://nphcda.gov.ng/ig/CodeSystem/ng-vaccine-local\",\n    \"code\": \"IMMZ.Z.DE4\",\n    \"display\": \"Pentavalent 1\"\n   }\n  ]\n },\n \"patient\": {\n  \"reference\": \"Patient/patient-001\"\n },\n \"occurrenceDateTime\": \"2025-08-10T09:35:00+01:00\",\n \"lotNumber\": \"PENTA-LOT-24-0098\",\n \"expirationDate\": \"2024-01-31\",\n \"site\": {\n  \"coding\": [\n   {\n    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActSite\",\n    \"code\": \"LA\",\n    \"display\": \"Left arm\"\n   }\n  ]\n },\n \"route\": {\n  \"coding\": [\n   {\n    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-RouteOfAdministration\",\n    \"code\": \"IM\",\n    \"display\": \"Injection, intramuscular\"\n   }\n  ]\n },\n \"doseQuantity\": {\n  \"value\": 0.5,\n  \"unit\": \"mL\",\n  \"system\": \"http://unitsofmeasure.org\",\n  \"code\": \"mL\"\n },\n \"protocolApplied\": [\n  {\n   \"series\": \"RI Infant\",\n   \"doseNumberPositiveInt\": 1\n  }\n ]\n}",
+        "fileType": "json"
+      },
+      "issues": [
+        {
+          "source": "TerminologyEngine",
+          "line": 43,
+          "col": 3,
+          "location": "Immunization.doseQuantity",
+          "message": "Unable to validate code \u0027mL\u0027 in system \u0027http://unitsofmeasure.org\u0027 because the validator is running without terminology services",
+          "messageId": "Error_validating_code_running_without_terminology_services",
+          "type": "BUSINESSRULE",
+          "level": "WARNING",
+          "html": "Unable to validate code \u0027mL\u0027 in system \u0027http://unitsofmeasure.org\u0027 because the validator is running without terminology services",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 2,
+          "location": "Immunization",
+          "message": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "messageId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "type": "INVARIANT",
+          "level": "WARNING",
+          "html": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "invId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1"
+        }
+      ]
+    }
+  ],
+  "sessionId": "b0dad033-6aa4-4bb0-99b9-dee69492bda9",
+  "validationTimes": {}
+}

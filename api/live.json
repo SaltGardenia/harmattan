@@ -1,0 +1,331 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Harmattan live",
+  "version": "1",
+  "summary": "Check records as they pass between systems.",
+  "description": "Started with `harmattan live`. Before real records pass through it, your organisation completes its own approval and data protection assessment. See `deploy/README.md`.\n\nIt keeps no record, and never repeats one in an answer, a log or a count. It advises; your system decides.",
+  "license": {
+   "name": "Apache 2.0",
+   "identifier": "Apache-2.0"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://localhost:4890"
+  }
+ ],
+ "security": [
+  {
+   "key": []
+  },
+  {
+   "password": []
+  }
+ ],
+ "paths": {
+  "/check": {
+   "post": {
+    "operationId": "check",
+    "summary": "Check a record or a Bundle",
+    "description": "Up to 5 MB or 5,000 records. Send `X-OpenHIM-TransactionID` or `X-Request-ID` to find the message in the log.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/fhir+json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       }
+      },
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Record"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Accept, flag or not_checked. Read the Harmattan-Answer header: not_checked is not a pass.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      },
+      "headers": {
+       "Harmattan-Answer": {
+        "description": "The worst answer, for systems that route on headers.",
+        "schema": {
+         "$ref": "#/components/schemas/Answer"
+        }
+       },
+       "X-Request-ID": {
+        "description": "Your own number for the message, or a new one. It is in the log.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "It could not be read.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Over 5 MB.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Not FHIR JSON.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Reject. Something must be fixed.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      },
+      "headers": {
+       "Harmattan-Answer": {
+        "description": "The worst answer, for systems that route on headers.",
+        "schema": {
+         "$ref": "#/components/schemas/Answer"
+        }
+       },
+       "X-Request-ID": {
+        "description": "Your own number for the message, or a new one. It is in the log.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Harmattan broke. Nothing was checked.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Too busy, or the check took over 30 seconds. Nothing was checked.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/metrics": {
+   "get": {
+    "operationId": "metrics",
+    "summary": "Get counts for Prometheus",
+    "responses": {
+     "200": {
+      "description": "Totals only.",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong.",
+      "content": {
+       "application/fhir+json": {
+        "schema": {
+         "$ref": "#/components/schemas/OperationOutcome"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "operationId": "health",
+    "summary": "See if it is running",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "It is.",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "The key in HARMATTAN_KEY, at least 32 characters."
+   },
+   "password": {
+    "type": "http",
+    "scheme": "basic",
+    "description": "The same key as the password, with any name. OpenHIM sends it this way."
+   }
+  },
+  "schemas": {
+   "Answer": {
+    "type": "string",
+    "enum": [
+     "accept",
+     "flag",
+     "reject",
+     "not_checked"
+    ],
+    "description": "accept and flag are usable. not_checked is never a pass."
+   },
+   "Record": {
+    "type": "object",
+    "description": "A FHIR R4 record, or a Bundle of them.",
+    "required": [
+     "resourceType"
+    ],
+    "properties": {
+     "resourceType": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "OperationOutcome": {
+    "type": "object",
+    "description": "A FHIR R4 OperationOutcome.",
+    "required": [
+     "resourceType",
+     "issue"
+    ],
+    "properties": {
+     "resourceType": {
+      "type": "string",
+      "const": "OperationOutcome"
+     },
+     "issue": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Issue"
+      }
+     }
+    }
+   },
+   "Issue": {
+    "type": "object",
+    "description": "One thing to fix or follow up.",
+    "required": [
+     "severity",
+     "code",
+     "details"
+    ],
+    "properties": {
+     "severity": {
+      "type": "string",
+      "enum": [
+       "fatal",
+       "error",
+       "warning",
+       "information"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": "FHIR's own word for the kind of problem."
+     },
+     "details": {
+      "type": "object",
+      "description": "What it is, and how to fix it.",
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "coding": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "The rule.",
+         "required": [
+          "system",
+          "code"
+         ],
+         "properties": {
+          "system": {
+           "type": "string"
+          },
+          "code": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "expression": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Where, as a FHIR path."
+     },
+     "diagnostics": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

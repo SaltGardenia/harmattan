@@ -1,0 +1,32 @@
+{
+ "resourceType": "Patient",
+ "id": "p03-no-id-at-all",
+ "meta": {
+  "lastUpdated": "2025-08-16T12:00:00Z",
+  "profile": [
+   "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient"
+  ]
+ },
+ "active": true,
+ "name": [
+  {
+   "family": "Okafor",
+   "given": [
+    "Chinedu",
+    "Emeka"
+   ]
+  }
+ ],
+ "gender": "male",
+ "birthDate": "2020-05-15",
+ "address": [
+  {
+   "line": [
+    "No 10, Independence Layout"
+   ],
+   "city": "Enugu",
+   "district": "en-aninri",
+   "state": "EN"
+  }
+ ]
+}

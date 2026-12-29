@@ -1,0 +1,29 @@
+name: A rule looks wrong
+description: Harmattan refused or flagged a record it should not have, or accepted a wrong one.
+labels: [rule]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Which rule?
+      placeholder: NG-PLACE-002
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: What `harmattan wrong` wrote
+      description: Run `harmattan wrong <rule> --start` for an invented example to change.
+      render: markdown
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it wrong?
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Patients
+      options:
+        - label: Nothing here comes from a real person's record
+          required: true

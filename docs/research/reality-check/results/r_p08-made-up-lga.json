@@ -1,0 +1,106 @@
+{
+  "outcomes": [
+    {
+      "fileInfo": {
+        "fileName": "p08-made-up-lga.json",
+        "fileContent": "{\n \"resourceType\": \"Patient\",\n \"id\": \"p08-made-up-lga\",\n \"meta\": {\n  \"lastUpdated\": \"2025-08-16T12:00:00Z\",\n  \"profile\": [\n   \"https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient\"\n  ]\n },\n \"identifier\": [\n  {\n   \"type\": {\n    \"coding\": [\n     {\n      \"system\": \"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\n      \"code\": \"NIN\"\n     }\n    ]\n   },\n   \"system\": \"https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\",\n   \"value\": \"12345678901\"\n  }\n ],\n \"active\": true,\n \"name\": [\n  {\n   \"family\": \"Okafor\",\n   \"given\": [\n    \"Chinedu\",\n    \"Emeka\"\n   ]\n  }\n ],\n \"gender\": \"male\",\n \"birthDate\": \"2020-05-15\",\n \"address\": [\n  {\n   \"line\": [\n    \"No 10, Independence Layout\"\n   ],\n   \"city\": \"Enugu\",\n   \"district\": \"en-nowhere\",\n   \"state\": \"EN\"\n  }\n ]\n}",
+        "fileType": "json"
+      },
+      "issues": [
+        {
+          "source": "TerminologyEngine",
+          "line": 12,
+          "col": 5,
+          "location": "Patient.identifier[0].type.coding[0].system",
+          "message": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "messageId": "UNKNOWN_CODESYSTEM",
+          "type": "NOTFOUND",
+          "level": "WARNING",
+          "html": "A definition for CodeSystem \u0027https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs\u0027 could not be found, so the code cannot be validated",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 12,
+          "col": 5,
+          "location": "Patient.identifier[0].type",
+          "message": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#NIN)",
+          "messageId": "Terminology_TX_NoValid_2_CC",
+          "type": "CODEINVALID",
+          "level": "WARNING",
+          "html": "None of the codings provided are in the value set \u0027IdentifierType\u0027 (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes \u003d https://nphcda.gov.ng/ig/ValueSet/patient-identifier-cs#NIN)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "InstanceValidator",
+          "line": 1,
+          "col": 2,
+          "location": "Patient",
+          "message": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "messageId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "type": "INVARIANT",
+          "level": "WARNING",
+          "html": "Constraint failed: dom-6: \u0027A resource should have narrative for robust management\u0027 (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "invId": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+          "count": 0,
+          "validationContext": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 42,
+          "col": 28,
+          "location": "Patient.address[0].district",
+          "message": "The System URI could not be determined for the code \u0027en-nowhere\u0027 in the ValueSet \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027",
+          "messageId": "UNABLE_TO_INFER_CODESYSTEM",
+          "type": "NOTFOUND",
+          "level": "ERROR",
+          "html": "The System URI could not be determined for the code \u0027en-nowhere\u0027 in the ValueSet \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0"
+        },
+        {
+          "source": "TerminologyEngine",
+          "line": 42,
+          "col": 28,
+          "location": "Patient.address[0].district",
+          "message": "The value provided (\u0027en-nowhere\u0027) is not in the value set \u0027NG-Imm LGAs VS\u0027 (https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0), and a code is required from this value set  (error message \u003d The System URI could not be determined for the code \u0027en-nowhere\u0027 in the ValueSet \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027; The provided code \u0027#en-nowhere\u0027 is not in the value set \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027)",
+          "messageId": "Terminology_TX_NoValid_16",
+          "type": "CODEINVALID",
+          "level": "ERROR",
+          "html": "The value provided (\u0027en-nowhere\u0027) is not in the value set \u0027NG-Imm LGAs VS\u0027 (https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0), and a code is required from this value set  (error message \u003d The System URI could not be determined for the code \u0027en-nowhere\u0027 in the ValueSet \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027; The provided code \u0027#en-nowhere\u0027 is not in the value set \u0027https://nphcda.gov.ng/ig/ValueSet/nigeria-lgas|0.9.0\u0027)",
+          "slicingHint": false,
+          "signpost": false,
+          "criticalSignpost": false,
+          "matched": false,
+          "ignorableError": false,
+          "count": 0,
+          "validationContext": "https://nphcda.gov.ng/ig/StructureDefinition/NgImmPatient|0.9.0"
+        }
+      ]
+    }
+  ],
+  "sessionId": "fc28984d-3221-45cb-a2d6-61f8640ed62d",
+  "validationTimes": {}
+}

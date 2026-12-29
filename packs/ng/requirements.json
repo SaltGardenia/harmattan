@@ -1,0 +1,393 @@
+{
+ "read": "2026-12-29",
+ "sources": [
+  {
+   "id": "ndha",
+   "title": "Nigeria Digital Health Architecture",
+   "owner": "Federal Ministry of Health and Social Welfare",
+   "link": "https://www.digitalhealth.gov.ng/relevant-documents",
+   "status": "plan",
+   "date": "2025-12"
+  },
+  {
+   "id": "ng-core",
+   "title": "Nigeria Core 0.1.0",
+   "owner": "Nigeria Digital in Health Initiative",
+   "link": "https://github.com/digitalhealth-gov-ng/ng-core/tree/published",
+   "status": "draft",
+   "date": "2026-12"
+  },
+  {
+   "id": "gaid",
+   "title": "Data protection directive (GAID) 2025",
+   "owner": "Nigeria Data Protection Commission",
+   "link": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf",
+   "status": "in_force",
+   "date": "2025-03"
+  },
+  {
+   "id": "nafdac",
+   "title": "Pharmaceutical Products Traceability Regulations 2024",
+   "owner": "NAFDAC",
+   "link": "https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Regulations/REGULATIONS_2021/NAFDAC-Pharmaceutical-Products-Traceability-Regulations-2024.pdf",
+   "status": "in_force",
+   "date": "2024-10",
+   "from": "2027-01-01",
+   "reported": "GS1 Nigeria, 11 December 2026",
+   "reportedLink": "https://gs1ng.org/2026/12/11/nafdac-reaffirms-pharmaceutical-traceability-implementation-timelines-at-stakeholders-sensitization-meeting/",
+   "note": "NAFDAC starts enforcing medicine tracing, with narcotics and controlled medicines first."
+  },
+  {
+   "id": "telemedicine",
+   "title": "National Telemedicine Guidelines 2026",
+   "owner": "National Council on Health",
+   "link": "https://fmino.gov.ng/national-council-on-health-approves-2026-national-telemedicine-guidelines/",
+   "status": "approved",
+   "date": "2026-11",
+   "note": "The text is not public yet, so nothing here tests it."
+  },
+  {
+   "id": "cloud",
+   "title": "National Guideline for Cloud Computing in Nigeria 2026",
+   "owner": "NITDA",
+   "link": "https://nitda.gov.ng/documents/national-guideline-for-cloud-computing-in-nigeria",
+   "status": "approved",
+   "date": "2026-08",
+   "from": "2027-01-01",
+   "reported": "Legal 500",
+   "reportedLink": "https://www.legal500.com/intelligence/nigeria/government-public-sector/nigeria-strengthens-cloud-governance-and-sovereign-cloud-development",
+   "note": "For software that federal bodies use. Harmattan does not test it."
+  },
+  {
+   "id": "quality",
+   "title": "National Software Quality Assurance Framework",
+   "owner": "NITDA",
+   "link": "https://cioafrica.co/nigeria-to-require-independent-software-testing-for-government-it-projects-from-2027/",
+   "status": "approved",
+   "date": "2026-07",
+   "from": "2027-04-01",
+   "when": "Second quarter of 2027",
+   "reported": "CIO Africa",
+   "reportedLink": "https://cioafrica.co/nigeria-to-require-independent-software-testing-for-government-it-projects-from-2027/",
+   "note": "For government software. It asks for tests by an independent body, which Harmattan is not."
+  },
+  {
+   "id": "ehealth-bill",
+   "title": "National E-Health Bill 2026 (SB 758)",
+   "owner": "Senate of Nigeria",
+   "link": "https://placng.org/i/wp-content/uploads/2026/07/Senate-order-paper-Wednesday-8th-July-2026.pdf",
+   "status": "bill",
+   "date": "2026-07",
+   "note": "It would regulate digital health services. It may change before it becomes law."
+  }
+ ],
+ "requirements": [
+  {
+   "code": "REQ-FHIR-001",
+   "title": "Records are valid FHIR R4",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check any record your software makes.",
+   "kinds": [
+    "*"
+   ],
+   "rules": [
+    "FHIR-001",
+    "FHIR-002",
+    "FHIR-003",
+    "FHIR-004",
+    "FHIR-005",
+    "FHIR-006",
+    "FHIR-007",
+    "FHIR-008",
+    "FHIR-009",
+    "FHIR-013"
+   ]
+  },
+  {
+   "code": "REQ-FHIR-002",
+   "title": "Records follow the national profiles",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Name the Nigeria Core or immunisation profile in each record, then check it.",
+   "guides": [
+    "*"
+   ],
+   "rules": [
+    "FHIR-001",
+    "FHIR-002",
+    "FHIR-003",
+    "FHIR-004",
+    "FHIR-005",
+    "FHIR-006",
+    "FHIR-007",
+    "FHIR-008",
+    "FHIR-009",
+    "FHIR-013"
+   ]
+  },
+  {
+   "code": "REQ-REC-001",
+   "title": "Patients",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check a patient record.",
+   "kinds": [
+    "Patient"
+   ]
+  },
+  {
+   "code": "REQ-REC-002",
+   "title": "Diagnoses",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check a Condition. Name its Nigeria Core profile.",
+   "kinds": [
+    "Condition"
+   ]
+  },
+  {
+   "code": "REQ-REC-003",
+   "title": "Vital signs and results",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check an Observation. Name its Nigeria Core profile.",
+   "kinds": [
+    "Observation"
+   ]
+  },
+  {
+   "code": "REQ-REC-004",
+   "title": "Allergies",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check an AllergyIntolerance. Name its Nigeria Core profile. The draft guide has no profile for adverse events, so those can't be checked yet.",
+   "kinds": [
+    "AllergyIntolerance"
+   ]
+  },
+  {
+   "code": "REQ-REC-005",
+   "title": "Prescriptions and vaccines",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check a MedicationRequest and an Immunization.",
+   "kinds": [
+    "MedicationRequest",
+    "Immunization"
+   ]
+  },
+  {
+   "code": "REQ-REC-006",
+   "title": "Procedures",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check a Procedure. Name its Nigeria Core profile.",
+   "kinds": [
+    "Procedure"
+   ]
+  },
+  {
+   "code": "REQ-REC-007",
+   "title": "Visits and referrals",
+   "source": "ndha",
+   "place": "page 21",
+   "how": "Check an Encounter and a ServiceRequest. Name their Nigeria Core profiles.",
+   "kinds": [
+    "Encounter",
+    "ServiceRequest"
+   ]
+  },
+  {
+   "code": "REQ-REC-008",
+   "title": "Patient summary",
+   "source": "ndha",
+   "place": "page 33",
+   "how": "Check a Bundle that names the profile ng-ips-bundle.",
+   "guides": [
+    "https://fhir-ig.digitalhealth.gov.ng/StructureDefinition/ng-ips-bundle"
+   ]
+  },
+  {
+   "code": "REQ-REC-009",
+   "title": "Insurance claims",
+   "source": "ndha",
+   "place": "page 18",
+   "how": "Check a Claim with the patient and the cover.",
+   "kinds": [
+    "Claim"
+   ]
+  },
+  {
+   "code": "REQ-CODE-001",
+   "title": "Diagnoses use a national code list",
+   "source": "ndha",
+   "place": "page 22",
+   "how": "Check a diagnosis coded in ICD-11 or SNOMED CT.",
+   "kinds": [
+    "Condition"
+   ],
+   "rules": [
+    "NG-DIAG-001"
+   ]
+  },
+  {
+   "code": "REQ-CODE-002",
+   "title": "Lab results use a national code list",
+   "source": "ndha",
+   "place": "page 22",
+   "how": "Check a lab result that names the profile ng-observation-results-laboratory-pathology.",
+   "kinds": [
+    "Observation",
+    "DiagnosticReport"
+   ],
+   "guides": [
+    "https://fhir-ig.digitalhealth.gov.ng/StructureDefinition/ng-observation-results-laboratory-pathology"
+   ],
+   "rules": [
+    "NG-LAB-001",
+    "NG-LAB-002"
+   ]
+  },
+  {
+   "code": "REQ-CODE-003",
+   "title": "Procedures use a national code list",
+   "source": "ndha",
+   "place": "page 22",
+   "how": "Show that procedures carry ICD-10-PCS or SNOMED CT codes.",
+   "yours": true
+  },
+  {
+   "code": "REQ-SYS-001",
+   "title": "A save happens fully or not at all",
+   "source": "ng-core",
+   "place": "server requirements",
+   "how": "Run harmattan simulate on a test system.",
+   "tests": [
+    "power-cut"
+   ]
+  },
+  {
+   "code": "REQ-SYS-002",
+   "title": "Sending twice makes one record",
+   "source": "ng-core",
+   "place": "server requirements",
+   "how": "Run harmattan simulate on a test system.",
+   "tests": [
+    "sent-twice",
+    "days-offline",
+    "bad-line"
+   ]
+  },
+  {
+   "code": "REQ-SYS-003",
+   "title": "An old edit can't replace a newer one",
+   "source": "ng-core",
+   "place": "server requirements",
+   "how": "Run harmattan simulate on a test system.",
+   "tests": [
+    "old-edit"
+   ]
+  },
+  {
+   "code": "REQ-DATA-001",
+   "title": "Data is accurate and complete",
+   "source": "gaid",
+   "place": "notes on section 24(1)(e) of the Act",
+   "how": "Check your records, and run harmattan test on a test system.",
+   "kinds": [
+    "Patient",
+    "Immunization",
+    "Medication",
+    "MedicationRequest",
+    "MedicationDispense",
+    "Claim"
+   ],
+   "rules": [
+    "NG-ID-001",
+    "NG-DATE-001",
+    "NG-DATE-004",
+    "NG-PLACE-001",
+    "NG-PLACE-002",
+    "NG-PLACE-003",
+    "NG-VAX-001",
+    "NG-VAX-002",
+    "NG-VAX-003",
+    "NG-VAX-004",
+    "NG-MED-001",
+    "NG-MED-002",
+    "NG-MED-003",
+    "NG-MED-006",
+    "NG-INS-001",
+    "NG-INS-008"
+   ],
+   "tests": [
+    "short-nin",
+    "letter-nin",
+    "wrong-state",
+    "made-up-state",
+    "made-up-area",
+    "born-in-future",
+    "unreadable-date",
+    "expired-vaccine",
+    "dose-in-future",
+    "dose-before-birth",
+    "made-up-vaccine"
+   ]
+  },
+  {
+   "code": "REQ-DATA-002",
+   "title": "Medicines can be traced by batch and expiry",
+   "source": "nafdac",
+   "place": "regulations 5 and 12",
+   "how": "Check a MedicationDispense with the medicine it points to.",
+   "kinds": [
+    "MedicationDispense"
+   ],
+   "rules": [
+    "NG-MED-001",
+    "NG-MED-005"
+   ]
+  },
+  {
+   "code": "REQ-DATA-003",
+   "title": "People can have mistakes corrected",
+   "source": "gaid",
+   "place": "article 36",
+   "how": "Show how a patient asks for a correction, who makes it, and how the change is traced.",
+   "yours": true
+  },
+  {
+   "code": "REQ-ORG-001",
+   "title": "A data protection impact assessment is done",
+   "source": "gaid",
+   "place": "article 28",
+   "how": "Keep the finished assessment and its date.",
+   "yours": true
+  },
+  {
+   "code": "REQ-ORG-002",
+   "title": "Patients' consent is respected",
+   "source": "ndha",
+   "place": "page 33",
+   "how": "Show how a patient agrees to share, refuses, or changes their mind.",
+   "yours": true
+  },
+  {
+   "code": "REQ-ORG-003",
+   "title": "The software passes a security test",
+   "source": "ndha",
+   "place": "page 46",
+   "how": "Keep the tester's report and what you fixed.",
+   "yours": true
+  },
+  {
+   "code": "REQ-ORG-004",
+   "title": "The software is certified to connect",
+   "source": "ndha",
+   "place": "pages 19 and 46",
+   "how": "The certificate comes from the national programme. We found no way to apply for it yet.",
+   "yours": true
+  }
+ ]
+}

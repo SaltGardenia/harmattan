@@ -1,0 +1,36 @@
+# Live checking on one server, or on Docker Swarm, which Instant OpenHIE uses.
+# It joins a private network that OpenHIM is already on, and opens no port to the outside.
+services:
+  harmattan:
+    image: ${HARMATTAN_IMAGE:-ghcr.io/ikechukwuifeanyi/harmattan:1.0.0}
+    command: [live, --listen, "0.0.0.0:4890", --plain-http] # traffic stays on this private network
+    environment:
+      HARMATTAN_KEY_FILE: /run/secrets/harmattan_key
+      GOMEMLIMIT: 800MiB # Go tidies up before it reaches the limit below
+    secrets: [harmattan_key]
+    networks: [exchange]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    healthcheck:
+      test: [CMD, /harmattan, ping, "http://127.0.0.1:4890/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "5"}
+networks:
+  exchange:
+    external: true
+    name: ${EXCHANGE_NETWORK:?name the private network OpenHIM is on}
+secrets:
+  harmattan_key:
+    file: ${HARMATTAN_KEY_PATH:?give the path of the file that holds the key}
