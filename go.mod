@@ -1,8 +1,6 @@
 module github.com/ikechukwuifeanyi/harmattan
 
-go 1.26
-
-toolchain go1.26.12
+go 1.26.12
 
 require (
 	github.com/gofhir/fhirpath v1.16.6

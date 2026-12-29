@@ -10,7 +10,7 @@ There is no agreement to sign. You keep the copyright in your work, share it und
 3. **"Could not check" is never a pass.**
 
 ## Get started
-You need Go 1.26.
+You need Go 1.26.12 or later.
 
 ```bash
 go test ./internal/rules
