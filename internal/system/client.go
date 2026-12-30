@@ -9,10 +9,12 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"slices"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -90,11 +92,24 @@ func newClient(ctx context.Context, address, auth string) (*client, error) {
 	if strings.ContainsAny(auth, "\r\n") {
 		return nil, errors.New("HARMATTAN_AUTH must be one line, such as: Bearer abc")
 	}
-	if auth != "" && u.Scheme == "http" && !nearby(ctx, u.Hostname()) {
-		return nil, errors.New("sign-in details would cross the internet unprotected; use an https address")
+	open := auth != "" && u.Scheme == "http" // anyone on the way could read the sign-in, so it must stay near
+	if open && errors.Is(nearby(ctx, u.Hostname()), errPublic) {
+		return nil, errPublic // a name that is not there yet may only be starting, and each connection looks again
 	}
 	tr := http.DefaultTransport.(*http.Transport).Clone()
 	tr.ResponseHeaderTimeout = perCall
+	if open {
+		tr.Proxy = nil // a proxy would look the name up for itself
+		dial := (&net.Dialer{Timeout: perCall, KeepAlive: perCall, Control: onlyNear}).DialContext
+		tr.DialContext = func(ctx context.Context, network, address string) (net.Conn, error) {
+			if host, _, err := net.SplitHostPort(address); err != nil {
+				return nil, err
+			} else if err := nearby(ctx, host); err != nil {
+				return nil, err
+			}
+			return dial(ctx, network, address)
+		}
+	}
 	weak := tr.Clone()
 	weak.WriteBufferSize, weak.DisableKeepAlives = 64, true
 	stay := func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
@@ -102,18 +117,35 @@ func newClient(ctx context.Context, address, auth string) (*client, error) {
 		&http.Client{Transport: tr, Timeout: perCall, CheckRedirect: stay}, &http.Client{Transport: weak, Timeout: perCall, CheckRedirect: stay}}, nil
 }
 
-// nearby reports whether every address of the host is on this computer or a private network.
-func nearby(ctx context.Context, host string) bool {
-	list, err := net.DefaultResolver.LookupIPAddr(ctx, host)
-	if err != nil || len(list) == 0 {
-		return false
+// lookup finds the addresses behind a name. A test replaces it.
+var lookup = net.DefaultResolver.LookupIPAddr
+
+// nearby gives no error when every address of the host is on this computer or a private network.
+func nearby(ctx context.Context, host string) error {
+	list, err := lookup(ctx, host)
+	if err != nil {
+		return reason(err)
+	}
+	if len(list) == 0 {
+		return errNowhere
 	}
 	for _, a := range list {
-		if !a.IP.IsLoopback() && !a.IP.IsPrivate() {
-			return false
+		if !near(a.IP) {
+			return errPublic
 		}
 	}
-	return true
+	return nil
+}
+
+func near(ip net.IP) bool { return ip.IsLoopback() || ip.IsPrivate() }
+
+// onlyNear stops a connection to a public address before it opens.
+func onlyNear(_, address string, _ syscall.RawConn) error {
+	at, err := netip.ParseAddrPort(address)
+	if err != nil || !near(at.Addr().Unmap().AsSlice()) {
+		return errPublic
+	}
+	return nil
 }
 
 func (c *client) call(ctx context.Context, method, path string, send any) (answer, error) {
@@ -169,7 +201,7 @@ func (c *client) callWith(ctx context.Context, method, path string, send any, x 
 	defer res.Body.Close()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, maxAnswer+1))
 	if err != nil {
-		return answer{}, errors.New("the answer broke off")
+		return answer{status: res.StatusCode}, errBroke
 	}
 	a := answer{status: res.StatusCode, location: res.Header.Get("Location"), version: res.Header.Get("ETag")}
 	if len(raw) <= maxAnswer {
@@ -186,6 +218,9 @@ var (
 	errLate    = errors.New("it did not answer in time")
 	errTrust   = errors.New("its security certificate could not be trusted")
 	errPlain   = errors.New("it does not use https; write http:// instead")
+	errPublic  = errors.New("sign-in details would cross the internet unprotected; use an https address")
+	errNowhere = errors.New("that address was not found")
+	errBroke   = errors.New("the answer broke off")
 )
 
 func reason(err error) error {
@@ -194,10 +229,12 @@ func reason(err error) error {
 	switch {
 	case errors.Is(err, errCut):
 		return errCut
-	case errors.Is(err, context.Canceled):
+	case errors.Is(err, errPublic):
+		return errPublic
+	case errors.Is(err, errStopped), errors.Is(err, context.Canceled):
 		return errStopped
-	case errors.As(err, &dns):
-		return errors.New("that address was not found")
+	case errors.Is(err, errNowhere), errors.As(err, &dns):
+		return errNowhere
 	case errors.As(err, &slow) && slow.Timeout():
 		return errors.New("it took over 30 seconds to answer")
 	case strings.Contains(err.Error(), "certificate"):

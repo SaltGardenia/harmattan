@@ -1,10 +1,12 @@
 # Install and deploy
 
-Harmattan is one program. It needs no database, no account and no internet once it is installed.
+Harmattan is one program that you can put on your own computer or on a server for your team. It needs no database and no account, and once it is installed it needs no internet.
+
+If you only want to try it, the first row is enough. The others are for whoever looks after your organisation's servers.
 
 | You want | Use |
 |---|---|
-| A command on your machine | [The installer](#on-your-machine) |
+| Harmattan on your own computer | [The installer](#on-your-machine) |
 | A machine with no internet | [An offline copy](#without-internet) |
 | A page for your team, on a server | [The server script](#on-a-linux-server) |
 | A page for your team, in containers | [Docker Compose](#with-docker-compose) or [Kubernetes](#on-kubernetes) |
@@ -14,11 +16,11 @@ Harmattan is one program. It needs no database, no account and no internet once 
 ## On your machine
 Linux and macOS:
 ```bash
-curl -fsSL https://harmattan.iexotech.com/install.sh | sh
+curl -fsSL https://harmattan-fhir.github.io/harmattan/install.sh | sh
 ```
 Windows, in PowerShell:
 ```powershell
-irm https://harmattan.iexotech.com/install.ps1 | iex
+irm https://harmattan-fhir.github.io/harmattan/install.ps1 | iex
 ```
 The installer picks the right copy for your machine, checks it against the published checksums, puts it in your own folder and adds that folder to your PATH. It never asks for an administrator. Then it runs `harmattan doctor` to make sure everything works, and asks whether to open the [demo clinic](demo-clinic.md). A script is never asked.
 
