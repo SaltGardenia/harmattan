@@ -8,7 +8,7 @@ Exit codes are the same everywhere: 0 nothing to fix, 1 something to fix, 2 coul
 ```bash
 harmattan check my-records
 ```
-Checks files or folders of JSON or NDJSON.
+Checks files or folders: FHIR in JSON, NDJSON or XML, and registers in CSV or Excel. See [file types](files.md).
 
 | Option | What it does |
 |---|---|
@@ -50,6 +50,18 @@ Compares saved reports with what Nigeria asks of health software. [Get ready for
 harmattan try
 ```
 Runs every built-in Nigerian case and shows the answer to each.
+
+## demo
+```bash
+harmattan demo
+```
+Opens a pretend clinic system that uses Harmattan, beside the checker. See [the demo clinic](demo-clinic.md).
+
+| Option | What it does |
+|---|---|
+| `--check` | Plays everything once, without the page, and says how it went |
+| `--json` | With `--check`, prints the results as JSON |
+| `--port 4881` | Uses another port |
 
 ## doctor
 ```bash
@@ -176,7 +188,7 @@ Makes ordinary invented children. The same seed makes the same children.
 harmattan wrong NG-PHONE-001 --start > example.json
 harmattan wrong NG-PHONE-001 --example example.json --expect accept --because "why it is wrong"
 ```
-Writes up a rule that looks wrong, for you to read and send yourself. `--save file` saves it.
+Writes a report for when you [disagree with an answer](answers.md#if-you-disagree). The first command gives an invented example to change; the second writes the report and the link to the GitHub form. Nothing is sent. `--save file` saves the report.
 
 ## improve
 ```bash

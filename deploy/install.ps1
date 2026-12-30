@@ -12,6 +12,8 @@ param(
   [string]$To = (Join-Path $env:LOCALAPPDATA 'Programs\Harmattan'),
   [string]$From = '',
   [switch]$NoPath,
+  [switch]$Demo,
+  [switch]$NoDemo,
   [switch]$Uninstall
 )
 
@@ -24,7 +26,19 @@ function Install-Harmattan {
   function Get-UserPath { @([Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ }) }
 
   if ($Uninstall) {
-    if (Test-Path $exe) { Remove-Item $exe }
+    $previous = Join-Path $To 'harmattan.previous.exe' # the copy an update keeps
+    foreach ($f in $exe, $previous) {
+      if ((Test-Path $f) -and "$(try { & $f version 2>$null } catch { '' })" -notlike 'harmattan *') {
+        throw "$f is not Harmattan, or no longer runs, so nothing was removed. If it is yours to remove, delete it by hand."
+      }
+    }
+    # The last holds the usage counts.
+    foreach ($f in $exe, $previous, (Join-Path $env:APPDATA 'harmattan\counts.json')) {
+      if (Test-Path $f) { Remove-Item $f }
+    }
+    foreach ($d in $To, (Join-Path $env:APPDATA 'harmattan')) {
+      if ((Test-Path $d) -and -not (Get-ChildItem $d -Force)) { Remove-Item $d }
+    }
     [Environment]::SetEnvironmentVariable('Path', ((Get-UserPath | Where-Object { $_ -ne $To }) -join ';'), 'User')
     Write-Host "Removed $exe"
     return
@@ -77,8 +91,18 @@ function Install-Harmattan {
       if (($env:Path -split ';') -notcontains $To) { $env:Path = "$env:Path;$To" }
     }
     & $exe doctor
+    Write-Host 'To see it at work in a demo clinic: harmattan demo'
   }
   finally { Remove-Item $work -Recurse -Force }
+
+  # Asks a person whether to open the demo clinic now. A script is never asked, and nothing extra is installed.
+  $open = [bool]$Demo
+  if (-not $Demo -and -not $NoDemo -and -not $env:CI -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
+    Write-Host 'Harmattan comes with a demo clinic: a pretend clinic system, with invented patients only.'
+    # -NonInteractive cannot ask, and that is a no.
+    try { $open = (Read-Host 'Open it now? [y/N]') -match '^(y|yes)$' } catch { $open = $false }
+  }
+  if ($open) { & $exe demo }
 }
 
 Install-Harmattan

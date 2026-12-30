@@ -101,6 +101,23 @@ func TestInstallFromARelease(t *testing.T) {
 	}
 }
 
+func TestTheDemoClinicOpensOnlyWhenAskedFor(t *testing.T) {
+	installable(t)
+	m := machine{t, t.TempDir(), served(t, release(t, "1.2.3"))}
+	ran := func() string { b, _ := os.ReadFile(filepath.Join(m.home, "ran")); return string(b) }
+	for _, args := range [][]string{nil, {"--no-demo"}} { // a script has nobody to ask
+		if out, err := m.run(args...); err != nil || strings.Contains(out, "Open it now") || strings.Contains(ran(), "harmattan demo") {
+			t.Fatal(args, err, out, ran())
+		}
+	}
+	if out, err := m.run("--demo"); err != nil || !strings.Contains(ran(), "harmattan demo") {
+		t.Fatal(err, out, ran())
+	}
+	if left, _ := os.ReadDir(filepath.Join(m.home, ".local", "bin")); len(left) != 1 {
+		t.Error("it left files behind", left)
+	}
+}
+
 func TestInstallRefusesADamagedDownload(t *testing.T) {
 	installable(t)
 	files := release(t, "1.2.3")
@@ -192,17 +209,83 @@ func TestUninstall(t *testing.T) {
 	if err := os.WriteFile(profile, []byte("alias a=b\nexport PATH=\"x:$PATH\" # Harmattan\nalias c=d\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	// What an update keeps, and the usage counts, on each system.
+	mine := []string{".local/bin/harmattan.previous", ".config/harmattan/counts.json", "Library/Application Support/harmattan/counts.json"}
+	for _, f := range append(mine, ".config/other/keep.json") {
+		p := filepath.Join(m.home, f)
+		if os.MkdirAll(filepath.Dir(p), 0o755) != nil || os.WriteFile(p, []byte("#!/bin/sh\necho 'harmattan 1.2.2, rules x'\n"), 0o755) != nil {
+			t.Fatal("cannot write " + p)
+		}
+	}
 	if out, err := m.run("--uninstall"); err != nil {
 		t.Fatal(out)
 	}
 	if left, _ := os.ReadDir(filepath.Join(m.home, ".local", "bin")); len(left) != 0 {
 		t.Error("it is still there")
 	}
+	for _, f := range mine[1:] {
+		if _, err := os.Stat(filepath.Dir(filepath.Join(m.home, f))); err == nil {
+			t.Errorf("%s was left behind", f)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(m.home, ".config/other/keep.json")); err != nil {
+		t.Error("it removed a file of another program")
+	}
 	if raw, _ := os.ReadFile(profile); string(raw) != "alias a=b\nalias c=d\n" {
 		t.Errorf("%q", raw)
 	}
 	if out, err := m.run("--uninstall"); err != nil || !strings.Contains(out, "not installed") {
 		t.Error(err, out)
+	}
+}
+
+func TestUninstallTakesOnlyWhatIsOurs(t *testing.T) {
+	installable(t)
+	m := machine{t, t.TempDir(), ""}
+	at := filepath.Join(m.home, ".local", "bin")
+	if err := os.MkdirAll(at, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write := func(name, says string) {
+		if err := os.WriteFile(filepath.Join(at, name), []byte("#!/bin/sh\necho '"+says+"'\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("harmattan", "other 1.0")
+	if out, err := m.run("--uninstall"); err == nil || !strings.Contains(out, "is not Harmattan") {
+		t.Error(err, out)
+	}
+	if _, err := os.Stat(filepath.Join(at, "harmattan")); err != nil {
+		t.Error("it removed another program")
+	}
+	if err := os.Remove(filepath.Join(at, "harmattan")); err != nil {
+		t.Fatal(err)
+	}
+	write("harmattan.previous", "other 1.0")
+	if out, err := m.run("--uninstall"); err == nil || !strings.Contains(out, "is not Harmattan") {
+		t.Error(err, out)
+	}
+	if _, err := os.Stat(filepath.Join(at, "harmattan.previous")); err != nil {
+		t.Error("it removed another program's file")
+	}
+	write("harmattan.previous", "harmattan 1.0.0, rules x")
+	if out, err := m.run("--uninstall"); err != nil {
+		t.Error(err, out)
+	}
+	if left, _ := os.ReadDir(at); len(left) != 0 {
+		t.Error("the kept copy was left behind", left)
+	}
+}
+
+// Some build machines have a terminal and nobody at it.
+func TestABuildMachineIsNeverAsked(t *testing.T) {
+	installable(t)
+	raw, err := os.ReadFile("install.sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), `[ -z "${CI:-}" ] && [ -t 1 ]`) {
+		t.Error("the question does not look for CI")
 	}
 }
 
@@ -252,5 +335,24 @@ func TestAMacCopyFromABrowser(t *testing.T) {
 	}
 	if out, err := m.run("--from", usb); err != nil {
 		t.Fatalf("%v\n%s", err, out)
+	}
+}
+
+// Setting up a server must not stop to offer the demo.
+func TestTheServerInstallerNeverOffersTheDemo(t *testing.T) {
+	raw, err := os.ReadFile("server.sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for l := range strings.Lines(string(raw)) {
+		if strings.Contains(l, `sh "$installer"`) {
+			if n++; !strings.Contains(l, "--no-demo") {
+				t.Error(l)
+			}
+		}
+	}
+	if n == 0 {
+		t.Error("the installer is no longer called")
 	}
 }

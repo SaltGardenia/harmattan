@@ -11,6 +11,7 @@ import (
 	"math/rand/v2"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"runtime"
@@ -25,6 +26,7 @@ import (
 	"github.com/harmattan-fhir/harmattan/internal/diff"
 	"github.com/harmattan-fhir/harmattan/internal/engine"
 	"github.com/harmattan-fhir/harmattan/internal/intake"
+	"github.com/harmattan-fhir/harmattan/internal/issues"
 	"github.com/harmattan-fhir/harmattan/internal/layer"
 	"github.com/harmattan-fhir/harmattan/internal/look"
 	"github.com/harmattan-fhir/harmattan/internal/patients"
@@ -95,7 +97,7 @@ func run(args []string, out, errs io.Writer) int {
 	if _, ok := find(args[0]); !ok {
 		return stop(errs, unknown(args[0]))
 	}
-	if len(layers) > 0 && slices.Contains([]string{"test", "simulate", "receive", "practice", "patients", "ping", "try"}, args[0]) {
+	if len(layers) > 0 && slices.Contains([]string{"test", "simulate", "receive", "practice", "patients", "ping", "try", "demo"}, args[0]) {
 		return stop(errs, fmt.Errorf("harmattan %s uses the national rules only; leave out --pack", args[0]))
 	}
 	loadOnce = builtIn
@@ -130,6 +132,8 @@ func run(args []string, out, errs io.Writer) int {
 		return listRules(pack, fhir, rest, out, errs, s)
 	case "patients":
 		return invent(rest, out, errs)
+	case "demo":
+		return demo(rest, out, errs, s)
 	case "serve":
 		return serve(rest, out, errs, s)
 	case "receive", "practice":
@@ -242,8 +246,14 @@ func check(args []string, out, errs io.Writer, s report.Style) int {
 	if err != nil {
 		return stop(errs, err)
 	}
+	for _, n := range b.Notes {
+		fmt.Fprintln(errs, "Note: "+n)
+	}
+	if len(b.Left) > 0 {
+		fmt.Fprintf(errs, "Left out, because they hold no health records: %s\n", strings.Join(b.Left, ", "))
+	}
 	if len(b.Records) == 0 {
-		return stop(errs, errors.New("no .json or .ndjson records found there"))
+		return stop(errs, errors.New("no health records found there. Harmattan reads .json, .ndjson, .xml, .csv and .xlsx files"))
 	}
 	warning := privacy.Check(b.Records).Warning()
 	switch {
@@ -549,10 +559,12 @@ func explain(p *rules.Pack, fhir rules.Set, args []string, out, errs io.Writer, 
 		return stop(errs, fmt.Errorf("there is no rule %q. See them all with harmattan rules", intake.Clean(args[0])))
 	}
 	review := map[string]string{"awaiting_clinician": "Not yet reviewed by a clinician.", "reviewed": "Reviewed by " + r.ReviewedBy + "."}[r.Review]
+	disagree := "harmattan wrong " + r.Code + " --start"
 	if r.From != "" {
 		review += "\nSet by the pack " + r.From + ", not by Harmattan."
+		disagree = "Tell whoever gave you the pack."
 	}
-	fmt.Fprintf(out, "%s  %s  %s\n\n%s\n\n%s %s\n\nSource: %s\nLast changed: %s\n%s\n", s.Word(r.Answer), s.Bold(r.Code), r.Title, s.Wrap(r.Why, 0), s.Bold("Fix:"), s.Wrap(r.Fix, 5), s.Wrap(r.Source, 8), r.Date, review)
+	fmt.Fprintf(out, "%s  %s  %s\n\n%s\n\n%s %s\n\nSource: %s\nLast changed: %s\n%s\n\nDisagree with it? %s\n", s.Word(r.Answer), s.Bold(r.Code), r.Title, s.Wrap(r.Why, 0), s.Bold("Fix:"), s.Wrap(r.Fix, 5), s.Wrap(r.Source, 8), r.Date, review, disagree)
 	return passed
 }
 
@@ -621,16 +633,36 @@ func hostName(v string) string {
 	return strings.ToLower(name)
 }
 
+// page is how the checker's page is opened, and where the person starts.
+type page struct {
+	cmd, path                         string
+	port                              uint
+	inside, plain                     bool
+	team, listen, name, cert, private string
+	front                             *url.URL // the demo clinic's records pass on to this test system
+}
+
 func serve(args []string, out, errs io.Writer, s report.Style) int {
-	fs := flags("serve")
-	port, inside := fs.Uint("port", 4880, ""), fs.Bool("in-container", false, "")
-	team, listen, name := fs.String("shared", "", ""), fs.String("listen", "", ""), fs.String("page-host", "", "")
-	cert, private, plain := fs.String("tls-cert", "", ""), fs.String("tls-key", "", ""), fs.Bool("plain-http", false, "")
+	fs, p := flags("serve"), page{cmd: "serve"}
+	fs.UintVar(&p.port, "port", 4880, "")
+	fs.BoolVar(&p.inside, "in-container", false, "")
+	fs.StringVar(&p.team, "shared", "", "")
+	fs.StringVar(&p.listen, "listen", "", "")
+	fs.StringVar(&p.name, "page-host", "", "")
+	fs.StringVar(&p.cert, "tls-cert", "", "")
+	fs.StringVar(&p.private, "tls-key", "", "")
+	fs.BoolVar(&p.plain, "plain-http", false, "")
 	if rest, err := parse(fs, args); err != nil {
 		return stop(errs, err)
-	} else if len(rest) > 0 || *port > 65535 {
+	} else if len(rest) > 0 || p.port > 65535 {
 		return stop(errs, errors.New("use harmattan serve --port 4880"))
 	}
+	return open(p, out, errs, s)
+}
+
+// open serves the page until it is stopped.
+func open(p page, out, errs io.Writer, s report.Style) int {
+	port, inside, team, listen, name, cert, private, plain := &p.port, &p.inside, &p.team, &p.listen, &p.name, &p.cert, &p.private, &p.plain
 	if *inside && *team == "" {
 		h, err := hosted(os.Getenv)
 		if err != nil {
@@ -691,11 +723,19 @@ func serve(args []string, out, errs io.Writer, s report.Style) int {
 		return stop(errs, err)
 	}
 	c.Engine, c.Log = e, errs
-	pages := sync.OnceValues((&site.Site{Engine: e, Version: version, Menu: web.Menu, Live: true}).Docs) // made on the first visit
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	menu := web.Menu
+	if c.Desk == nil { // a team page holds real work, so the demo is never beside it
+		c.Demo, menu = demoPages(ctx, e, p.front, errs), web.DemoMenu
+	} else if p.path != "" {
+		return stop(errs, errors.New("a team page has no demo clinic. Run harmattan demo on your own computer"))
+	}
+	pages := sync.OnceValues((&site.Site{Engine: e, Version: version, Source: issues.Project, Menu: menu, Live: true}).Docs) // made on the first visit
 	c.Docs = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		f, err := pages()
 		if err != nil {
-			http.Error(w, "The documentation could not be opened.", http.StatusInternalServerError)
+			http.Error(w, "The documentation could not be opened. Run harmattan doctor to see why.", http.StatusInternalServerError)
 			return
 		}
 		f.ServeHTTP(w, r)
@@ -705,7 +745,7 @@ func serve(args []string, out, errs io.Writer, s report.Style) int {
 		if *listen != "" {
 			return stop(errs, fmt.Errorf("cannot listen on %s", intake.Clean(*listen)))
 		}
-		return stop(errs, fmt.Errorf("port %d is busy. Try harmattan serve --port %d, or find out more with harmattan doctor", *port, *port+1))
+		return stop(errs, fmt.Errorf("port %d is busy. Try harmattan %s --port %d, or find out more with harmattan doctor", *port, p.cmd, *port+1))
 	}
 	if c.Desk != nil {
 		if err := c.Desk.Started(e.Pack.ID(), time.Now()); err != nil {
@@ -713,15 +753,17 @@ func serve(args []string, out, errs io.Writer, s report.Style) int {
 		}
 	}
 	srv := &http.Server{Handler: web.Handler(c), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: time.Minute, MaxHeaderBytes: 16 << 10}
-	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer cancel()
 	go func() {
 		<-ctx.Done()
 		end, done := context.WithTimeout(context.Background(), 5*time.Second)
 		defer done()
 		_ = srv.Shutdown(end)
 	}()
-	fmt.Fprintf(out, "%s is ready at %s\nPress Ctrl+C to stop.\n", s.Brand("Harmattan"), address(intake.Clean(*name), l.Addr().(*net.TCPAddr).Port, *cert != "", *plain))
+	at = address(intake.Clean(*name), l.Addr().(*net.TCPAddr).Port, *cert != "", *plain)
+	if fmt.Fprintf(out, "%s is ready at %s\n", s.Brand("Harmattan"), at+p.path); c.Demo != nil && p.path == "" {
+		fmt.Fprintf(out, "See it at work in the demo clinic: %s/clinic/\n", at)
+	}
+	fmt.Fprintln(out, "Press Ctrl+C to stop.")
 	if *cert != "" {
 		err = srv.ServeTLS(l, *cert, *private)
 	} else {

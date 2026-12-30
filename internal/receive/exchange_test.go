@@ -3,6 +3,7 @@ package receive
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/harmattan-fhir/harmattan/internal/practice"
 	"net/http/httptest"
 	"net/url"
 	"strings"
@@ -43,7 +44,7 @@ func TestOwnClinicsPass(t *testing.T) {
 					t.Errorf("%s, bundles %v: %s %s: %s", kind, bundles, x.Code, x.Result, x.What)
 				}
 			}
-			if n := l.s.store.count(); n != 0 || len(r.Left) != 0 {
+			if n := l.s.store.count(""); n != 0 || len(r.Left) != 0 {
 				t.Errorf("%s, bundles %v: %d records left behind", kind, bundles, n)
 			}
 		}
@@ -121,15 +122,15 @@ func TestBundlesAreWholeOrSeparate(t *testing.T) {
 	}
 	l := strict(t)
 	c, out := l.call("POST", "/fhir", send("transaction", child, future))
-	if c != 422 || l.s.store.count() != 0 {
-		t.Errorf("half a transaction was kept: %d, %d records", c, l.s.store.count())
+	if c != 422 || l.s.store.count("") != 0 {
+		t.Errorf("half a transaction was kept: %d, %d records", c, l.s.store.count(""))
 	}
 	if raw, _ := json.Marshal(out); strings.Contains(string(raw), "2090") || strings.Contains(string(raw), "Bello") {
 		t.Errorf("the refusal repeats the record: %s", raw)
 	}
 	c, out = l.call("POST", "/fhir", send("batch", child, future))
-	if c != 200 || out["type"] != "batch-response" || l.s.store.count() != 1 {
-		t.Error(c, out, l.s.store.count())
+	if c != 200 || out["type"] != "batch-response" || l.s.store.count("") != 1 {
+		t.Error(c, out, l.s.store.count(""))
 	}
 	for i, want := range []string{"201 Created", "422 Unprocessable Entity"} {
 		if got := asMap(asMap(asList(out["entry"])[i])["response"])["status"]; got != want {
@@ -217,14 +218,14 @@ func TestInFront(t *testing.T) {
 	l.s = New("test", l.s.engine, Options{Strict: true, Front: u}, time.Now())
 	l.h = l.s.Handler()
 	child := m{"resourceType": "Patient"}
-	if c, out := l.call("POST", "/fhir/Patient", child); c != 201 || out["id"] == nil || back.s.store.count() != 1 || l.s.store.count() != 0 {
-		t.Error(c, out, back.s.store.count())
+	if c, out := l.call("POST", "/fhir/Patient", child); c != 201 || out["id"] == nil || back.s.store.count("") != 1 || l.s.store.count("") != 0 {
+		t.Error(c, out, back.s.store.count(""))
 	}
-	if c, _ := l.call("POST", "/fhir", m{"resourceType": "Bundle", "type": "transaction", "entry": []any{m{"resource": child, "request": m{"method": "POST", "url": "Patient"}}}}); c != 200 || back.s.store.count() != 2 {
+	if c, _ := l.call("POST", "/fhir", m{"resourceType": "Bundle", "type": "transaction", "entry": []any{m{"resource": child, "request": m{"method": "POST", "url": "Patient"}}}}); c != 200 || back.s.store.count("") != 2 {
 		t.Error("a bundle did not pass through", c)
 	}
 	l.call("POST", "/api/practice", m{"fault": "down", "times": 1})
-	if c, _ := l.call("POST", "/fhir/Patient", child); c != 503 || back.s.store.count() != 2 {
+	if c, _ := l.call("POST", "/fhir/Patient", child); c != 503 || back.s.store.count("") != 2 {
 		t.Error("the fault did not hold the record back", c)
 	}
 	if c, _ := l.call("POST", "/api/practice", m{"signIn": true}); c != 400 {
@@ -266,5 +267,53 @@ func TestLogRules(t *testing.T) {
 	log := asList(s["log"])
 	if len(log) != 1 || len(asList(asMap(log[0])["rules"])) == 0 || strings.Contains(string(raw), "ZZ") || strings.Contains(string(raw), "2091") {
 		t.Errorf("%s", raw)
+	}
+}
+
+func TestTheClinicCannotFillTheAppsRoom(t *testing.T) {
+	s := newStore()
+	s.from = "clinic"
+	for i := range most {
+		if err := s.put(fmt.Sprintf("Patient/%d", i), m{"resourceType": "Patient"}); err != nil {
+			t.Fatal(i, err)
+		}
+	}
+	if s.put("Patient/more", m{}) == nil {
+		t.Error("the clinic has no limit")
+	}
+	if s.put("Patient/1", m{"gender": "male"}) != nil {
+		t.Error("a full store still takes a change to a record")
+	}
+	s.from = "app"
+	big := s.held["clinic"]
+	before := s.copy()
+	if err := s.put("Patient/2", m{"x": strings.Repeat("a", 9<<20)}); err != nil || s.held["clinic"] >= big {
+		t.Error("the app's change is charged to the clinic:", err)
+	}
+	if before.held["clinic"] != big || before.whose["Patient/2"] != "clinic" {
+		t.Error("an undone bundle would leave the count wrong")
+	}
+	*s = before
+	if err := s.put("Patient/mine", m{}); err != nil {
+		t.Error("the app was shut out:", err)
+	}
+	if err := s.remove("Patient/1"); err != nil {
+		t.Error(err)
+	}
+	s.from = "clinic"
+	if err := s.put("Patient/more", m{}); err != nil {
+		t.Error("a removed record still took room:", err)
+	}
+}
+
+// The room is kept by who sends, as the marker on the request says.
+func TestTheStoreKnowsWhoSends(t *testing.T) {
+	l := open(t)
+	child := m{"resourceType": "Patient"}
+	for want, head := range map[string][]string{"app": nil, "clinic": {practice.From, "clinic"}} {
+		c, out := l.call("POST", "/fhir/Patient", child, head...)
+		if id, _ := out["id"].(string); c != 201 || l.s.store.whose["Patient/"+id] != want {
+			t.Error(want, c, l.s.store.whose)
+		}
 	}
 }

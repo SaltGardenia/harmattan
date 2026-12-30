@@ -14,6 +14,7 @@ import (
 
 	"github.com/harmattan-fhir/harmattan/internal/changes"
 	"github.com/harmattan-fhir/harmattan/internal/engine"
+	"github.com/harmattan-fhir/harmattan/internal/layer"
 	"github.com/harmattan-fhir/harmattan/internal/look"
 	"github.com/harmattan-fhir/harmattan/internal/plans"
 )
@@ -211,8 +212,8 @@ func TestDocsTools(t *testing.T) {
 			t.Errorf("%s opens %d questions, not one", name, n)
 		}
 	}
-	s.Version = "1.12.3"
-	if got := s.short(); got != "v1.12" {
+
+	if got := look.Short("1.12.3"); got != "v1.12" {
 		t.Errorf("the version reads %s", got)
 	}
 	s.Source, s.pages, s.Proof = "https://code.example.org/harmattan", nil, nil
@@ -225,7 +226,7 @@ func TestDocsTools(t *testing.T) {
 			t.Errorf("the changelog page lacks %s", want)
 		}
 	}
-	if !bytes.Contains(f["docs/openmrs.html"], []byte(`href="https://code.example.org/harmattan/edit/main/deploy/openmrs.md"`)) || !bytes.Contains(f["docs/rules/ng-id-001.html"], []byte("/issues/new?title=Documentation")) || bytes.Contains(f["docs/rules/ng-id-001.html"], []byte("Suggest edits")) {
+	if !bytes.Contains(f["docs/openmrs.html"], []byte(`href="https://code.example.org/harmattan/edit/main/deploy/openmrs.md"`)) || !bytes.Contains(f["docs/rules/ng-id-001.html"], []byte("/issues/new?rule=NG-ID-001&amp;template=2-wrong-rule.yml")) || bytes.Contains(f["docs/rules/ng-id-001.html"], []byte("Suggest edits")) {
 		t.Error("the report and edit links are wrong")
 	}
 }
@@ -324,5 +325,72 @@ func TestMarkdown(t *testing.T) {
 		if err := (&markdown{link: md.link, size: func(string) [2]string { return [2]string{} }}).render(bad); err == nil {
 			t.Errorf("%q was let through", bad)
 		}
+	}
+}
+
+// The website and the app share app.css. A bare name in both would let a change for the app move things on the home page.
+func TestTheAppsStylesLeaveTheHomePageAlone(t *testing.T) {
+	rule, bare := regexp.MustCompile(`(?:^|[{};\n])([^{}@;]+)\{`), regexp.MustCompile(`^\s*\.[\w-]+\s*$`)
+	comment := regexp.MustCompile(`(?s)/\*.*?\*/`)
+	names := func(css string) map[string]bool {
+		all := map[string]bool{}
+		for _, m := range rule.FindAllStringSubmatch(comment.ReplaceAllString(css, ""), -1) {
+			for _, one := range strings.Split(m[1], ",") {
+				if bare.MatchString(one) {
+					all[strings.TrimSpace(one)] = true
+				}
+			}
+		}
+		return all
+	}
+	if !names("/* a, b */\n.window{}")[".window"] {
+		t.Error("a comment hides the name after it")
+	}
+	app, home := names(string(look.Asset("app.css"))), names(string(look.Asset("home.css")))
+	if len(app) < 20 || len(home) < 5 {
+		t.Fatal("too few names were read:", len(app), len(home))
+	}
+	for name := range home {
+		if app[name] {
+			t.Errorf("%s is styled on its own in both files; name what it belongs to in app.css", name)
+		}
+	}
+}
+
+// Harmattan did not write the rules in a pack, so their pages never send people to its own forms.
+func TestARuleFromAPackLeadsToItsOwner(t *testing.T) {
+	raw, err := os.ReadFile("../../packs/example/outreach.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	l, err := layer.Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, err := engine.Load(l)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := (&Site{Engine: e, Version: "test", Source: "https://github.com/a/b", Menu: Menu}).Docs()
+	if err != nil {
+		t.Fatal(err)
+	}
+	theirs, ours := 0, 0
+	for _, r := range e.Pack.Rules {
+		page := string(f["docs/rules/"+strings.ToLower(r.Code)+".html"])
+		if page == "" {
+			t.Fatal("no page for ", r.Code)
+		}
+		if leads := strings.Contains(page, "a/b/issues/new?"); leads == (r.From != "") {
+			t.Error(r.Code, r.From, leads)
+		}
+		if r.From != "" {
+			theirs++
+		} else {
+			ours++
+		}
+	}
+	if theirs == 0 || ours == 0 {
+		t.Error("the pack has nothing to show", theirs, ours)
 	}
 }

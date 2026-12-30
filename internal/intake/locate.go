@@ -20,6 +20,13 @@ func (d Doc) Locate(paths []string) []Spot {
 	for i, p := range paths {
 		ends[i] = root.at(p)
 	}
+	if d.lines != nil {
+		plain := make([]*part, len(paths))
+		for i, p := range paths { // JSON keeps what is said about a plain value apart, as _birthDate; other files do not
+			plain[i] = root.at(strings.ReplaceAll(strings.TrimPrefix(p, "_"), "._", "."))
+		}
+		return d.origin(root, ends, plain)
+	}
 	dec := json.NewDecoder(bytes.NewReader(d.Raw))
 	dec.UseNumber()
 	root.to = min(1, len(d.Raw))
@@ -42,12 +49,46 @@ func (d Doc) Locate(paths []string) []Spot {
 	return spots
 }
 
+// origin is Locate for a document made from another kind of file: the line in that file, and no column.
+func (d Doc) origin(root *part, ends, plain []*part) []Spot {
+	d.lines(func(path string, line int) {
+		p := root
+		for _, step := range strings.FieldsFunc(strings.ReplaceAll(path, "[", ".["), func(r rune) bool { return r == '.' }) {
+			if p = p.member(step); p == nil {
+				return
+			}
+		}
+		p.seen, p.from = true, line
+	})
+	spots := make([]Spot, len(ends))
+	for i, e := range ends {
+		e, deep := e.near()
+		if other, more := plain[i].near(); more > deep {
+			e = other
+		}
+		spots[i] = Spot{e.from, 1, e.from, 2}
+	}
+	return spots
+}
+
 // part is one step of a wanted path, and where the document has it.
 type part struct {
 	up       *part
 	kids     map[string]*part
 	seen     bool
 	from, to int
+}
+
+// near is the closest part the file has, from this one outwards, and how deep it is.
+func (p *part) near() (*part, int) {
+	for !p.seen {
+		p = p.up
+	}
+	deep := 0
+	for up := p.up; up != nil; up = up.up {
+		deep++
+	}
+	return p, deep
 }
 
 func (p *part) at(path string) *part {

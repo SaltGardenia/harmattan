@@ -16,6 +16,7 @@ main() {
   from=""
   fix="--fix"
   remove=""
+  demo="${HARMATTAN_DEMO:-ask}"
   while [ $# -gt 0 ]; do
     case "$1" in
       --version | --to | --from)
@@ -28,6 +29,8 @@ main() {
         shift 2
         ;;
       --no-path) fix="" && shift ;;
+      --demo) demo=yes && shift ;;
+      --no-demo) demo=no && shift ;;
       --uninstall) remove=yes && shift ;;
       -h | --help) usage && return 0 ;;
       *) stop "there is no option $1. See them all with --help" ;;
@@ -45,10 +48,7 @@ main() {
 
   platform
   if [ -e "$to/harmattan" ]; then
-    case "$("$to/harmattan" version 2>/dev/null || true)" in
-      "harmattan "*) ;;
-      *) stop "$to/harmattan is already there and is not Harmattan. Choose another folder with --to" ;;
-    esac
+    ours "$to/harmattan" || stop "$to/harmattan is already there and is not Harmattan. Choose another folder with --to"
   fi
   mkdir -p "$to" 2>/dev/null || stop "cannot make the folder $to. Choose one you own with --to"
   # Work beside the final place, so the last step is one move and a power cut leaves the old copy or the new one.
@@ -94,7 +94,27 @@ main() {
   # shellcheck disable=SC2086
   "$to/harmattan" doctor $fix || true
   say ""
+  say "To see it at work in a demo clinic: harmattan demo"
   say "To remove it: sh install.sh --uninstall"
+  offer
+}
+
+# offer asks a person whether to open the demo clinic now. A script is never asked, and nothing extra is installed.
+offer() {
+  if [ "$demo" = ask ] && [ -z "${CI:-}" ] && [ -t 1 ] && (: </dev/tty) 2>/dev/null; then
+    say ""
+    say "Harmattan comes with a demo clinic: a pretend clinic system, with invented patients only."
+    printf 'Open it now? [y/N] '
+    read -r reply </dev/tty || reply=""
+    case "$reply" in
+      [Yy] | [Yy][Ee][Ss]) demo=yes ;;
+    esac
+  fi
+  if [ "$demo" = yes ]; then
+    rm -rf "$work"
+    say ""
+    "$to/harmattan" demo || say "Harmattan is installed, but the demo clinic stopped. To try it again: harmattan demo"
+  fi
 }
 
 usage() {
@@ -105,6 +125,8 @@ Installs Harmattan on Linux and macOS.
   --to folder       somewhere other than ~/.local/bin
   --from folder     use files already here, for a machine without internet
   --no-path         leave your PATH alone
+  --demo            open the demo clinic when it is installed
+  --no-demo         do not ask about the demo clinic
   --uninstall       remove it
 
 To read it before you run it, download it first: curl -fsSLO <address>
@@ -172,12 +194,29 @@ sum() {
   fi
 }
 
+# ours says whether a program is Harmattan, so that no other one is replaced or removed.
+ours() {
+  case "$("$1" version 2>/dev/null </dev/null || true)" in
+    "harmattan "*) return 0 ;;
+  esac
+  return 1
+}
+
 uninstall() {
-  if [ ! -e "$to/harmattan" ]; then
+  if [ ! -e "$to/harmattan" ] && [ ! -e "$to/harmattan.previous" ]; then
     say "Harmattan is not installed in $to"
     return 0
   fi
-  rm -f "$to/harmattan"
+  for f in "$to/harmattan" "$to/harmattan.previous"; do
+    if [ -e "$f" ] && ! ours "$f"; then
+      stop "$f is not Harmattan, or no longer runs, so nothing was removed. If it is yours to remove, delete it by hand"
+    fi
+  done
+  rm -f "$to/harmattan" "$to/harmattan.previous" # the second is the copy an update keeps
+  for d in "${XDG_CONFIG_HOME:-$HOME/.config}/harmattan" "$HOME/Library/Application Support/harmattan"; do
+    rm -f "$d/counts.json"
+    rmdir "$d" 2>/dev/null || true # only when nothing else is in it
+  done
   for f in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile" "$HOME/.config/fish/conf.d/harmattan.fish"; do
     if [ -f "$f" ] && grep -q ' # Harmattan$' "$f"; then
       kept=$(mktemp)

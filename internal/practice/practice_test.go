@@ -147,9 +147,10 @@ func TestLogSaysNothingPersonal(t *testing.T) {
 		t.Errorf("%+v", log)
 	}
 	for range most + 10 {
-		g.x.add(Entry{})
+		g.x.add(Entry{From: "clinic"})
 	}
-	if n := len(g.x.State()["log"].([]Entry)); n != most {
+	// The six before came from an app. A busy clinic does not push them out.
+	if n := len(g.x.State()["log"].([]Entry)); n != most+6 {
 		t.Error("the log grew to", n)
 	}
 }
@@ -198,12 +199,12 @@ func TestPasswordSignIn(t *testing.T) {
 		}
 	}
 	grant := url.Values{"grant_type": {"client_credentials"}}
-	code, out := g.token(grant, client, secret)
+	code, out := g.token(grant, Client, Secret)
 	tok, _ := out["access_token"].(string)
 	if code != 200 || tok == "" || out["expires_in"] != 300.0 {
 		t.Fatal(code, out)
 	}
-	if code, _ := g.token(url.Values{"grant_type": {"client_credentials"}, "client_id": {client}, "client_secret": {secret}}); code != 200 {
+	if code, _ := g.token(url.Values{"grant_type": {"client_credentials"}, "client_id": {Client}, "client_secret": {Secret}}); code != 200 {
 		t.Error("secret in the form", code)
 	}
 	if c, _ := g.send("GET", "/fhir/Patient", "", tok); c != 200 {
@@ -212,10 +213,10 @@ func TestPasswordSignIn(t *testing.T) {
 	if c, _ := g.send("GET", "/fhir/Patient", "", tok+"x"); c != 401 {
 		t.Error("a bad token worked", c)
 	}
-	if code, _ := g.token(grant, client, "wrong"); code != 401 {
+	if code, _ := g.token(grant, Client, "wrong"); code != 401 {
 		t.Error("a wrong secret worked", code)
 	}
-	if code, _ := g.token(url.Values{"grant_type": {"password"}}, client, secret); code != 400 {
+	if code, _ := g.token(url.Values{"grant_type": {"password"}}, Client, Secret); code != 400 {
 		t.Error("another grant worked", code)
 	}
 	now = now.Add(life)
@@ -262,7 +263,7 @@ func TestKeySignIn(t *testing.T) {
 		n := 0
 		good := func() m {
 			n++
-			return m{"iss": client, "sub": client, "aud": g.srv.URL + "/auth/token", "exp": time.Now().Add(4 * time.Minute).Unix(), "jti": fmt.Sprint("j", n)}
+			return m{"iss": Client, "sub": Client, "aud": g.srv.URL + "/auth/token", "exp": time.Now().Add(4 * time.Minute).Unix(), "jti": fmt.Sprint("j", n)}
 		}
 		try := func(jwt string) (int, m) {
 			return g.token(url.Values{"grant_type": {"client_credentials"}, "client_assertion_type": {jwtUse}, "client_assertion": {jwt}})
@@ -301,5 +302,52 @@ func TestKeySignIn(t *testing.T) {
 				t.Error(k.alg, "a forged request worked", c)
 			}
 		}
+	}
+}
+
+func TestTheMarkerNeverGoesFurther(t *testing.T) {
+	for _, method := range []string{"GET", "POST", "OPTIONS"} {
+		got := "nothing came"
+		h := New(true, time.Now).Wrap("/fhir", http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) { got = r.Header.Get(From) }))
+		r := httptest.NewRequest(method, "/fhir/Patient", strings.NewReader(`{"resourceType":"Patient"}`))
+		r.Header.Set(From, "clinic")
+		if h.ServeHTTP(httptest.NewRecorder(), r); got != "" {
+			t.Error(method, got)
+		}
+	}
+}
+
+// One record without a guard is enough to make a second copy, so the bundle is not safe to repeat.
+func TestABundleIsGuardedOnlyAsAWhole(t *testing.T) {
+	const one, other = `{"resource":{"resourceType":"Patient"},"request":{"method":"POST","ifNoneExist":"identifier=a"}}`, `{"resource":{"resourceType":"Patient"},"request":{"method":"POST"}}`
+	for entries, want := range map[string]bool{one: true, one + "," + one: true, one + "," + other: false, other: false} {
+		var e Entry
+		e.describe([]byte(`{"resourceType":"Bundle","type":"transaction","entry":[` + entries + `]}`))
+		if e.Guarded != want {
+			t.Error(entries, e.Guarded)
+		}
+	}
+}
+
+func TestLinksUseTheAddressTheSenderUsed(t *testing.T) {
+	r := httptest.NewRequest("GET", "http://practice.example.org/fhir/Patient", nil)
+	if got := Base(r); got != "http://practice.example.org/fhir/" {
+		t.Error(got)
+	}
+	r.Header.Set("X-Forwarded-Proto", "https")
+	if got := Base(r); got != "https://practice.example.org/fhir/" {
+		t.Error(got)
+	}
+}
+
+func TestARefusedBodyKeepsItsSize(t *testing.T) {
+	g := open(t)
+	if code, _ := g.send("POST", "/fhir/Patient", strings.Repeat("[", 65)+strings.Repeat("]", 65), ""); code != http.StatusBadRequest {
+		t.Fatal(code)
+	}
+	g.x.mu.Lock()
+	defer g.x.mu.Unlock()
+	if n := g.x.log[len(g.x.log)-1].Size; n != 130 {
+		t.Error(n)
 	}
 }
