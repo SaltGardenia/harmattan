@@ -333,7 +333,9 @@ func (r *run) immunisation(i int, d map[string]any, records []Record) {
 	for _, c := range codes(d, "vaccineCode") {
 		if found, ok := r.pack.vaccines[c]; ok {
 			v, known = found, true
-			break
+			if !v.Other {
+				break // a real vaccine decides, even beside an entry that is not one
+			}
 		}
 	}
 	if !known {
@@ -357,7 +359,7 @@ func (r *run) immunisation(i int, d map[string]any, records []Record) {
 		}
 	}
 	for _, part := range []string{"lotNumber", "expirationDate"} {
-		if given && strings.TrimSpace(text(d, part)) == "" {
+		if given && !v.Other && strings.TrimSpace(text(d, part)) == "" {
 			r.add(i, "NG-VAX-005", part, "")
 			break
 		}
