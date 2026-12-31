@@ -14,7 +14,9 @@ import (
 	"net/url"
 	"os"
 	"os/signal"
+	"regexp"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -29,6 +31,7 @@ import (
 	"github.com/harmattan-fhir/harmattan/internal/issues"
 	"github.com/harmattan-fhir/harmattan/internal/layer"
 	"github.com/harmattan-fhir/harmattan/internal/look"
+	"github.com/harmattan-fhir/harmattan/internal/mark"
 	"github.com/harmattan-fhir/harmattan/internal/patients"
 	"github.com/harmattan-fhir/harmattan/internal/pipeline"
 	"github.com/harmattan-fhir/harmattan/internal/privacy"
@@ -59,7 +62,23 @@ func main() {
 			os.Exit(unable)
 		}
 	}()
+	if b, ok := debug.ReadBuildInfo(); ok {
+		version = named(version, b.Main.Version)
+	}
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+}
+
+var (
+	released = regexp.MustCompile(`^v(\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?)$`)
+	between  = regexp.MustCompile(`\d{14}-[0-9a-f]{12}$`) // Go's name for a commit that is not a release
+)
+
+// named gives the version to show. A copy made by go install has no version set in the build, so Go's own record names its release.
+func named(set, module string) string {
+	if m := released.FindStringSubmatch(module); m != nil && strings.HasSuffix(set, "-dev") && !between.MatchString(module) {
+		return m[1]
+	}
+	return set
 }
 
 func run(args []string, out, errs io.Writer) int {
@@ -772,6 +791,9 @@ func open(p page, out, errs io.Writer, s report.Style) int {
 		defer done()
 		_ = srv.Shutdown(end)
 	}()
+	if bool(s) || *inside { // in a container this is the top of its log, so without a terminal it is plain text
+		mark.Banner(out, bool(s), version)
+	}
 	at = address(intake.Clean(*name), l.Addr().(*net.TCPAddr).Port, *cert != "", *plain)
 	if fmt.Fprintf(out, "%s is ready at %s\n", s.Brand("Harmattan"), at+p.path); c.Demo != nil && p.path == "" {
 		fmt.Fprintf(out, "See it at work in the demo clinic: %s/clinic/\n", at)
