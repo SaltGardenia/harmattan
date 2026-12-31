@@ -23,6 +23,7 @@ Versions follow [Semantic Versioning](https://semver.org). Within version 1:
 - `harmattan`, `serve`, `demo` and the practice server open with the logo in a terminal. The container's log starts with it too, as plain text. The log of `harmattan live` is the same as before.
 
 ### Fixed
+- A vial whose label prints only a month and a year, such as `Dec-26`, now keeps the day it wrote. Excel stores the first of that month behind the label, so a dose given later in the month was rejected as expired (`NG-VAX-002`).
 - Files from two clinics that both have a `Patient/1` no longer mix up their children. A right dose could be rejected, and a dose dated before birth could be let through.
 - A patient summary inside a search result is no longer accepted without the Nigerian rules having read it. It is now "not checked".
 - A copy made with `go install` shows the release it came from, such as 1.1.0. It showed 1.1.0-dev, and `harmattan update` refused to update it.
