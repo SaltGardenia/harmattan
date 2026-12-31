@@ -293,3 +293,73 @@ func TestADoseFollowsItsPatient(t *testing.T) {
 		}
 	}
 }
+
+// A server returns a national summary inside a search result. The Nigerian rules do not read the inner
+// bundle, so the record is never accepted.
+func TestABundleInsideABundleIsNotAPass(t *testing.T) {
+	summary := `{"resourceType":"Bundle","id":"s","meta":{"profile":["https://fhir-ig.digitalhealth.gov.ng/StructureDefinition/ng-ips-bundle"]},"type":"collection","entry":[{"fullUrl":"https://a.example.org/fhir/Patient/1","resource":{"resourceType":"Patient","id":"1","birthDate":"2031-01-01"}}]}`
+	res := check(t, `{"resourceType":"Bundle","type":"searchset","entry":[{"fullUrl":"https://a.example.org/fhir/Bundle/s","resource":`+summary+`}]}`)
+	if got := codes(res); !slices.Contains(got, "NG-KIND-001") {
+		t.Errorf("the inner bundle was not marked as unread: %v", got)
+	}
+}
+
+// Many servers number patients 1, 2, 3, so files from two clinics often both hold a Patient/1.
+func TestTwoClinicsWithTheSamePatientNumber(t *testing.T) {
+	clinic := func(host, name, born, day string) string {
+		return `{"resourceType":"Bundle","type":"collection","entry":[
+{"fullUrl":"https://` + host + `/fhir/Patient/1","resource":{"resourceType":"Patient","id":"1","name":[{"family":"` + name + `","given":["Ada"]}],"birthDate":"` + born + `"}},
+{"fullUrl":"https://` + host + `/fhir/Immunization/1","resource":{"resourceType":"Immunization","id":"1","status":"completed","vaccineCode":{"coding":[{"system":"https://fhir-ig.digitalhealth.gov.ng/CodeSystem/ng-vaccine-local-cs","code":"IMMZ.Z.DE4"}]},"patient":{"reference":"Patient/1"},"occurrenceDateTime":"` + day + `"}}]}`
+	}
+	has := func(res []rules.Result, i int, code string) bool {
+		return slices.ContainsFunc(res[i].Findings, func(f rules.Finding) bool { return f.Code == code })
+	}
+	older := clinic("a.example.org", "Okafor", "2024-01-12", "2024-03-13")
+	younger := clinic("b.example.org", "Bello", "2026-08-12", "2026-10-13")
+	early := clinic("b.example.org", "Bello", "2026-08-12", "2026-08-01")
+	for _, both := range [][]string{{older, younger}, {younger, older}} {
+		res := check(t, both...)
+		for _, i := range []int{1, 3} {
+			if has(res, i, "NG-VAX-004") || has(res, i, "NG-VAX-007") {
+				t.Errorf("a dose was judged against the other clinic's child: %v", codes(res))
+			}
+		}
+	}
+	for _, both := range [][]string{{early, older}, {older, early}} {
+		res, at := check(t, both...), 1
+		if both[1] == early {
+			at = 3
+		}
+		if !has(res, at, "NG-VAX-004") {
+			t.Errorf("a dose before birth was hidden by the other clinic's child: %v", codes(res))
+		}
+	}
+	// The same child in two files is still one child.
+	res := check(t, older, clinic("a.example.org", "Okafor", "2024-01-12", "2024-04-13"))
+	if !has(res, 1, "NG-VAX-007") || !has(res, 3, "NG-VAX-007") {
+		t.Errorf("one child's repeated dose was missed across two files: %v", codes(res))
+	}
+}
+
+// A child whose name or birth date was corrected between two files is still one child.
+func TestACorrectedChildIsStillOneChild(t *testing.T) {
+	file := func(url, name, born, day string) string {
+		if url != "" {
+			url = `"fullUrl":"` + url + `",`
+		}
+		return `{"resourceType":"Bundle","type":"collection","entry":[
+{` + url + `"resource":{"resourceType":"Patient","id":"1","identifier":[{"system":"https://a.example.org/numbers","value":"C-1"}],"name":[{"family":"` + name + `","given":["Ada"]}],"birthDate":"` + born + `"}},
+{"resource":{"resourceType":"Immunization","id":"1","status":"completed","vaccineCode":{"coding":[{"system":"https://fhir-ig.digitalhealth.gov.ng/CodeSystem/ng-vaccine-local-cs","code":"IMMZ.Z.DE4"}]},"patient":{"reference":"Patient/1"},"occurrenceDateTime":"` + day + `"}}]}`
+	}
+	const at = "https://a.example.org/fhir/Patient/1"
+	for name, two := range map[string][2]string{
+		"name corrected":              {file(at, "Okafor", "2024-01-12", "2024-03-13"), file(at, "Okafour", "2024-01-12", "2024-04-13")},
+		"birth date corrected":        {file(at, "Okafor", "2024-01-12", "2024-03-13"), file(at, "Okafor", "2024-01-13", "2024-04-13")},
+		"name corrected, no address":  {file("", "Okafor", "2024-01-12", "2024-03-13"), file("", "Okafour", "2024-01-12", "2024-04-13")},
+		"address in only one of them": {file(at, "Okafor", "2024-01-12", "2024-03-13"), file("", "Okafor", "2024-01-12", "2024-04-13")},
+	} {
+		if got := codes(check(t, two[0], two[1])); !slices.Contains(got, "NG-VAX-007") {
+			t.Errorf("%s: the repeated dose was missed: %v", name, got)
+		}
+	}
+}

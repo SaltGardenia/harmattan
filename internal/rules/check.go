@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -26,6 +27,7 @@ type Record struct {
 	Name   string
 	URL    string
 	Parent string
+	Doc    int // which document it came in
 	Data   map[string]any
 }
 
@@ -90,7 +92,7 @@ type run struct {
 	res    []Result
 	phones map[string][]phoneAt
 	people []person
-	kids   map[string]int
+	kids   kids
 	doses  map[string]map[string][]doseAt // patient, series
 	recs   []Record
 	links  map[string]int // every record by its address, or -1 when two share one
@@ -105,8 +107,8 @@ type phoneAt struct {
 
 // Check answers for every record. now is passed in so the same input always gives the same answer.
 func (p *Pack) Check(records []Record, now time.Time) []Result {
-	r := &run{pack: p, now: now.In(lagos), phones: map[string][]phoneAt{}, kids: map[string]int{}, doses: map[string]map[string][]doseAt{}}
-	r.recs, r.links = records, addresses(records)
+	r := &run{pack: p, now: now.In(lagos), phones: map[string][]phoneAt{}, doses: map[string]map[string][]doseAt{}}
+	r.recs, r.links, r.kids = records, addresses(records), children(records)
 	r.res = make([]Result, len(records))
 	for i, rec := range records {
 		kind := text(rec.Data, "resourceType")
@@ -114,19 +116,6 @@ func (p *Pack) Check(records []Record, now time.Time) []Result {
 			kind = "" // never repeat odd text from a record
 		}
 		r.res[i] = Result{Record: rec.Name, Kind: kind, Answer: Accept, Findings: []Finding{}}
-		if kind == "Patient" {
-			id := text(rec.Data, "id")
-			switch {
-			case id == "":
-			case rec.Parent != "":
-				r.kids[rec.Parent+"#"+id] = i
-			default:
-				r.kids["Patient/"+id] = i
-			}
-			if rec.URL != "" {
-				r.kids[rec.URL] = i
-			}
-		}
 	}
 	for i, rec := range records {
 		switch r.res[i].Kind {
@@ -372,13 +361,15 @@ func (r *run) immunisation(i int, d map[string]any, records []Record) {
 	if strings.HasPrefix(who, "#") {
 		who = records[i].Name + who
 	}
-	if k, found := r.kids[who]; found {
-		who = records[k].Name
-		s := text(records[k].Data, "birthDate")
+	if k, found := r.kids.find(who, records[i].Doc); found {
+		who = "child " + strconv.Itoa(k.child)
+		s := text(records[k.record].Data, "birthDate")
 		born, whole, good := r.date(s)
 		if good && whole && ok && day.Before(born) {
 			r.add(i, "NG-VAX-004", "occurrenceDateTime", "")
 		}
+	} else if k.child == unsure {
+		return // more than one patient answers to this link, so the dose belongs to nobody certain
 	}
 	if given && known && v.Series != "" {
 		if r.doses[who] == nil {
