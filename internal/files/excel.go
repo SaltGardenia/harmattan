@@ -235,8 +235,10 @@ func spanOf(code string) dateSpan {
 }
 
 // builtinSpan says how much of a date an Excel built-in format shows. Format 17
-// is mmm-yy, the one a month-and-year vial gets; the locale-specific ones, 27 to
-// 36 and 50 to 58, print a day.
+// is mmm-yy, the one a month-and-year vial gets. The locale-specific ones, 27 to
+// 36 and 50 to 58, are left at the full date: some print a day, and some, such as
+// 27 in Simplified Chinese, only a year and a month, which the table cannot tell
+// apart, so a day they do not show is read as the first of the month.
 func builtinSpan(id int) dateSpan {
 	if id == 17 {
 		return dateMonth
