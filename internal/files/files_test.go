@@ -283,6 +283,10 @@ func TestRegisterReadsWhatPeopleWrite(t *testing.T) {
 		{"Name of child;Sex;BCG;OPV 0 date;Penta 1", "Ada Obi;boy;2 Feb 2026;-;no", "IMMZ.Z.DE1\"", "IMMZ.Z.DE3"},
 		{"Surname,LGA,Ward", "Obi,Obi,Adudu", `"text": "Obi, Adudu"`, "district"}, // two states have an Obi
 		{"Surname,State,LGA", "Obi,FCT,Nowhere", `"district": "Nowhere"`, "column"},
+		{"Surname,State,LGA", "Obi,Lagos,Surulere", `"district": "la-surulere"`, "column"},
+		// An area in two states keeps the state's own area, and one under another state keeps what was typed.
+		{"Surname,State,LGA", "Obi,Kano,Surulere", `"district": "Surulere"`, "column"},
+		{"Surname,LGA", "Obi,Surulere", `"text": "Surulere"`, "district"},
 		{"Surname\tSex", "Obi\tF", `"gender": "female"`, "column"},
 		{"Surname,Sex,Batch", "Obi,F,INV-1", "column C.", "lotNumber"}, // nothing says which dose
 		{"Surname,Sex,Surname", "Obi,F,Eze", "column C.", "Eze"},

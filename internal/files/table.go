@@ -689,7 +689,7 @@ func address(is map[string]string) m {
 		switch {
 		case area != "":
 			a["district"] = area
-		case shared: // the name alone does not say which state's area it is
+		case shared && code == "": // with no state, the name alone does not say which state's area it is
 			text = strings.TrimPrefix(text+", "+lga, ", ")
 		default:
 			a["district"] = lga
