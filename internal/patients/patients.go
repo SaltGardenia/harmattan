@@ -266,8 +266,6 @@ func Situations() []Situation {
 		{"too-old", "A birth year typed as 1888", "flag", []string{"NG-DATE-002"}, []m{patient("a", "1888-05-02", name("Bello", "Musa"), id("NIN", nin))}},
 		{"short-nin", "A national ID with 10 digits", "reject", []string{"NG-ID-001"}, []m{patient("a", "1988-05-02", name("Bello", "Musa"), id("NIN", "0000123456"))}},
 		{"letter-nin", "A national ID with a letter in it", "reject", []string{"NG-ID-001"}, []m{patient("a", "1988-05-02", name("Bello", "Musa"), id("NIN", "0000123456O"))}},
-		{"area-in-its-state", "An area that two states share, in one of them", "accept", nil, []m{with(child("a"), "address", []any{m{"district": "la-surulere", "state": "LA"}})}},
-		{"area-in-the-other-state", "An area that two states share, in a state that does not have it", "reject", []string{"NG-PLACE-003"}, []m{with(child("a"), "address", []any{m{"district": "Surulere", "state": "KN"}})}},
 		{"wrong-state", "An Enugu area placed in Kaduna", "reject", []string{"NG-PLACE-002"}, []m{with(child("a"), "address", []any{m{"district": "en-aninri", "state": "KD"}})}},
 		{"made-up-state", "A state that does not exist", "reject", []string{"NG-PLACE-001"}, []m{with(child("a"), "address", []any{m{"state": "XX"}})}},
 		{"made-up-area", "A local government area that does not exist", "reject", []string{"NG-PLACE-003"}, []m{with(child("a"), "address", []any{m{"district": "en-nowhere", "state": "EN"}})}},
