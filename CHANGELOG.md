@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org). Within version 1:
 
 ### Rules
 - The vaccine list, states and local government areas now come from Nigeria Core 0.1.0. Only one entry is new: the day a mosquito net was given (`IMMZ.Z.DE30`). It was rejected as an unknown vaccine. It is now accepted, with no lot number or expiry date asked for.
+- An expired vaccine or medicine is now rejected when the day it was given shows only a month or a year, if all of that time is after the expiry date (`NG-VAX-002`, `NG-MED-002`). It was accepted.
 - Someone turning 120 today is no longer flagged as over 120 (`NG-DATE-002`). Thanks to @aayushprsingh.
 
 ### Added
@@ -24,6 +25,7 @@ Versions follow [Semantic Versioning](https://semver.org). Within version 1:
 
 ### Fixed
 - The five area names that two states share, such as `Surulere`, stay in `district` when the state does not have that area, so `Kano` with `Surulere` is rejected as a place that is not in that state (`NG-PLACE-003`); other areas in the wrong state were already rejected. It was dropped into the free text, where no rule looked. An area named with no state still goes there, since the name alone does not say which state's area it is.
+- A table with a patient or vaccine heading that Harmattan cannot read now stops a folder check instead of being left out. Date-format, sex and NIN details in brackets are ignored; other parenthetical text stays distinct, and vaccine dose numbers remain meaningful.
 - Files from two clinics that both have a `Patient/1` no longer mix up their children. A right dose could be rejected, and a dose dated before birth could be let through.
 - A patient summary inside a search result is no longer accepted without the Nigerian rules having read it. It is now "not checked".
 - A copy made with `go install` shows the release it came from, such as 1.1.0. It showed 1.1.0-dev, and `harmattan update` refused to update it.
