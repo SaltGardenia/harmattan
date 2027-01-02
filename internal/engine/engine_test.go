@@ -74,6 +74,24 @@ func TestSituations(t *testing.T) {
 	}
 }
 
+// An area name that two states share is wrong in any other state, and right in its own.
+func TestASharedAreaNameFollowsItsState(t *testing.T) {
+	e, err := loaded()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for state, wrong := range map[string]bool{"Kano": true, "Lagos": false} {
+		var b intake.Batch
+		if err := b.File("register.csv", []byte("Surname,Sex,State,LGA\nObi,F,"+state+",Surulere\n")); err != nil {
+			t.Fatal(err)
+		}
+		found := codes(e.Check(context.Background(), b, patients.AsOf))
+		if slices.Contains(found, "NG-PLACE-003") != wrong {
+			t.Errorf("%s with Surulere: %v", state, found)
+		}
+	}
+}
+
 func mustPack(t testing.TB) *rules.Pack {
 	e, err := loaded()
 	if err != nil {

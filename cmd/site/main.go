@@ -98,11 +98,21 @@ func main() {
 		}
 		return []look.Link{start, {Text: "Star", Href: *source, Repo: true}}
 	}}
+	if *base == official {
+		s.Catalog = official + "/" + catalog
+	}
 	files, err := s.Public()
 	if err != nil {
 		log.Fatal(err)
 	}
 	if files["card.png"], err = os.ReadFile(*card); err != nil {
+		log.Fatal(err)
+	}
+	server, err := os.ReadFile("server.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := found(files, *base, server); err != nil {
 		log.Fatal(err)
 	}
 	if *show != "" {

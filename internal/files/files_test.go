@@ -283,6 +283,10 @@ func TestRegisterReadsWhatPeopleWrite(t *testing.T) {
 		{"Name of child;Sex;BCG;OPV 0 date;Penta 1", "Ada Obi;boy;2 Feb 2026;-;no", "IMMZ.Z.DE1\"", "IMMZ.Z.DE3"},
 		{"Surname,LGA,Ward", "Obi,Obi,Adudu", `"text": "Obi, Adudu"`, "district"}, // two states have an Obi
 		{"Surname,State,LGA", "Obi,FCT,Nowhere", `"district": "Nowhere"`, "column"},
+		{"Surname,State,LGA", "Obi,Lagos,Surulere", `"district": "la-surulere"`, "column"},
+		// An area in two states keeps the state's own area, and one under another state keeps what was typed.
+		{"Surname,State,LGA", "Obi,Kano,Surulere", `"district": "Surulere"`, "column"},
+		{"Surname,LGA", "Obi,Surulere", `"text": "Surulere"`, "district"},
 		{"Surname\tSex", "Obi\tF", `"gender": "female"`, "column"},
 		{"Surname,Sex,Batch", "Obi,F,INV-1", "column C.", "lotNumber"}, // nothing says which dose
 		{"Surname,Sex,Surname", "Obi,F,Eze", "column C.", "Eze"},
@@ -299,6 +303,70 @@ func TestRegisterReadsWhatPeopleWrite(t *testing.T) {
 		if got := one(x[0], x[1]); !strings.Contains(got, x[2]) || strings.Contains(got, x[3]) {
 			t.Errorf("%q gave %s", x[:2], got)
 		}
+	}
+}
+
+func TestRegisterHeadingsWithDetails(t *testing.T) {
+	for in, want := range map[string]string{
+		"Date of Birth (DD/MM/YYYY)": "born",
+		"Sex (M/F)":                  "sex",
+		"National ID (NIN)":          "nin",
+		"Date of Birth (Mother)":     "",
+		"Name (Mother)":              "",
+	} {
+		if got := heading(in); got != want {
+			t.Errorf("heading(%q) = %q, want %q", in, got, want)
+		}
+	}
+	f, err := Read("register.csv", []byte("Child name,Date of Birth (DD/MM/YYYY),Sex (M/F)\nAda Obi,01/02/2026,F\n"))
+	if err != nil || len(f.Docs) != 1 || !strings.Contains(string(f.Docs[0].Raw), `"birthDate": "2026-02-01"`) {
+		t.Fatalf("bracketed headings were not read: %v, %+v", err, f)
+	}
+	f, err = Read("register.csv", []byte("Surname,Sex,OPV (1)\nObi,F,20/03/2026\n"))
+	if err != nil || len(f.Docs) != 1 || !strings.Contains(string(f.Docs[0].Raw), "IMMZ.Z.DE5") {
+		t.Fatalf("parenthesized vaccine dose was not read: %v, %+v", err, f)
+	}
+	f, err = Read("register.csv", []byte("Name (Mother),Date of Birth (Mother),Name,Date of Birth,Sex\nMusa Eze,01/02/2000,Ada Obi,01/02/2026,F\n"))
+	if err != nil || len(f.Docs) != 1 || !strings.Contains(string(f.Docs[0].Raw), "Ada Obi") || strings.Contains(string(f.Docs[0].Raw), "Musa Eze") || !strings.Contains(string(f.Docs[0].Raw), "2026-02-01") || strings.Contains(string(f.Docs[0].Raw), "2000-02-01") {
+		t.Fatalf("parenthetical family fields were mistaken for the patient: %v, %+v", err, f)
+	}
+}
+
+func TestRepeatedHeadingsCompareRecognizedKinds(t *testing.T) {
+	f, err := Read("register.csv", []byte("Surname,Sex (M/F)\nObi,F\nSurname,Sex (F/M)\nEze,M\n"))
+	if err != nil || len(f.Docs) != 2 {
+		t.Fatalf("equivalent repeated headings were refused: %v, %+v", err, f)
+	}
+	_, err = Read("register.csv", []byte("Surname,Sex,Extra A\nObi,F,x\nSurname,Sex,Extra B\nEze,M,y\n"))
+	if err == nil || !strings.Contains(err.Error(), "two tables") {
+		t.Fatalf("different unknown headings were treated as equivalent: %v", err)
+	}
+}
+
+func TestUnreadableRegisterCandidateIsNotOther(t *testing.T) {
+	for _, heading := range []string{"Date of Birth", "Sex", "Vaccine", "National ID"} {
+		_, err := Read("register.csv", []byte(heading+"\nvalue\n"))
+		if err == nil || errors.Is(err, ErrOther) {
+			t.Errorf("%q was left out as unrelated: %v", heading, err)
+		}
+	}
+	for _, heading := range []string{"Name", "State", "Phone"} {
+		_, err := Read("register.csv", []byte(heading+"\nvalue\n"))
+		if !errors.Is(err, ErrOther) {
+			t.Errorf("%q was not left out as unrelated: %v", heading, err)
+		}
+	}
+	if _, err := Read("register.csv", []byte("item,price\nVaccine,10\n")); !errors.Is(err, ErrOther) {
+		t.Errorf("price list was not left out: %v", err)
+	}
+	if _, err := Read("register.csv", []byte("stock,quantity\nVaccine,20\n")); !errors.Is(err, ErrOther) {
+		t.Errorf("stock list was not left out: %v", err)
+	}
+	if _, err := Read("register.csv", []byte("Invented clinic,Monthly register\nName of Baby,Date of Birth\nAda Obi,01/02/2031\n")); err == nil || errors.Is(err, ErrOther) {
+		t.Errorf("a title row hid an unreadable register: %v", err)
+	}
+	if _, err := Read("register.csv", []byte("item,price,Date of Birth\nVaccine,10,01/02/2031\n")); err == nil || errors.Is(err, ErrOther) {
+		t.Errorf("item and price headings hid a date of birth: %v", err)
 	}
 }
 
